@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T093045Z-ai-protocol-conformance",
+  "requirement": "AI-007",
+  "task": "T-AI-007",
+  "gate": "ai-protocol-conformance",
+  "scope": "component",
+  "level": "integration",
+  "command": [
+    "cargo",
+    "nextest",
+    "run",
+    "-p",
+    "axvora-ai",
+    "--features",
+    "mcp,tools-mcp,a2a-client,a2a-server",
+    "--lib",
+    "--test",
+    "mcp_conformance",
+    "--test",
+    "protocol_conformance",
+    "--test",
+    "tool_authorization"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T09:30:45Z",
+  "finished_at": "2026-12-06T09:30:45Z",
+  "duration_ms": 7710,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-ai/src/a2a.rs": "5de6383209847d9047c1db89ff55a995b2c647160f2e4c6eb349d3b0b1d1d6d5",
+      "crates/axvora-ai/src/orchestration.rs": "a82323641cc1ed85ac24d1483bd2719749826f81d432fa9c2192c9ee87b48460"
+    },
+    "digest": "e1b092de239662da154b20a6260ac3307a5992ed843d91f90bc398bf3fb6a7a1"
+  },
+  "summary": {
+    "tests_run": 21,
+    "tests_passed": 21,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "   Compiling prost-build v0.14.6\n   Compiling hyper-util v0.1.21\n   Compiling tower-http v0.6.11\n   Compiling tonic-prost-build v0.14.9\n   Compiling pbjson-types v0.9.0\n   Compiling a2a-pb v0.4.0\n   Compiling hyper-timeout v0.5.2\n   Compiling axum v0.8.9\n   Compiling hyper-rustls v0.27.10\n   Compiling reqwest v0.13.5\n   Compiling tonic v0.14.9\n   Compiling tonic-prost v0.14.9\n   Compiling a2a-client-lf v0.3.0\n   Compiling a2a-server-lf v0.6.0\n   Compiling axvora-ai v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-ai)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.90s\n────────────\n Nextest run ID cf28619e-8c91-46df-8c47-429afc17a357 with nextest profile: default\n    Starting 21 tests across 4 binaries\n        PASS [   0.012s] ( 1/21) axvora-ai::mcp_conformance protocol_versions_are_pinned_to_sdk_supported_revisions\n        PASS [   0.013s] ( 2/21) axvora-ai routing::tests::restricted_inputs_never_fall_back_to_cloud\n        PASS [   0.013s] ( 3/21) axvora-ai a2a::tests::accepts_allowlisted_https_card_and_opt_in_loopback_http\n        PASS [   0.013s] ( 4/21) axvora-ai routing::tests::billable_fallbacks_require_one_shared_idempotency_key\n        PASS [   0.014s] ( 5/21) axvora-ai a2a::tests::rejects_untrusted_urls_versions_and_transport_bindings\n        PASS [   0.014s] ( 6/21) axvora-ai routing::tests::deterministic_cost_ranking_uses_stable_model_id_tiebreaker\n        PASS [   0.014s] ( 7/21) axvora-ai security::tests::provider_approval_is_explicit_and_local_only_is_enforced\n        PASS [   0.014s] ( 8/21) axvora-ai routing::tests::configured_region_and_provider_allowlists_fail_closed\n        PASS [   0.015s] ( 9/21) axvora-ai tools::tests:: <redacted>\n        PASS [   0.015s] (10/21) axvora-ai a2a::tests::client_connection_rejects_card_before_network_access\n        PASS [   0.016s] (11/21) axvora-ai routing::tests::fallback_chains_are_bounded_and_unhealthy_models_are_rejected\n        PASS [   0.016s] (12/21) axvora-ai::mcp_conformance official_sdk_negotiates_protocol_over_bounded_in_memory_transport\n        PASS [   0.020s] (13/21) axvora-ai tools::tests::state_changing_tools_require_approval_audit_and_mandatory_idempotency\n        PASS [   0.020s] (14/21) axvora-ai tools::tests::validates_and_authorizes_model_arguments_before_handler_execution\n        PASS [   0.020s] (15/21) axvora-ai tools::tests::mcp_exposure_is_explicit_and_registrations_are_immutable\n        PASS [   0.020s] (16/21) axvora-ai tools::tests::requires_tenant_approval_and_idempotency_and_records_redacted_audit\n        PASS [   0.020s] (17/21) axvora-ai tools::tests::approval_must_match_exact_tool_arguments_principal_and_unexpired_claim\n        PASS [   0.011s] (18/21) axvora-ai::protocol_conformance a2a_v1_agent_card_fixture_uses_official_types_and_supported_bindings\n        PASS [   0.019s] (19/21) axvora-ai:: <redacted>\n        PASS [   0.027s] (20/21) axvora-ai:: <redacted>\n        PASS [   0.126s] (21/21) axvora-ai a2a::tests::outbound_client_does_not_follow_redirects_to_other_hosts\n────────────\n     Summary [   0.126s] 21 tests run: 21 passed, 0 skipped"
+}

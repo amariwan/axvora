@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T110954Z-clippy",
+  "requirement": "CRYPTO-005",
+  "task": "T-CRYPTO-005",
+  "gate": "clippy",
+  "scope": "workspace",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "clippy",
+    "--workspace",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T11:09:54Z",
+  "finished_at": "2026-12-06T11:09:54Z",
+  "duration_ms": 419,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      ".harness/quality-gates.toml": "7d1bef460b4bb13960e65f026953e199ef9011581a3b799b41a687eea8198102",
+      ".harness/requirements.toml": "bc935b5eec340223446eebc4b56b1701bf869112c9695b784c9a57eb7c4b1b9f",
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "scripts/check_crypto_inventory.py": "9236213a87b729ba1957f3425414c8612843fade19689cc64abb4e3ba420564b"
+    },
+    "digest": "360d71e2f662b2b62fcd96e77e0e9999be2e4636091a53a5804c6f808241556f"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Checking axvora-crypto v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-crypto)\n    Checking axvora-communication v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-communication)\n    Checking axvora-messaging v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-messaging)\n    Checking axvora-jobs v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-jobs)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.34s"
+}

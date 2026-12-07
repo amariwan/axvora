@@ -1,0 +1,1152 @@
+schema = 1
+
+# Approved AXVORA requirements.
+#
+# Requirements are never removed or weakened silently. `harness sync` refuses
+# when an id disappears and invalidates verification when content changes.
+# `baseline` is an imported claim from docs/implementation-status.md; it is
+# context only and is never treated as verification evidence.
+
+# ---------------------------------------------------------------------------
+# Framework
+# ---------------------------------------------------------------------------
+
+[[requirements]]
+id = "FW-001"
+title = "Application host and service composition"
+description = "One authoritative host composes services, validates the dependency graph, and serves Axum traffic."
+priority = "P0"
+acceptance = [
+  "A minimal HTTP service starts without databases, brokers, or Docker",
+  "Services start in dependency order and stop in reverse order",
+  "Required and optional service dependencies are validated before serving",
+]
+implementation = ["crates/axvora-host/src", "examples/minimal", "examples/modular-monolith"]
+docs = ["docs/architecture/capabilities.md", "docs/adr/0001-framework-foundation.md"]
+tags = ["framework", "architecture", "services"]
+gates = ["fmt", "check", "clippy", "test", "doc", "architecture", "http-integration"]
+required_level = "integration"
+baseline = "implemented"
+
+[[requirements]]
+id = "FW-002"
+title = "Optional capability composition"
+description = "Capabilities are optional facade features; unrelated capabilities have no mandatory dependencies."
+priority = "P0"
+dependencies = ["FW-001"]
+acceptance = [
+  "An HTTP-only service does not compile database, messaging, or auth providers",
+  "Each capability can be enabled independently and together",
+]
+implementation = [
+  "crates/axvora/Cargo.toml",
+  "crates/axvora/src",
+  "justfile",
+  "scripts/check_http_only_features.py",
+]
+docs = [
+  "docs/adr/0004-capability-crates.md",
+  "docs/architecture/capabilities.md",
+  "docs/implementation-status.md",
+]
+tags = ["framework", "architecture"]
+gates = ["fmt", "check", "clippy", "features"]
+required_level = "compile"
+baseline = "implemented"
+
+[[requirements]]
+id = "FW-003"
+title = "Embedded, standalone, and hybrid deployment"
+description = "The same domain and application logic supports embedded, standalone, and hybrid deployment."
+priority = "P1"
+dependencies = ["FW-001"]
+acceptance = [
+  "A modular monolith runs as one process",
+  "A service can be extracted without rewriting business logic",
+  "Remote adapters expose real failure semantics instead of pretending local calls",
+]
+implementation = ["crates/axvora-host/src", "deploy"]
+docs = ["docs/architecture/capabilities.md"]
+tags = ["services", "extraction", "architecture"]
+gates = ["fmt", "check", "clippy", "test", "monolith-integration"]
+required_level = "integration"
+limitations = ["Hybrid remote adapters and Kubernetes discovery are not implemented yet."]
+baseline = "partial"
+
+[[requirements]]
+id = "FW-004"
+title = "Service extraction and safe removal"
+description = "Enable, disable, extract, and remove operations validate dependencies, show inspectable plans, and preserve data by default."
+priority = "P1"
+dependencies = ["FW-001"]
+acceptance = [
+  "Extraction preserves public contracts and business logic",
+  "Destructive removal requires explicit authorization",
+  "Plans report manual data migration, routing, and rollback work",
+]
+implementation = ["apps/cli/src", "crates/axvora-host/src"]
+docs = ["docs/architecture/capabilities.md"]
+tags = ["services", "extraction", "cli"]
+gates = ["fmt", "check", "clippy", "test", "cli-extract-integration"]
+required_level = "integration"
+limitations = []
+baseline = "implemented"
+
+[[requirements]]
+id = "FW-005"
+title = "Startup validation of dependency cycles and route conflicts"
+description = "The host rejects missing providers, duplicate identifiers, conflicting routes, and cyclic startup dependencies."
+priority = "P0"
+dependencies = ["FW-001"]
+acceptance = [
+  "A cyclic service dependency is rejected with an actionable diagnostic",
+  "Duplicate method/path routes are rejected",
+  "Optional missing services degrade without failing required dependencies",
+]
+implementation = ["crates/axvora-host/src"]
+docs = ["docs/adr/0001-framework-foundation.md"]
+tags = ["framework", "services"]
+gates = ["fmt", "check", "clippy", "test"]
+required_level = "unit"
+baseline = "implemented"
+
+# ---------------------------------------------------------------------------
+# Database
+# ---------------------------------------------------------------------------
+
+[[requirements]]
+id = "DB-001"
+title = "Provider-neutral database engine and registry"
+description = "Named connections, provider registration, family/capability metadata, and bounded pools independent of the ORM."
+priority = "P0"
+acceptance = [
+  "Providers register without changing framework core",
+  "Capability metadata distinguishes SQL, document, analytical, and key-value families",
+  "Unsupported capabilities are reported explicitly, not silently emulated",
+]
+implementation = ["crates/axvora-db/src"]
+docs = ["docs/database/architecture.md", "docs/adr/0002-database-provider-foundation.md"]
+tags = ["database", "provider", "architecture"]
+gates = ["fmt", "check", "clippy", "test", "db-sqlite-integration"]
+required_level = "integration"
+baseline = "implemented"
+
+[[requirements]]
+id = "DB-002"
+title = "SQLite provider verified"
+description = "The optional SQLite provider is verified with real database files for queries, transactions, and migrations."
+priority = "P0"
+dependencies = ["DB-001"]
+acceptance = [
+  "Queries run against a real SQLite database",
+  "Commit and rollback are verified",
+  "Migrations apply, repeat safely, and detect checksum drift",
+]
+implementation = ["crates/axvora-db/src"]
+docs = ["docs/database/providers.md", "docs/database/compatibility-matrix.md"]
+tags = ["database", "provider", "migration"]
+gates = ["fmt", "check", "clippy", "test", "features", "db-sqlite-integration"]
+required_level = "integration"
+limitations = ["Re-verify after the SQLx/native binding upgrade."]
+baseline = "experimental"
+
+[[requirements]]
+id = "DB-003"
+title = "PostgreSQL provider verified against a real server"
+description = "The PostgreSQL provider connects, transacts, recovers, and migrates against a real PostgreSQL instance."
+priority = "P0"
+dependencies = ["DB-001"]
+acceptance = [
+  "Connect to a real PostgreSQL instance",
+  "Verify transaction commit and rollback",
+  "Verify connection recovery",
+  "Verify migrations",
+]
+implementation = ["crates/axvora-db/src"]
+docs = ["docs/database/providers.md", "docs/database/compatibility-matrix.md"]
+tags = ["database", "provider", "migration"]
+gates = ["fmt", "check", "clippy", "test", "features", "db-postgres-live"]
+required_level = "real_provider"
+limitations = ["Requires a PostgreSQL server URL and a running runtime."]
+baseline = "experimental"
+
+[[requirements]]
+id = "DB-004"
+title = "MySQL and MariaDB provider verified against a real server"
+description = "MySQL and MariaDB connect, transact, and migrate against real servers with explicit dialect differences."
+priority = "P1"
+dependencies = ["DB-001"]
+acceptance = [
+  "Connect to real MySQL and MariaDB instances",
+  "Verify transactions and migrations",
+  "Document dialect-specific limitations",
+]
+implementation = ["crates/axvora-db/src"]
+docs = ["docs/database/compatibility-matrix.md"]
+tags = ["database", "provider", "migration"]
+gates = ["fmt", "check", "clippy", "test", "features", "db-mysql-mariadb-live"]
+required_level = "real_provider"
+limitations = ["Requires MySQL/MariaDB servers."]
+baseline = "experimental"
+
+[[requirements]]
+id = "DB-005"
+title = "Provider-neutral transaction lifecycle"
+description = "Owned transactions with consuming commit/rollback, isolation, savepoints, and honest uncertain-commit handling."
+priority = "P0"
+dependencies = ["DB-001"]
+acceptance = [
+  "A transaction is bound to one connection",
+  "Commit and rollback are consuming operations",
+  "Uncertain commit outcomes are reported, never hidden",
+]
+implementation = ["crates/axvora-db/src", "crates/axvora-db/tests/sqlite.rs", "crates/axvora-host/src"]
+docs = ["docs/database/transactions.md", "docs/adr/0006-transaction-lifecycle-contract.md"]
+tags = ["database", "transactions"]
+gates = ["fmt", "check", "clippy", "test", "db-sqlite-integration"]
+required_level = "integration"
+limitations = ["PostgreSQL and MySQL/MariaDB transaction behavior lacks live-server conformance evidence; ORM sessions remain open."]
+baseline = "partial"
+
+[[requirements]]
+id = "DB-006"
+title = "Migrations with plan, status, and rollback"
+description = "Service-owned migrations with checksums, locks, plans, and reviewed destructive-change handling."
+priority = "P1"
+dependencies = ["DB-001"]
+acceptance = [
+  "Apply, repeat, and report pending/applied migrations",
+  "Detect checksum drift and missing files",
+  "Produce a reviewed plan before destructive changes",
+]
+implementation = ["crates/axvora-db/src", "apps/cli/src"]
+docs = ["docs/database/migrations.md"]
+tags = ["database", "migration"]
+gates = ["fmt", "check", "clippy", "test", "db-sqlite-integration"]
+required_level = "integration"
+limitations = []
+baseline = "implemented"
+
+[[requirements]]
+id = "DB-007"
+title = "Multiple named connections and service-scoped injection"
+description = "A service declares zero, one, or many named connections and receives only declared handles."
+priority = "P1"
+dependencies = ["DB-001"]
+acceptance = [
+  "Only databases referenced by active services are opened",
+  "Only declared handles are injected",
+  "Pools shut down after service hooks",
+]
+implementation = ["crates/axvora-host/src", "crates/axvora-db/src"]
+docs = ["docs/database/multi-database.md"]
+tags = ["database", "services"]
+gates = ["fmt", "check", "clippy", "test", "db-sqlite-integration"]
+required_level = "integration"
+baseline = "implemented"
+
+[[requirements]]
+id = "DB-008"
+title = "Optional ORM adapter evaluation"
+description = "Evaluate SQLx, SeaORM, RBatis, SeaQuery, and native drivers with conformance evidence; no unverified mandatory ORM."
+priority = "P2"
+dependencies = ["DB-001"]
+acceptance = [
+  "Each candidate is assessed for compatibility, maintenance, licensing, and conformance",
+  "No ORM is a mandatory framework dependency",
+]
+implementation = ["crates/axvora-db/src"]
+docs = ["docs/database/providers.md"]
+tags = ["database", "provider", "dependency"]
+gates = ["fmt", "check", "clippy"]
+required_level = "compile"
+limitations = ["No ORM adapter is implemented."]
+baseline = "missing"
+
+[[requirements]]
+id = "DB-009"
+title = "Query safety"
+description = "Allow-listed filters, bound placeholders, sort whitelists, and injection tests."
+priority = "P0"
+acceptance = [
+  "Untrusted values are always bound, never concatenated",
+  "Filterable and sortable fields are allow-listed",
+  "Injection attempts are covered by tests",
+]
+implementation = ["crates/axvora-query/src", "crates/axvora-query/src/lib.rs"]
+docs = ["docs/architecture/capabilities.md"]
+tags = ["database", "security", "api"]
+gates = ["query-quality"]
+required_level = "unit"
+baseline = "implemented"
+
+# ---------------------------------------------------------------------------
+# API, identity, authorization, tenancy
+# ---------------------------------------------------------------------------
+
+[[requirements]]
+id = "API-001"
+title = "HTTP API contracts"
+description = "RFC 9457 problem details, validation, bounded pagination, ETags with preconditions, and idempotency keys."
+priority = "P0"
+acceptance = [
+  "Errors use RFC 9457 problem details",
+  "Pagination is bounded and validated",
+  "ETag preconditions and idempotency keys behave per specification",
+]
+implementation = ["crates/axvora-api/src"]
+docs = ["docs/architecture/capabilities.md"]
+tags = ["api", "framework"]
+gates = ["api-quality"]
+required_level = "unit"
+baseline = "implemented"
+
+[[requirements]]
+id = "AUTH-001"
+title = "OIDC and JWKS authentication"
+description = "OIDC discovery metadata, JWT signature/algorithm/issuer/audience/time validation, JWKS rotation, Keycloak helpers, and OAuth2 authorization-code with PKCE."
+priority = "P0"
+dependencies = ["API-001"]
+acceptance = [
+  "Reject tokens with invalid signature, algorithm, issuer, audience, or time claims",
+  "Handle JWKS rotation and fetch failures explicitly",
+  "Never trust arbitrary identity or tenant headers from untrusted clients",
+]
+implementation = ["crates/axvora-auth/src", "crates/axvora-host/src"]
+docs = [
+  "docs/adr/0005-http-security-guard.md",
+  "docs/architecture/capabilities.md",
+  "docs/implementation-status.md",
+]
+tags = ["security", "auth"]
+gates = ["fmt", "check", "clippy", "test", "host-security-tests", "oidc-security-tests"]
+required_level = "integration"
+limitations = ["The host OIDC callback/session flow and real browser-based IdP interoperability are not verified."]
+baseline = "partial"
+
+[[requirements]]
+id = "AUTH-002"
+title = "Deny-by-default authorization"
+description = "RBAC/ABAC policy chain with resource permissions enforced in use cases and persistence boundaries."
+priority = "P0"
+dependencies = ["AUTH-001"]
+acceptance = [
+  "Authorization denies when no policy grants access",
+  "Enforcement is not limited to HTTP middleware",
+  "Tenant mismatches are rejected",
+]
+implementation = ["crates/axvora-authz/src", "crates/axvora-host/src"]
+docs = ["docs/adr/0005-http-security-guard.md"]
+tags = ["security", "auth", "tenancy"]
+gates = ["fmt", "check", "clippy", "test", "host-security-tests"]
+required_level = "unit"
+baseline = "implemented"
+
+[[requirements]]
+id = "TEN-001"
+title = "Tenant isolation across persistence, caches, events, jobs, and audit"
+description = "Tenant guards exist at every data boundary, not only in HTTP extractors."
+priority = "P0"
+dependencies = ["AUTH-002", "DB-001"]
+acceptance = [
+  "Queries cannot read or write another tenant's rows",
+  "Caches, events, jobs, reports, storage, and audit records are tenant-scoped",
+  "Isolation is covered by regression tests",
+]
+implementation = ["crates/axvora-tenancy/src", "crates/axvora-host/src", "crates/axvora-query/src", "crates/axvora-storage/src", "crates/axvora-jobs/src", "crates/axvora-audit/src", "crates/axvora-messaging/src"]
+docs = ["docs/architecture/capabilities.md", "docs/implementation-status.md", "docs/audit/storage.md", "docs/adr/0015-durable-tenant-audit-store.md"]
+tags = ["security", "tenancy", "database"]
+gates = ["fmt", "check", "clippy", "test", "host-security-tests", "jobs-sqlite-tenant-integration", "messaging-sqlite-tenant-integration", "audit-sqlite-tenant-integration"]
+required_level = "integration"
+limitations = ["Tenant-aware query compilation, storage, jobs, messaging, and audit storage have scoped contracts with SQLite regression coverage, but arbitrary persistence SQL remains app-owned. Existing unscoped inbox rows are not assigned to tenants automatically; cache/report isolation is not implemented. PostgreSQL and MySQL tenant SQL compiles but lacks live-provider conformance evidence."]
+baseline = "partial"
+
+# ---------------------------------------------------------------------------
+# Platform capabilities
+# ---------------------------------------------------------------------------
+
+[[requirements]]
+id = "MSG-001"
+title = "Durable broker messaging with outbox and inbox"
+description = "Versioned typed contracts, at-least-once delivery, idempotent consumers, retries, DLQ, and replay."
+priority = "P0"
+dependencies = ["DB-001"]
+acceptance = [
+  "Outbox records commit atomically with business mutations",
+  "Duplicate delivery and concurrent consumers are handled",
+  "Broker outage, retry, DLQ, and replay are tested",
+]
+implementation = ["crates/axvora-messaging/src"]
+docs = ["docs/architecture/capabilities.md"]
+tags = ["messaging", "distributed", "database"]
+gates = ["fmt", "check", "clippy", "test", "msg-redis-live"]
+required_level = "real_provider"
+limitations = ["SQLite transaction atomicity is unit/integration tested; PostgreSQL and MySQL compile support is unverified against live servers. Redis Streams, consumer recovery, dead-lettering, and replay compile but need live-provider conformance; no Redis server is available in this environment."]
+baseline = "partial"
+
+[[requirements]]
+id = "JOB-001"
+title = "Durable jobs worker"
+description = "Worker process consuming durable jobs with leases, bounded retry, cron, cancellation, and recovery."
+priority = "P1"
+dependencies = ["DB-001", "MSG-001"]
+acceptance = [
+  "Jobs survive restart and recover pending work",
+  "Retries are bounded with backoff and jitter",
+  "Cancellation and deadlines are honored",
+]
+implementation = ["crates/axvora-jobs/src"]
+docs = ["docs/architecture/capabilities.md"]
+tags = ["jobs", "distributed"]
+gates = ["fmt", "check", "clippy", "test", "jobs-sqlite-tenant-integration"]
+required_level = "integration"
+limitations = []
+baseline = "implemented"
+
+[[requirements]]
+id = "STOR-001"
+title = "Object storage providers"
+description = "Filesystem plus S3-compatible and Azure Blob providers with streaming, metadata, and retention."
+priority = "P1"
+acceptance = [
+  "Streaming upload and download do not buffer whole objects",
+  "Path traversal and unsafe names are rejected",
+  "Provider conformance tests cover the same contract",
+]
+implementation = ["crates/axvora-storage/src"]
+docs = ["docs/architecture/capabilities.md"]
+tags = ["storage", "provider"]
+gates = ["fmt", "check", "clippy", "test", "storage-integration"]
+required_level = "integration"
+limitations = []
+baseline = "implemented"
+
+[[requirements]]
+id = "DOC-001"
+title = "Documents and PDF export"
+description = "Typed-block documents with escaping and optional PDF rendering."
+priority = "P2"
+acceptance = [
+  "HTML and Markdown escaping are verified",
+  "Unresolved placeholders are explicit",
+  "PDF export is optional and offline-safe",
+]
+implementation = ["crates/axvora-documents/src"]
+docs = ["docs/architecture/capabilities.md"]
+tags = ["documents"]
+gates = ["fmt", "check", "clippy", "test"]
+required_level = "unit"
+limitations = []
+baseline = "implemented"
+
+[[requirements]]
+id = "IMP-001"
+title = "Import and export pipelines"
+description = "Streaming CSV, JSON-lines, XML, and XLSX with validation, formula-injection neutralization, and background reports."
+priority = "P1"
+acceptance = [
+  "Large inputs are streamed with bounded memory",
+  "Spreadsheet formula injection is neutralized",
+  "Failures report row/field context",
+]
+implementation = ["crates/axvora-transfer/src"]
+docs = ["docs/architecture/capabilities.md"]
+tags = ["import_export"]
+gates = ["fmt", "check", "clippy", "test", "transfer-integration"]
+required_level = "integration"
+limitations = []
+baseline = "implemented"
+
+[[requirements]]
+id = "NOTIF-001"
+title = "Notification transports"
+description = "SMTP, Mailgun, templates, localization, in-app notifications, and optional webhooks."
+priority = "P2"
+acceptance = [
+  "Templates are localized and escaped",
+  "Preferences are honored",
+  "Transport failures are retried safely or surfaced",
+]
+implementation = ["crates/axvora-notifications/src"]
+docs = ["docs/architecture/capabilities.md"]
+tags = ["notifications"]
+gates = ["fmt", "check", "clippy", "test", "notif-integration"]
+required_level = "integration"
+limitations = []
+baseline = "implemented"
+
+[[requirements]]
+id = "WF-001"
+title = "Workflow approvals and reminders"
+description = "Validated state machines, tasks, approvals, reminders, recurrence, and timezone handling."
+priority = "P2"
+acceptance = [
+  "Illegal state transitions are rejected",
+  "History records who changed what and when",
+  "Reminders respect timezones",
+]
+implementation = ["crates/axvora-workflow/src", "crates/axvora-calendar/src"]
+docs = ["docs/architecture/capabilities.md"]
+tags = ["workflow"]
+gates = ["fmt", "check", "clippy", "test"]
+required_level = "unit"
+limitations = []
+baseline = "implemented"
+
+[[requirements]]
+id = "OBS-001"
+title = "Observability and instrumentation"
+description = "Structured tracing, optional OpenTelemetry and Prometheus, context propagation, and bounded metric cardinality."
+priority = "P1"
+dependencies = ["FW-001"]
+acceptance = [
+  "Requests, service calls, events, and jobs propagate trace context",
+  "Latency, errors, queue lag, and pool pressure are instrumented",
+  "User, tenant, and message ids are not used as unbounded labels",
+]
+implementation = ["crates/axvora-observability/src", "crates/axvora-host/src"]
+docs = ["docs/architecture/capabilities.md"]
+tags = ["observability"]
+gates = ["fmt", "check", "clippy", "test", "obs-integration"]
+required_level = "integration"
+limitations = []
+baseline = "implemented"
+
+[[requirements]]
+id = "RES-001"
+title = "Resilience"
+description = "Timeouts, bounded retries, circuit breakers, backpressure, and graceful degradation."
+priority = "P1"
+dependencies = ["FW-001"]
+acceptance = [
+  "Every outbound call has a timeout",
+  "Retries are bounded and only for proven-safe operations",
+  "Backpressure and cancellation are honored",
+]
+implementation = ["crates/axvora-resilience/src", "crates/axvora-host/src"]
+docs = ["docs/architecture/capabilities.md"]
+tags = ["resilience", "observability"]
+gates = ["fmt", "check", "clippy", "test"]
+required_level = "unit"
+limitations = []
+baseline = "implemented"
+
+# ---------------------------------------------------------------------------
+# Developer experience
+# ---------------------------------------------------------------------------
+
+[[requirements]]
+id = "DX-001"
+title = "Developer CLI workflows"
+description = "new/add/dev/doctor/service/db commands with inspectable generated code and no Docker requirement for minimal apps."
+priority = "P1"
+dependencies = ["FW-001"]
+acceptance = [
+  "Generated projects compile outside the framework workspace",
+  "Generation never overwrites user edits",
+  "Minimal applications run without Docker",
+]
+implementation = ["apps/cli/src", "justfile"]
+docs = ["docs/configuration.md"]
+tags = ["cli", "services", "documentation"]
+gates = ["fmt", "check", "clippy", "test", "cli-extract-integration"]
+required_level = "integration"
+limitations = []
+baseline = "implemented"
+
+# ---------------------------------------------------------------------------
+# Quality, security, performance, documentation, release
+# ---------------------------------------------------------------------------
+
+[[requirements]]
+id = "CRYPTO-001"
+title = "Versioned cryptographic policy and inventory"
+description = "A versioned crypto policy validates security requirements, while a machine-readable inventory records algorithms and deployment dependencies without secret material."
+priority = "P0"
+acceptance = [
+  "Policy separates transport, authentication, signature, and storage requirements",
+  "Mandatory hybrid TLS policies reject classical fallback and expired exceptions",
+  "Inventory records provider versions and end-to-end components without private or secret key material",
+  "Inventory consistency is checked against the resolved dependency lockfile",
+]
+implementation = ["crates/axvora-crypto/src", "scripts/check_crypto_inventory.py"]
+docs = ["docs/security/cryptographic-architecture.md", "docs/security/crypto-policy.md", "docs/security/crypto-inventory.md"]
+tags = ["security", "crypto", "inventory", "policy"]
+gates = ["fmt", "check", "clippy", "crypto-tests", "crypto-inventory", "audit", "deny"]
+required_level = "unit"
+limitations = ["No external CBOM export or runtime inventory discovery is claimed."]
+
+[[requirements]]
+id = "CRYPTO-002"
+title = "Hybrid post-quantum TLS transport"
+description = "An optional Rustls and AWS-LC-RS transport adapter enforces TLS policy, validates peers, disables replayable early data, and reports negotiated security properties."
+priority = "P0"
+dependencies = ["CRYPTO-001"]
+acceptance = [
+  "TLS 1.3 supports RFC 10024 X25519MLKEM768 and any additional groups supported by the selected provider",
+  "Preferred hybrid negotiation may fall back only when policy allows it; required mode fails closed",
+  "Certificate-chain and hostname validation cannot be disabled through the public adapter",
+  "Mutual TLS is configurable and untrusted or hostname-mismatched peers are rejected",
+  "Negotiated protocol, key exchange, and resumed-session state are observable; a resumed hybrid-required session is accepted only when the provider reports a fresh approved hybrid key exchange",
+]
+implementation = ["crates/axvora-crypto/src/rustls_aws_lc.rs"]
+docs = ["docs/security/post-quantum.md", "docs/security/compatibility-matrix.md"]
+tags = ["security", "crypto", "tls", "pqc"]
+gates = ["fmt", "check", "clippy", "crypto-tests", "crypto-tls-integration", "audit", "deny"]
+required_level = "integration"
+limitations = ["TLS gateway/proxy/database/broker path verification remains deployment-specific."]
+
+[[requirements]]
+id = "CRYPTO-003"
+title = "Authenticated envelope encryption"
+description = "Established AEAD and envelope-encryption providers protect data with per-object DEKs, separately managed KEKs, authenticated context, and versioned ciphertext."
+priority = "P0"
+dependencies = ["CRYPTO-001", "CRYPTO-004"]
+acceptance = [
+  "Tampering, wrong keys, and tenant or resource context mismatches fail closed",
+  "Data keys and key-encryption keys have distinct roles and permissions",
+  "Large-object encryption uses an established interoperable format rather than a custom streaming protocol",
+  "Key-provider failure never falls back to plaintext",
+]
+implementation = ["crates/axvora-crypto/src"]
+docs = ["docs/security/envelope-encryption.md", "docs/security/key-management.md"]
+tags = ["security", "crypto", "encryption", "data"]
+gates = ["fmt", "check", "clippy", "crypto-tests", "crypto-openbao-live", "audit", "deny"]
+required_level = "integration"
+
+[[requirements]]
+id = "CRYPTO-004"
+title = "External key-management contracts"
+description = "Narrow provider contracts support key generation, identification, versioning, rotation, revocation, rewrapping, audit, backup, and recovery without making a remote KMS mandatory."
+priority = "P0"
+acceptance = [
+  "Applications can run without an external KMS unless they opt into application-level encryption",
+  "Unavailability fails closed without plaintext fallback",
+  "Key-use and administrative permissions are separated",
+  "Key deletion is guarded while retained ciphertext still depends on the key",
+]
+implementation = ["crates/axvora-crypto/src", "crates/axvora-host/src"]
+docs = ["docs/security/key-management.md"]
+tags = ["security", "crypto", "kms"]
+gates = ["fmt", "check", "clippy", "crypto-tests", "crypto-openbao-live", "audit", "deny"]
+required_level = "integration"
+
+[[requirements]]
+id = "CRYPTO-005"
+title = "Cryptographic dependency and policy gates"
+description = "Harness verification blocks crypto policy drift, inventory inconsistency, dependency advisories, insecure TLS negotiation, key-management regressions, and migration failures."
+priority = "P0"
+acceptance = [
+  "Security requirements are registered in the harness and cannot be marked verified without fresh evidence",
+  "RustSec, license, source, and crypto inventory checks run through existing security gates",
+  "Provider, TLS, key-management, and migration test gates fail closed on regression",
+]
+implementation = [".harness/requirements.toml", ".harness/quality-gates.toml", "scripts/check_crypto_inventory.py"]
+docs = ["docs/harness/quickstart.md", "docs/security/cryptographic-architecture.md"]
+tags = ["security", "crypto", "harness", "dependency"]
+gates = ["fmt", "check", "clippy", "crypto-tests", "crypto-inventory", "audit", "deny"]
+required_level = "unit"
+
+[[requirements]]
+id = "CRYPTO-006"
+title = "Post-quantum signature provider"
+description = "A maintained provider offers standardized ML-DSA or SLH-DSA through interoperable formats without inventing JWT algorithm identifiers or claiming unsupported identity-provider interoperability."
+priority = "P1"
+dependencies = ["CRYPTO-001"]
+acceptance = [
+  "Invalid signatures and unsupported identifiers are rejected",
+  "FIPS 204 and FIPS 205 implementations are distinguished from protocol interoperability",
+  "RFC 9964, RFC 9881, and composite formats are handled according to their current standards status",
+]
+implementation = ["crates/axvora-crypto/src"]
+docs = ["docs/security/post-quantum.md", "docs/security/compatibility-matrix.md"]
+tags = ["security", "crypto", "signatures", "pqc"]
+gates = ["fmt", "check", "clippy", "crypto-tests", "crypto-pq-signatures", "audit", "deny"]
+required_level = "integration"
+limitations = ["Signature interoperability with OIDC providers is unverified."]
+
+[[requirements]]
+id = "CRYPTO-007"
+title = "SPIFFE workload identity"
+description = "Optional SPIFFE/SPIRE integration validates trust domains and short-lived X.509-SVIDs independently of application-user identity."
+priority = "P1"
+dependencies = ["CRYPTO-002"]
+acceptance = [
+  "Workload identity rotates without long-lived static credentials",
+  "Trust domain and service authorization are enforced",
+  "Identity-provider outages fail closed for required workload paths",
+]
+implementation = ["crates/axvora-crypto/src", "crates/axvora-host/src"]
+docs = ["docs/security/workload-identity.md"]
+tags = ["security", "crypto", "identity", "spiffe"]
+gates = ["fmt", "check", "clippy", "crypto-tests", "crypto-spiffe-integration", "audit", "deny"]
+required_level = "integration"
+
+[[requirements]]
+id = "CRYPTO-008"
+title = "Resumable cryptographic migration"
+description = "Ciphertext and key migrations are checkpointed, auditable, integrity-verified, policy-versioned, resumable, and non-destructive by default."
+priority = "P1"
+dependencies = ["CRYPTO-003", "CRYPTO-004"]
+acceptance = [
+  "New writes use the active approved policy while legacy reads require explicit authorization",
+  "Interrupted work resumes from a verified checkpoint without downgrade",
+  "Rollback plans preserve decryptability and never delete required keys automatically",
+]
+implementation = ["crates/axvora-crypto/src"]
+docs = ["docs/security/migration.md"]
+tags = ["security", "crypto", "migration"]
+gates = ["fmt", "check", "clippy", "crypto-tests", "crypto-migration", "audit", "deny"]
+required_level = "integration"
+
+[[requirements]]
+id = "SEC-001"
+title = "Security verification of trust boundaries"
+description = "OWASP ASVS/API-informed review of auth, tenant isolation, input validation, secrets, SSRF, and dependency risk."
+priority = "P0"
+acceptance = [
+  "Trust boundaries are documented and tested",
+  "Secrets and sensitive payloads never appear in logs or errors",
+  "Dependency advisories, licenses, and sources are checked",
+]
+implementation = ["scripts/check_security.py", "crates/axvora-host/src"]
+docs = ["docs/engineering/security-standards.md"]
+tags = ["security"]
+gates = ["fmt", "check", "clippy", "test", "deny", "security-scan", "host-security-tests"]
+required_level = "integration"
+limitations = ["No independent security review has been recorded."]
+baseline = "partial"
+
+[[requirements]]
+id = "TEST-001"
+title = "Testing strategy across providers and failure paths"
+description = "Unit, contract, lifecycle, provider-conformance, integration, property, concurrency, and end-to-end tests as relevant."
+priority = "P0"
+acceptance = [
+  "Skipped tests are never counted as verified support",
+  "Failure, recovery, and concurrency paths are covered",
+  "Real providers are used where guarantees depend on them",
+]
+implementation = ["tools/harness/src", "crates"]
+docs = ["docs/engineering/testing-strategy.md"]
+tags = ["testing"]
+gates = ["fmt", "check", "clippy", "test", "http-integration", "db-sqlite-integration"]
+required_level = "integration"
+baseline = "partial"
+
+[[requirements]]
+id = "PERF-001"
+title = "Performance evidence"
+description = "Benchmark against plain Axum, comparable APYRA workloads, and native drivers under equivalent conditions."
+priority = "P2"
+acceptance = [
+  "Benchmarks are reproducible with documented environment",
+  "Claims are backed by measurements, never invented",
+  "Optimizations target measured bottlenecks",
+]
+implementation = ["benchmarks"]
+docs = ["docs/engineering/performance-policy.md"]
+tags = ["performance"]
+gates = ["fmt", "check", "clippy"]
+required_level = "integration"
+limitations = ["No benchmark evidence has been recorded."]
+baseline = "missing"
+
+[[requirements]]
+id = "DOCS-001"
+title = "Documentation accuracy"
+description = "Documentation index, ADRs, compatibility matrices, runbooks, and implementation status match actual behavior."
+priority = "P1"
+acceptance = [
+  "Every documented command and link resolves",
+  "Implementation status is evidence-based",
+  "Examples compile",
+]
+implementation = ["docs/index.md", "docs/implementation-status.md"]
+docs = ["docs/index.md"]
+tags = ["documentation"]
+gates = ["fmt", "check"]
+required_level = "compile"
+baseline = "implemented"
+
+[[requirements]]
+id = "REL-001"
+title = "Release readiness"
+description = "Complete requirement verification, reproducible builds, security review, SBOM, API compatibility, and benchmark evidence."
+priority = "P1"
+dependencies = ["SEC-001", "TEST-001"]
+acceptance = [
+  "All P0 requirements are verified with fresh evidence",
+  "No blocking security finding remains open",
+  "Packaging, semver, and documentation gates pass",
+]
+implementation = ["Cargo.toml", "justfile", "deny.toml"]
+docs = ["docs/engineering/definition-of-done.md", "docs/harness/quality-gates.md"]
+tags = ["release"]
+gates = ["fmt", "check", "clippy", "test", "doc", "deny", "machete"]
+required_level = "production"
+limitations = ["Production readiness is not claimed."]
+baseline = "missing"
+
+[[requirements]]
+id = "HARNESS-001"
+title = "Agentic engineering harness"
+description = "Executable, testable, persistent engineering system with dependency-aware tasks, evidence-based verification, and session continuity."
+priority = "P0"
+acceptance = [
+  "Requirements are machine-readable and cannot silently disappear",
+  "A task is verified only with fresh passing evidence at the required level",
+  "State survives interrupted sessions and corrupted documents",
+  "Harness self-evaluations prove invalid implementations cannot be marked verified",
+]
+implementation = ["tools/harness/src", "tools/harness/tests", ".harness"]
+docs = ["docs/harness/architecture.md", "docs/harness/evaluations.md"]
+tags = ["harness", "testing", "documentation"]
+gates = ["fmt-harness", "clippy-harness", "test-harness", "check"]
+required_level = "unit"
+baseline = "implemented"
+
+# ---------------------------------------------------------------------------
+# Optional AI infrastructure
+# ---------------------------------------------------------------------------
+
+[[requirements]]
+id = "AI-001"
+title = "Provider-neutral AI contracts and capability metadata"
+description = "An independently usable optional AI capability defines typed model contracts, explicit capabilities, a provider registry, and deterministic test providers without pulling AI dependencies into applications that do not enable it."
+priority = "P0"
+acceptance = [
+  "Chat has a typed provider-neutral contract; cataloged unsupported operations return explicit errors until their dedicated contracts are implemented",
+  "Model identity and capability metadata distinguish tool calling, structured output, modalities, streaming, and context limits",
+  "The AI crate has no mandatory provider SDK and the base facade does not enable AI",
+  "Deterministic tests exercise the public contracts without network access",
+]
+implementation = ["crates/axvora-ai/src", "crates/axvora-ai/tests/contracts.rs", "crates/axvora/Cargo.toml", "crates/axvora/src"]
+docs = ["docs/ai/architecture.md", "docs/adr/0010-ai-capability-boundary.md"]
+tags = ["ai", "provider", "architecture"]
+gates = ["fmt", "check", "clippy", "test", "features", "architecture"]
+required_level = "unit"
+
+[[requirements]]
+id = "AI-019"
+title = "Capability-specific model interfaces"
+description = "Model capabilities use separate typed interfaces for chat, completion, embeddings, reranking, vision, transcription, speech synthesis, and image generation."
+priority = "P0"
+dependencies = ["AI-001"]
+acceptance = [
+  "Chat, completion, embedding, reranking, vision, audio transcription, speech synthesis, and image generation each have capability-specific Rust request/response contracts",
+  "Streaming, structured output, tool calling, response formats, context limits, and provider-specific functions are explicitly declared",
+  "Providers implement only the interfaces they support and unsupported operations fail with typed errors",
+  "Conformance fixtures verify capability metadata matches callable operations",
+]
+implementation = ["crates/axvora-ai/src", "crates/axvora-ai/tests/capabilities.rs", ".harness/quality-gates.toml", "justfile"]
+docs = ["docs/ai/architecture.md", "docs/ai/providers.md"]
+tags = ["ai", "provider", "capabilities"]
+gates = ["fmt", "check", "clippy", "ai-provider-conformance", "test"]
+required_level = "unit"
+
+[[requirements]]
+id = "AI-002"
+title = "Replaceable model providers and gateway"
+description = "Optional provider adapters implement the AI contracts for approved local and cloud providers, while a gateway exposes only verified capabilities and preserves provider-native options."
+priority = "P0"
+dependencies = ["AI-001"]
+acceptance = [
+  "Local and cloud adapters are independently optional and can be replaced without changing application logic",
+  "Provider/model capability support is documented and unsupported calls fail explicitly",
+  "Requests propagate cancellation and deadlines and do not retry non-idempotent operations blindly",
+  "Provider credentials stay outside ordinary configuration and logs",
+]
+implementation = ["crates/axvora-ai/src/providers", "crates/axvora-ai/src/gateway", "crates/axvora-ai/src/model.rs", "crates/axvora-ai/tests/provider_conformance.rs"]
+docs = ["docs/ai/providers.md", "docs/ai/compatibility-matrix.md"]
+tags = ["ai", "provider", "gateway"]
+gates = ["fmt", "check", "clippy", "features", "ai-provider-conformance", "audit", "deny"]
+required_level = "integration"
+
+[[requirements]]
+id = "AI-003"
+title = "Deterministic model routing and privacy policies"
+description = "Model selection obeys deterministic capability, health, cost, latency, locality, and data-classification policies; LLM output cannot grant provider access or weaken privacy requirements."
+priority = "P0"
+dependencies = ["AI-001", "AI-002"]
+acceptance = [
+  "Routing strategies are replaceable and fallback chains are bounded",
+  "Local-only and confidential inputs cannot fall back to an unapproved cloud provider",
+  "Security-critical routing decisions are deterministic and auditable",
+  "Duplicate billable requests and unbounded retry loops are prevented or explicitly surfaced",
+]
+implementation = ["crates/axvora-ai/src/routing.rs", "crates/axvora-ai/src/security.rs"]
+docs = ["docs/ai/model-routing.md", "docs/ai/privacy.md"]
+tags = ["ai", "routing", "privacy", "security"]
+gates = ["fmt", "check", "clippy", "ai-provider-policy", "test"]
+required_level = "unit"
+
+[[requirements]]
+id = "AI-004"
+title = "Official MCP client and server transports"
+description = "Optional MCP adapters use the official Rust SDK and verified protocol versions for client and server operation over stdio and Streamable HTTP."
+priority = "P0"
+dependencies = ["AI-001"]
+acceptance = [
+  "Protocol-version negotiation and capability negotiation are verified against supported MCP versions",
+  "Tools, resources, resource templates, prompts, notifications, pagination, cancellation, progress, and structured results use the SDK contracts",
+  "Stdio and Streamable HTTP are independently optional and experimental protocol features are opt-in",
+  "Transport errors, timeouts, output bounds, and shutdown are explicit",
+]
+implementation = ["crates/axvora-ai/src/mcp.rs", "crates/axvora-ai/Cargo.toml", "crates/axvora-ai/tests/mcp_conformance.rs"]
+docs = ["docs/ai/mcp.md", "docs/ai/compatibility-matrix.md"]
+tags = ["ai", "mcp", "protocol"]
+gates = ["fmt", "check", "clippy", "features", "ai-mcp-conformance", "audit", "deny"]
+required_level = "integration"
+
+[[requirements]]
+id = "AI-005"
+title = "Authorized tool registry and MCP service exposure"
+description = "One authoritative registry validates local and external tools, and services explicitly expose approved application use cases through typed MCP contracts and existing authorization boundaries."
+priority = "P0"
+dependencies = ["AI-001", "AI-004"]
+acceptance = [
+  "Tool ids, versions, input/output schemas, permissions, tenant scope, side effects, timeouts, resource limits, idempotency, approval, and audit policy are explicit",
+  "Model-proposed arguments are validated and authorized outside the model before execution",
+  "Service owners explicitly register MCP tools; REST routes and database tables are never exposed automatically",
+  "External tool names are namespaced and schema or permission changes require review",
+]
+implementation = ["crates/axvora-ai/src/tools/mod.rs", "crates/axvora-ai/src/mcp.rs", "crates/axvora-ai/tests/tool_authorization.rs"]
+docs = ["docs/ai/tools.md", "docs/ai/mcp.md"]
+tags = ["ai", "mcp", "tools", "authorization"]
+gates = ["fmt", "check", "clippy", "ai-tool-authorization", "ai-mcp-conformance", "host-security-tests"]
+required_level = "integration"
+
+[[requirements]]
+id = "AI-006"
+title = "Bounded composable agent runtime"
+description = "An optional agent runtime composes instructions, models, typed tools, retrieval, state, checkpoints, cancellation, budgets, and human approvals without making simple AI calls depend on agents."
+priority = "P1"
+dependencies = ["AI-001", "AI-005"]
+acceptance = [
+  "Single-agent execution supports typed output, explicit context, checkpoints, cancellation, deadlines, and token/tool-call budgets",
+  "Consequential actions pause for approval bound to the exact action, parameters, identity, and expiry",
+  "Failures and recovery preserve authorization and do not repeat unsafe side effects",
+  "Applications can use model calls and tools without enabling autonomous agents",
+]
+implementation = ["crates/axvora-ai/src/agents/mod.rs", "crates/axvora-ai/tests/agent_budgets.rs"]
+docs = ["docs/ai/agents.md", "docs/ai/security.md"]
+tags = ["ai", "agents", "security"]
+gates = ["fmt", "check", "clippy", "ai-agent-budgets", "ai-tool-authorization", "test"]
+required_level = "integration"
+
+[[requirements]]
+id = "AI-007"
+title = "Bounded agent orchestration and A2A interoperability"
+description = "Optional multi-agent patterns and A2A protocol adapters reuse host identity, authorization, jobs, messaging, and discovery while bounding delegated authority and resource use."
+priority = "P2"
+dependencies = ["AI-006"]
+acceptance = [
+  "Sequential, parallel, supervisor/worker, specialist, handoff, evaluator, and deterministic graph patterns have explicit execution limits",
+  "Delegation depth, concurrency, deadlines, token/cost budgets, cancellation, and failures are bounded and traced",
+  "Delegated authorization cannot exceed the originating caller and recursive delegation is stopped",
+  "A2A agents remain distinct from MCP tools and supported protocol features are documented",
+]
+implementation = ["crates/axvora-ai/src/orchestration.rs", "crates/axvora-ai/src/a2a.rs"]
+docs = ["docs/ai/agents.md", "docs/ai/a2a.md"]
+tags = ["ai", "agents", "a2a"]
+gates = ["fmt", "check", "clippy", "features", "ai-agent-budgets", "ai-multi-agent", "ai-protocol-conformance", "ai-tool-authorization"]
+required_level = "integration"
+
+[[requirements]]
+id = "AI-008"
+title = "Tenant-scoped replaceable AI memory"
+description = "Conversation state, explicit long-term memory, and checkpoints use replaceable providers with retention, deletion, export, provenance, and data-protection rules."
+priority = "P1"
+dependencies = ["AI-001"]
+acceptance = [
+  "In-memory development, SQLite, PostgreSQL, and optional Redis/Valkey providers are evaluated and scoped independently",
+  "Tenant and user access checks apply on reads, writes, export, and deletion",
+  "Secrets and sensitive inputs are not persisted by default and inferred memories retain uncertain provenance",
+  "Memory updates cannot change authorization or provider-access policies",
+]
+implementation = ["crates/axvora-ai/src/memory/mod.rs", "crates/axvora-ai/src/memory/sqlite.rs", "crates/axvora-ai/src/memory/postgres.rs", "crates/axvora-ai/src/agents/mod.rs", "crates/axvora-ai/tests/memory_isolation.rs", "crates/axvora-ai/tests/memory_privacy.rs"]
+docs = ["docs/ai/memory.md", "docs/ai/privacy.md", "docs/ai/agents.md"]
+tags = ["ai", "memory", "tenancy", "privacy"]
+gates = ["fmt", "check", "clippy", "ai-memory-isolation", "ai-privacy", "test"]
+required_level = "integration"
+
+[[requirements]]
+id = "AI-009"
+title = "Embeddings, vector storage, and authorized retrieval"
+description = "Provider-neutral embedding, vector, and RAG contracts support provenance-preserving ingestion, search, authorization, deletion, reindexing, and reproducible evaluation."
+priority = "P1"
+dependencies = ["AI-001", "AI-002"]
+acceptance = [
+  "Embedding dimensions and model versions are validated and incompatible vector spaces require explicit migration",
+  "Vector providers report differences in metrics, filtering, indexes, and consistency instead of hiding them",
+  "Ingestion preserves source identity, hashes, metadata, deduplication, deletion, and reindexing behavior",
+  "Tenant and resource authorization is enforced during retrieval before content reaches a model",
+  "Retrieved content is treated as untrusted data and citations preserve source provenance",
+]
+implementation = ["crates/axvora-ai/src/embeddings.rs", "crates/axvora-ai/src/vector.rs", "crates/axvora-ai/src/retrieval.rs"]
+docs = ["docs/ai/embeddings.md", "docs/ai/rag.md", "docs/ai/compatibility-matrix.md"]
+tags = ["ai", "rag", "embeddings", "vector", "authorization"]
+gates = ["fmt", "check", "clippy", "ai-retrieval-access", "ai-provider-conformance", "test"]
+required_level = "integration"
+
+[[requirements]]
+id = "AI-010"
+title = "Versioned prompts and validated structured output"
+description = "Prompt construction and typed outputs are versioned, auditable, localized where needed, and validated independently from probabilistic model behavior."
+priority = "P0"
+dependencies = ["AI-001"]
+acceptance = [
+  "Prompt variables and output types are validated, and trusted instructions remain separate from untrusted input and retrieved content",
+  "Provider-native structured output is capability-gated and invalid results return typed errors",
+  "Correction attempts are bounded and business invariants are checked outside model schemas",
+  "Secrets are not placed in prompts and prompt versions support change tracking and rollback",
+]
+implementation = ["crates/axvora-ai/src/prompts.rs", "crates/axvora-ai/src/structured.rs"]
+docs = ["docs/ai/prompts.md", "docs/ai/structured-output.md"]
+tags = ["ai", "prompts", "structured-output"]
+gates = ["fmt", "check", "clippy", "ai-structured-output", "ai-privacy", "test"]
+required_level = "unit"
+
+[[requirements]]
+id = "AI-011"
+title = "Durable AI workflows and background inference"
+description = "AI tasks compose with AXVORA jobs and workflow infrastructure using checkpoints, pause/resume, approval, retry, cancellation, and idempotent side effects."
+priority = "P1"
+dependencies = ["AI-005", "AI-006"]
+acceptance = [
+  "Long-running inference, batch work, and document processing expose progress and cancellation",
+  "Resume and retry do not duplicate billable calls or external side effects without an explicit idempotency strategy",
+  "Deterministic state transitions remain separate from probabilistic model decisions",
+  "Workflow state and checkpoints preserve tenant authorization and provenance",
+]
+implementation = ["crates/axvora-ai/src/workflows.rs", "crates/axvora-jobs/src/lib.rs", "crates/axvora-jobs/src/sql.rs", "crates/axvora-workflow/src"]
+docs = ["docs/ai/workflows.md"]
+tags = ["ai", "workflows", "jobs", "reliability"]
+gates = ["fmt", "check", "clippy", "ai-agent-budgets", "test"]
+required_level = "integration"
+
+[[requirements]]
+id = "AI-012"
+title = "AI security, governance, and data sovereignty"
+description = "AI access is deny-by-default and enforced outside models across tools, resources, providers, tenants, workflows, and external services."
+priority = "P0"
+dependencies = ["AI-001", "AI-003", "AI-005"]
+acceptance = [
+  "Tool and provider access uses explicit permission and data-classification policies independent of model output",
+  "Local-only, sensitive-data, region, retention, logging, and external-access policies fail closed",
+  "Approval is bound to the exact action, parameters, principal, and expiry and cannot be reused with changed parameters",
+  "SSRF, unsafe redirects, token audience confusion, prompt injection impact, output limits, and audit redaction are tested",
+  "Prompts, completions, arguments, credentials, and sensitive retrieval content are not logged by default",
+]
+implementation = ["crates/axvora-ai/src/security.rs", "crates/axvora-ai/src/gateway/mod.rs", "crates/axvora-ai/src/tools/mod.rs", "crates/axvora-ai/src/agents/mod.rs", "crates/axvora-ai/src/memory/mod.rs", "crates/axvora-ai/src/a2a.rs", "crates/axvora-host/src", "crates/axvora-authz/src", "crates/axvora-tenancy/src"]
+docs = ["docs/ai/security.md", "docs/ai/privacy.md", "docs/ai/tools.md", "docs/ai/providers.md"]
+tags = ["ai", "security", "privacy", "authorization"]
+gates = ["fmt", "check", "clippy", "ai-tool-authorization", "ai-provider-policy", "ai-privacy", "ai-a2a-security", "ai-agent-budgets", "ai-memory-isolation", "oidc-security-tests", "deny", "audit"]
+required_level = "integration"
+
+[[requirements]]
+id = "AI-013"
+title = "AI telemetry without sensitive payloads"
+description = "AI operations integrate bounded OpenTelemetry GenAI metrics and traces with existing AXVORA observability while distinguishing estimates from provider billing."
+priority = "P1"
+dependencies = ["AI-002"]
+acceptance = [
+  "Provider, model, durations, time-to-first-token, token usage, routing, tool, retrieval, workflow, and failure signals are instrumented where available",
+  "Prompt text, tool arguments, user, tenant, and message identifiers are not emitted as metric labels or default trace payloads",
+  "Estimated cost is labeled separately from actual provider billing",
+  "Instrumentation is optional and does not change model behavior when disabled",
+]
+implementation = ["crates/axvora-ai/src/telemetry.rs", "crates/axvora-ai/src/gateway/mod.rs", "crates/axvora-ai/Cargo.toml", "Cargo.toml"]
+docs = ["docs/ai/observability.md"]
+tags = ["ai", "observability", "privacy"]
+gates = ["fmt", "check", "clippy", "ai-telemetry-privacy", "ai-privacy", "test"]
+required_level = "integration"
+
+[[requirements]]
+id = "AI-014"
+title = "Reproducible AI evaluation framework"
+description = "Deterministic provider fixtures and reproducible evaluations cover contracts, authorization, retrieval, citations, workflows, regressions, latency, and cost without relying only on model judges."
+priority = "P1"
+dependencies = ["AI-001", "AI-005", "AI-009"]
+acceptance = [
+  "Recorded fixtures and deterministic provider mocks cover structured output, tool authorization, tenant isolation, and workflow correctness",
+  "Retrieval precision/recall and citation correctness have reproducible datasets and definitions",
+  "Stochastic model evaluations are separated from deterministic acceptance evidence",
+  "No AI score, benchmark, or quality claim is reported without captured inputs and results",
+]
+implementation = ["crates/axvora-ai/src/evaluation.rs", "crates/axvora-ai/tests/deterministic_evaluation.rs", ".harness/quality-gates.toml"]
+docs = ["docs/ai/evaluation.md", "docs/harness/evaluations.md"]
+tags = ["ai", "evaluation", "testing"]
+gates = ["fmt", "check", "clippy", "ai-evaluation", "test"]
+required_level = "integration"
+
+[[requirements]]
+id = "AI-015"
+title = "AI configuration and CLI workflows"
+description = "The authoritative application configuration and CLI expose validated AI providers, models, routing, agents, MCP, retrieval, memory, privacy, budgets, and diagnostics with secure secret handling."
+priority = "P1"
+dependencies = ["AI-001", "AI-002", "AI-004"]
+acceptance = [
+  "AI settings have deterministic precedence and reject unknown or invalid fields before service activation",
+  "Provider/model capabilities and required dependencies are validated before activation",
+  "Machine-readable CLI commands report providers, models, diagnostics, tools, MCP, agents, and retrieval status accurately",
+  "Operations that start external processes, send data externally, or modify persistent knowledge require appropriate authorization",
+]
+implementation = ["crates/axvora-host/src/configuration.rs", "crates/axvora-host/src/ai_config.rs", "crates/axvora-host/tests/ai_configuration.rs", "apps/cli/src", "apps/cli/tests/ai_status.rs", "crates/axvora/Cargo.toml", "apps/cli/Cargo.toml", ".harness/quality-gates.toml", "justfile"]
+docs = ["docs/ai/configuration.md", "docs/ai/cli.md"]
+tags = ["ai", "configuration", "cli"]
+gates = ["fmt", "check", "clippy", "features", "ai-config-cli", "test"]
+required_level = "integration"
+
+[[requirements]]
+id = "AI-016"
+title = "AI-disabled and AI-enabled enterprise reference application"
+description = "The synthetic contracts application demonstrates local AI, optional cloud AI, authorized MCP use cases, retrieval and structured workflows while retaining full operation with AI disabled."
+priority = "P1"
+dependencies = ["AI-002", "AI-005", "AI-009", "AI-012", "AI-015"]
+acceptance = [
+  "Contract assistance, document Q&A, semantic search, classification, extraction, report generation, and summarization use synthetic data",
+  "MCP exposure reuses authorized application use cases and never exposes private database tables automatically",
+  "The same application starts and retains its core business behavior with AI disabled",
+  "Provider outages do not unnecessarily fail unrelated business services",
+]
+implementation = ["examples/contracts/Cargo.toml", "examples/contracts/src/main.rs", "examples/contracts/src/ai_reference.rs", "services"]
+docs = ["docs/ai/integration.md"]
+tags = ["ai", "example", "integration"]
+gates = ["fmt", "check", "clippy", "features", "ai-contracts-reference", "http-integration", "ai-tool-authorization", "ai-retrieval-access"]
+required_level = "integration"
+
+[[requirements]]
+id = "AI-017"
+title = "AI dependency, protocol, and provider compatibility evidence"
+description = "Provider SDKs, MCP and A2A implementations, model runtimes, vector providers, and optional native dependencies are adopted only after current compatibility and supply-chain evaluation."
+priority = "P0"
+acceptance = [
+  "Maintenance, licensing, API stability, protocol support, async and streaming behavior, platform support, native dependencies, compile impact, and security advisories are documented for selected adapters",
+  "GenAI and Rig are evaluated against repository MSRV and provider requirements without becoming mandatory framework dependencies",
+  "MCP and A2A compatibility is pinned to explicitly tested protocol versions and capabilities",
+  "Provider, vector, and feature compatibility matrices distinguish verified, experimental, unsupported, and unverified behavior",
+]
+implementation = ["Cargo.toml", "crates/axvora-ai/Cargo.toml", "deny.toml"]
+docs = ["docs/ai/compatibility-matrix.md", "docs/ai/providers.md", "docs/ai/a2a.md"]
+tags = ["ai", "dependencies", "compatibility", "supply-chain"]
+gates = ["fmt", "check", "clippy", "features", "ai-provider-conformance", "ai-protocol-conformance", "audit", "deny", "machete"]
+required_level = "integration"
+
+[[requirements]]
+id = "AI-018"
+title = "AI engineering harness gates and project skills"
+description = "AI requirements, protocol and security verification gates, evidence, project-specific skills, and implementation status are maintained in the existing AXVORA harness."
+priority = "P0"
+acceptance = [
+  "All AI capabilities and their acceptance criteria are registered as machine-readable requirements with explicit dependencies",
+  "Dedicated gates verify provider behavior, MCP conformance, authorization, tenancy, privacy policy, structured output, retrieval access, budgets, evaluation, and dependencies",
+  "AI-specific skills cover engineering, MCP, agents, RAG, security, evaluation, and routing without duplicating repository policy",
+  "Harness evidence records only executed checks and implementation status reflects verified behavior and limitations",
+]
+implementation = [".harness/requirements.toml", ".harness/quality-gates.toml", ".agents/skills", "docs/implementation-status.md"]
+docs = ["docs/ai/architecture.md", "docs/index.md", "docs/harness/quickstart.md"]
+tags = ["ai", "harness", "skills", "verification"]
+gates = ["fmt", "check", "clippy", "test", "architecture", "ai-harness-integrity"]
+required_level = "integration"

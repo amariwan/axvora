@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T061820Z-features",
+  "requirement": "AI-007",
+  "task": "T-AI-007",
+  "gate": "features",
+  "scope": "component",
+  "level": "compile",
+  "command": [
+    "just",
+    "features"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T06:18:20Z",
+  "finished_at": "2026-12-06T06:18:20Z",
+  "duration_ms": 32484,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-ai/src/a2a.rs": "5de6383209847d9047c1db89ff55a995b2c647160f2e4c6eb349d3b0b1d1d6d5",
+      "crates/axvora-ai/src/orchestration.rs": "a82323641cc1ed85ac24d1483bd2719749826f81d432fa9c2192c9ee87b48460"
+    },
+    "digest": "73356e333e083ee502b60a629908c489e91fc7d60c629865ccf88647fe45968a"
+  },
+  "summary": {
+    "tests_run": 4,
+    "tests_passed": 2,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s\n     Running unittests src/lib.rs (target/debug/build/axvora-auth/7248624efbd52e97/out/axvora_auth-7248624efbd52e97)\n     Running tests/oidc_jwks.rs (target/debug/build/axvora-auth/07ccea59cc79105f/out/oidc_jwks-07ccea59cc79105f)\n   Doc-tests axvora_auth\ncargo check -p axvora-host --features security\n    Checking axvora-authz v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-authz)\n    Checking axvora-host v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-host)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.43s\ncargo check -p axvora --features security\n    Checking axvora v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s\ncargo check -p axvora --features crypto\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s\ncargo check -p axvora --no-default-features --features resilience\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s\ncargo check -p axvora --no-default-features --features observability\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s\ncargo test -p axvora-observability --features otlp-http\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running unittests src/lib.rs (target/debug/build/axvora-observability/9691caf36701b9c8/out/axvora_observability-9691caf36701b9c8)\n   Doc-tests axvora_observability\ncargo test -p axvora-observability --features logging\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s\n     Running unittests src/lib.rs (target/debug/build/axvora-observability/8b78059f575e2806/out/axvora_observability-8b78059f575e2806)\n   Doc-tests axvora_observability\ncargo check -p axvora --no-default-features --features observability-logging\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s\ncargo check -p axvora --no-default-features --features observability-otlp\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.09s\ncargo test -p axvora-notifications --features smtp\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s\n     Running unittests src/lib.rs (target/debug/build/axvora-notifications/8478b4870aa20457/out/axvora_notifications-8478b4870aa20457)\n   Doc-tests axvora_notifications\ncargo check -p axvora --features crypto-rustls-aws-lc\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.09s\ncargo check -p axvora --features crypto-envelope-age\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s\ncargo test -p axvora-crypto --features envelope-age --lib\n   Compiling ring v0.17.14\n   Compiling rcgen v0.14.11\n   Compiling axvora-crypto v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-crypto)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.25s\n     Running unittests src/lib.rs (target/debug/build/axvora-crypto/733a817ffb87f3ea/out/axvora_crypto-733a817ffb87f3ea)\ncargo check -p axvora --features crypto-ml-dsa\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s\ncargo test -p axvora-crypto --features ml-dsa --lib\n   Compiling rcgen v0.14.11\n   Compiling axvora-crypto v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-crypto)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.68s\n     Running unittests src/lib.rs (target/debug/build/axvora-crypto/7ddd95d280c7bc79/out/axvora_crypto-7ddd95d280c7bc79)\ncargo check -p axvora --no-default-features --features crypto-key-reference-sqlite\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.09s\ncargo check -p axvora --no-default-features --features crypto-key-reference-postgres\n    Checking sqlx-core v0.9.1\n    Checking sqlx-postgres v0.9.1\n    Checking sqlx v0.9.1\n    Checking axvora-db v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-db)\n    Checking axvora-crypto v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-crypto)\n    Checking axvora-host v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-host)\n    Checking axvora v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.74s\ncargo check -p axvora-cli --features 'sqlite,postgres,mysql'\n    Checking sqlx-core v0.9.1\n    Checking sqlx-mysql v0.9.1\n    Checking sqlx-sqlite v0.9.1\n    Checking sqlx-postgres v0.9.1\n    Checking sqlx v0.9.1\n    Checking axvora-db v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-db)\n    Checking axvora-host v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-host)\n    Checking axvora-cli v0.1.0 (/Users/snow/dev/apps/web/axvora/apps/cli)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.72s\ncargo check -p axvora-cli --features 'sqlite-migrations,postgres-migrations,mysql-migrations'\n    Checking sqlx-mysql v0.9.1\n    Checking sqlx-sqlite v0.9.1\n    Checking sqlx-postgres v0.9.1\n    Checking sqlx v0.9.1\n    Checking axvora-db v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-db)\n    Checking axvora-host v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-host)\n    Checking axvora-cli v0.1.0 (/Users/snow/dev/apps/web/axvora/apps/cli)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.22s"
+}

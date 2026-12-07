@@ -1,0 +1,60 @@
+schema = 1
+project = "AXVORA"
+
+[execution]
+default_timeout_secs = 1800
+max_attempts = 3
+lease_secs = 3600
+max_tasks_per_session = 20
+lock_timeout_ms = 10000
+stale_lock_secs = 300
+
+[evidence]
+retention_days = 90
+output_tail_lines = 80
+
+[context]
+config = ".harness/context/config.toml"
+task_context_cmd = "just context-task"
+compact_cmd = "just context-compact"
+rtk_hook = "rtk hook"
+
+[agents.codex]
+entrypoint = "AGENTS.md"
+resume = "just harness-resume"
+context = "just context-task"
+delegation = "native subagent support where the session provides it"
+notes = [
+  "Codex reads AGENTS.md and discovers project skills under .agents/skills.",
+  "RTK hook available via `rtk hook codex`.",
+]
+
+[agents.opencode]
+entrypoint = "AGENTS.md"
+resume = "just harness-resume"
+context = "just context-task"
+delegation = "subagent tool where the session provides it"
+notes = [
+  "OpenCode reads AGENTS.md and discovers skills through its configured skill directories.",
+  "RTK plugin support available via `rtk hook opencode`.",
+]
+
+[agents.claude]
+entrypoint = "AGENTS.md"
+resume = "just harness-resume"
+context = "just context-task"
+delegation = "subagent support where available"
+notes = [
+  "Claude Code reads AGENTS.md and loads skills from .agents/skills.",
+  "RTK PreToolUse hook configured via `rtk hook claude`.",
+]
+
+[agents.gemini]
+entrypoint = "AGENTS.md"
+resume = "just harness-resume"
+context = "just context-task"
+delegation = "invoke_agent with generalist"
+notes = [
+  "Gemini CLI reads AGENTS.md and loads skills from .agents/skills.",
+  "RTK BeforeTool hook configured via `rtk hook gemini`.",
+]

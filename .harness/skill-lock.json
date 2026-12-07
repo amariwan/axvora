@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "skills": [
+    {
+      "name": "axvora-api-design",
+      "source": "project:.agents/skills/axvora-api-design",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["api", "cli"],
+      "review": "local-repository",
+      "limitations": []
+    },
+    {
+      "name": "axvora-architecture",
+      "source": "project:.agents/skills/axvora-architecture",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["framework", "architecture", "services", "distributed", "workflow"],
+      "review": "local-repository",
+      "limitations": []
+    },
+    {
+      "name": "axvora-clean-code",
+      "source": "project:.agents/skills/axvora-clean-code",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["clean-code", "documents", "import_export", "notifications"],
+      "review": "local-repository",
+      "limitations": []
+    },
+    {
+      "name": "axvora-code-review",
+      "source": "project:.agents/skills/axvora-code-review",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["review"],
+      "review": "local-repository",
+      "limitations": []
+    },
+    {
+      "name": "axvora-dependency-quality",
+      "source": "project:.agents/skills/axvora-dependency-quality",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["dependency"],
+      "review": "local-repository",
+      "limitations": []
+    },
+    {
+      "name": "axvora-engineering-standards",
+      "source": "project:.agents/skills/axvora-engineering-standards",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["harness", "framework"],
+      "review": "local-repository",
+      "limitations": []
+    },
+    {
+      "name": "axvora-performance",
+      "source": "project:.agents/skills/axvora-performance",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["performance", "observability", "resilience"],
+      "review": "local-repository",
+      "limitations": []
+    },
+    {
+      "name": "axvora-release-quality",
+      "source": "project:.agents/skills/axvora-release-quality",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["release"],
+      "review": "local-repository",
+      "limitations": []
+    },
+    {
+      "name": "axvora-security",
+      "source": "project:.agents/skills/axvora-security",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["security", "auth", "tenancy"],
+      "review": "local-repository",
+      "limitations": []
+    },
+    {
+      "name": "axvora-test-quality",
+      "source": "project:.agents/skills/axvora-test-quality",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["testing"],
+      "review": "local-repository",
+      "limitations": []
+    },
+    {
+      "name": "axvora-database",
+      "source": "project:skills/axvora-database",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["database"],
+      "review": "local-repository",
+      "limitations": []
+    },
+    {
+      "name": "axvora-database-integration",
+      "source": "project:skills/axvora-database-integration",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["database", "integration"],
+      "review": "local-repository",
+      "limitations": []
+    },
+    {
+      "name": "axvora-database-migration",
+      "source": "project:skills/axvora-database-migration",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["database", "migration"],
+      "review": "local-repository",
+      "limitations": []
+    },
+    {
+      "name": "axvora-database-provider",
+      "source": "project:skills/axvora-database-provider",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["database", "provider"],
+      "review": "local-repository",
+      "limitations": []
+    },
+    {
+      "name": "axvora-service-development",
+      "source": "project:.agents/skills/axvora-service-development",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["services"],
+      "review": "reviewed",
+      "limitations": []
+    },
+    {
+      "name": "axvora-service-extraction",
+      "source": "project:.agents/skills/axvora-service-extraction",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["extraction"],
+      "review": "reviewed",
+      "limitations": []
+    },
+    {
+      "name": "axvora-database-transactions",
+      "source": "project:.agents/skills/axvora-database-transactions",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["transactions"],
+      "review": "reviewed",
+      "limitations": []
+    },
+    {
+      "name": "axvora-messaging",
+      "source": "project:.agents/skills/axvora-messaging",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["messaging", "jobs", "distributed"],
+      "review": "reviewed",
+      "limitations": []
+    },
+    {
+      "name": "axvora-documentation",
+      "source": "project:.agents/skills/axvora-documentation",
+      "scope": "project",
+      "compatibility": ["codex", "opencode"],
+      "activation": ["documentation"],
+      "review": "reviewed",
+      "limitations": []
+    }
+  ],
+  "routes": [
+    { "tag": "framework", "skills": ["axvora-architecture", "axvora-engineering-standards"] },
+    { "tag": "architecture", "skills": ["axvora-architecture"] },
+    { "tag": "services", "skills": ["axvora-service-development", "axvora-architecture"] },
+    { "tag": "extraction", "skills": ["axvora-service-extraction", "axvora-architecture"] },
+    { "tag": "cli", "skills": ["axvora-api-design"] },
+    { "tag": "api", "skills": ["axvora-api-design"] },
+    { "tag": "database", "skills": ["axvora-database", "axvora-database-provider"] },
+    { "tag": "provider", "skills": ["axvora-database-provider"] },
+    { "tag": "migration", "skills": ["axvora-database-migration"] },
+    { "tag": "transactions", "skills": ["axvora-database-transactions"] },
+    { "tag": "security", "skills": ["axvora-security"] },
+    { "tag": "auth", "skills": ["axvora-security"] },
+    { "tag": "tenancy", "skills": ["axvora-security"] },
+    { "tag": "messaging", "skills": ["axvora-messaging"] },
+    { "tag": "distributed", "skills": ["axvora-messaging", "axvora-architecture"] },
+    { "tag": "jobs", "skills": ["axvora-messaging"] },
+    { "tag": "storage", "skills": ["axvora-database-integration"] },
+    { "tag": "documents", "skills": ["axvora-clean-code"] },
+    { "tag": "import_export", "skills": ["axvora-clean-code"] },
+    { "tag": "notifications", "skills": ["axvora-clean-code"] },
+    { "tag": "workflow", "skills": ["axvora-architecture"] },
+    { "tag": "observability", "skills": ["axvora-performance"] },
+    { "tag": "resilience", "skills": ["axvora-performance"] },
+    { "tag": "testing", "skills": ["axvora-test-quality"] },
+    { "tag": "performance", "skills": ["axvora-performance"] },
+    { "tag": "documentation", "skills": ["axvora-documentation"] },
+    { "tag": "release", "skills": ["axvora-release-quality"] },
+    { "tag": "harness", "skills": ["axvora-engineering-standards"] },
+    { "tag": "dependency", "skills": ["axvora-dependency-quality"] },
+    { "tag": "clean-code", "skills": ["axvora-clean-code"] },
+    { "tag": "review", "skills": ["axvora-code-review"] },
+    { "tag": "integration", "skills": ["axvora-database-integration"] }
+  ]
+}

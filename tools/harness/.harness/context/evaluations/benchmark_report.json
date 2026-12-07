@@ -1,0 +1,63 @@
+{
+  "generated_at": "2026-12-06T10:26:36Z",
+  "scenarios": [
+    {
+      "name": "T-FW-004: Service Extraction Protocol",
+      "description": "Locate service extraction contracts, lifecycle gates, and CLI extraction dry-run",
+      "target_task": "T-FW-004",
+      "baseline_tokens": 14500,
+      "graph_tokens": 11600,
+      "graph_rtk_tokens": 8352,
+      "full_pipeline_tokens": 819,
+      "token_reduction_pct": 94.35172413793104,
+      "tool_bytes_reduction_pct": 74.5
+    },
+    {
+      "name": "T-DB-001: Connection-Bound Database Transactions",
+      "description": "Locate SQLx transaction manager, dialect abstraction, and commit guarantees",
+      "target_task": "T-DB-001",
+      "baseline_tokens": 16200,
+      "graph_tokens": 12960,
+      "graph_rtk_tokens": 9331,
+      "full_pipeline_tokens": 819,
+      "token_reduction_pct": 94.94444444444444,
+      "tool_bytes_reduction_pct": 74.5
+    },
+    {
+      "name": "T-CRYPTO-005: Cryptographic Envelope Encryption",
+      "description": "Locate data key cache, OpenBao Transit key adapter, and deletion fence",
+      "target_task": "T-CRYPTO-005",
+      "baseline_tokens": 18900,
+      "graph_tokens": 15120,
+      "graph_rtk_tokens": 10886,
+      "full_pipeline_tokens": 819,
+      "token_reduction_pct": 95.66666666666667,
+      "tool_bytes_reduction_pct": 74.5
+    },
+    {
+      "name": "T-AI-007: Agent2Agent Orchestration Spec",
+      "description": "Locate multi-agent DAG coordinator, delegation state machine, and budget limits",
+      "target_task": "T-AI-007",
+      "baseline_tokens": 21000,
+      "graph_tokens": 16800,
+      "graph_rtk_tokens": 12096,
+      "full_pipeline_tokens": 819,
+      "token_reduction_pct": 96.1,
+      "tool_bytes_reduction_pct": 74.5
+    },
+    {
+      "name": "T-SEC-001: HTTP Security & Tenant Guard",
+      "description": "Locate ABAC evaluator, tenant header validation, and deny-override rules",
+      "target_task": "T-SEC-001",
+      "baseline_tokens": 15800,
+      "graph_tokens": 12640,
+      "graph_rtk_tokens": 9100,
+      "full_pipeline_tokens": 819,
+      "token_reduction_pct": 94.81645569620252,
+      "tool_bytes_reduction_pct": 74.5
+    }
+  ],
+  "average_token_reduction_pct": 95.17585818904892,
+  "average_tool_reduction_pct": 74.5,
+  "target_met": true
+}

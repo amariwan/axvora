@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T053627Z-ai-provider-policy",
+  "requirement": "AI-003",
+  "task": "T-AI-003",
+  "gate": "ai-provider-policy",
+  "scope": "component",
+  "level": "unit",
+  "command": [
+    "cargo",
+    "nextest",
+    "run",
+    "-p",
+    "axvora-ai"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T05:36:27Z",
+  "finished_at": "2026-12-06T05:36:27Z",
+  "duration_ms": 529,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-ai/src/routing.rs": "0b345e19315f89b82319a917a5af62305519d5de793815d41b266eabcd05d265",
+      "crates/axvora-ai/src/security.rs": "09ef7f2320cf07ec074b7e3753615a61cf17e8cc4fd3ac172268ec59f73ae897"
+    },
+    "digest": "d84c9c60083cb770b82fc4bef3f98b57919e55077b0589492e49bfe66ab0a827"
+  },
+  "summary": {
+    "tests_run": 11,
+    "tests_passed": 11,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Blocking waiting for file lock on package cache\n    Blocking waiting for file lock on package cache\n    Blocking waiting for file lock on package cache\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.12s\n────────────\n Nextest run ID 6f79883b-b4d1-4650-b848-eefc6dc6c691 with nextest profile: default\n    Starting 11 tests across 2 binaries\n        PASS [   0.009s] ( 1/11) axvora-ai security::tests::provider_approval_is_explicit_and_local_only_is_enforced\n        PASS [   0.009s] ( 2/11) axvora-ai routing::tests::restricted_inputs_never_fall_back_to_cloud\n        PASS [   0.009s] ( 3/11) axvora-ai routing::tests::billable_fallbacks_require_one_shared_idempotency_key\n        PASS [   0.009s] ( 4/11) axvora-ai routing::tests::deterministic_cost_ranking_uses_stable_model_id_tiebreaker\n        PASS [   0.009s] ( 5/11) axvora-ai routing::tests::fallback_chains_are_bounded_and_unhealthy_models_are_rejected\n        PASS [   0.009s] ( 6/11) axvora-ai::contracts model_ids_reject_uppercase_and_whitespace\n        PASS [   0.010s] ( 7/11) axvora-ai::contracts unsupported_capabilities_are_explicit\n        PASS [   0.010s] ( 8/11) axvora-ai::contracts fixed_provider_reports_streaming_as_unsupported\n        PASS [   0.010s] ( 9/11) axvora-ai::contracts registry_rejects_a_model_without_chat_support\n        PASS [   0.010s] (10/11) axvora-ai::contracts registry_resolves_a_deterministic_chat_provider\n        PASS [   0.010s] (11/11) axvora-ai::contracts registry_rejects_provider_returning_a_different_model\n────────────\n     Summary [   0.010s] 11 tests run: 11 passed, 0 skipped"
+}

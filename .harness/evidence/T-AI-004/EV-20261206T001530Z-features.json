@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T001530Z-features",
+  "requirement": "AI-004",
+  "task": "T-AI-004",
+  "gate": "features",
+  "level": "compile",
+  "command": [
+    "just",
+    "features"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T00:15:30Z",
+  "finished_at": "2026-12-06T00:15:30Z",
+  "duration_ms": 2812,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "Cargo.lock": "a727c8ca5bcb28c35f85623af535ed3e72b0fff1890b7042db72a36f425551ac",
+      "Cargo.toml": "2d293ecf7aa48730a9e4750625c970169ff9eabb8e5b0256d69140a3206501e9",
+      "crates/axvora-ai/Cargo.toml": "b3f1b74098b7d79e59e4db8c846b59ecd265101f3d4d44287cd75a70262ed876",
+      "crates/axvora-ai/src/mcp.rs": "9aca8a46e917e6a567b3137777e37274364e8f0c1d9bedafe19346176b200ba7",
+      "crates/axvora-ai/tests/mcp_conformance.rs": "cc53dc897cd1ae3692ff7a9ed217bec01eb08bbbb0e2d9cd4eeeb370a302ce5e"
+    },
+    "digest": "56420be0ee7fabe0f19f9bc8cc31c3a05c3cdf39b76c29f51e849d52a32b4964"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": 2,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\ncargo check -p axvora-ai --features provider-openai\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s\ncargo check -p axvora-ai --features provider-ollama\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s\ncargo check -p axvora --no-default-features --features ai-mcp\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s\ncargo check -p axvora --no-default-features --features ai-mcp-stdio\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s\ncargo check -p axvora --no-default-features --features ai-mcp-streamable-http\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s\ncargo check -p axvora --no-default-features --features ai-tools\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s\ncargo check -p axvora --no-default-features --features ai-tools-mcp\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s\ncargo test -p axvora-ai --features mcp --test mcp_conformance\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s\n     Running tests/mcp_conformance.rs (target/debug/build/axvora-ai/85b44c41fad48248/out/mcp_conformance-85b44c41fad48248)\ncargo nextest run -p axvora-ai --features tools-mcp --test tool_authorization\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s\n────────────\n Nextest run ID 40167be3-8db4-473f-887e-523ce79e2d1c with nextest profile: default\n    Starting 1 test across 1 binary\n        PASS [   0.009s] (1/1) axvora-ai:: <redacted>\n────────────\n     Summary [   0.009s] 1 test run: 1 passed, 0 skipped\ncargo test -p axvora-ai\nwarning: unused dependency `serde_json`\n  --> crates/axvora-ai/Cargo.toml:16:1\n   |\n16 | serde_json.workspace = true\n   | ^^^^^^^^^^\n   |\n   = note: `cargo::unused_dependencies` is set to `warn` by default\nhelp: consider removing the dependency on `serde_json`\nwarning: `axvora-ai` (manifest) generated 1 warning\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s\n     Running unittests src/lib.rs (target/debug/build/axvora-ai/297d08720ece54d2/out/axvora_ai-297d08720ece54d2)\n     Running tests/contracts.rs (target/debug/build/axvora-ai/aa7313b50ba7db34/out/contracts-aa7313b50ba7db34)\n   Doc-tests axvora_ai\ncargo test -p axvora-communication\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s\n     Running unittests src/lib.rs (target/debug/build/axvora-communication/5b50fafe12cdff88/out/axvora_communication-5b50fafe12cdff88)\n   Doc-tests axvora_communication\ncargo test -p axvora-communication --features http\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s\n     Running unittests src/lib.rs (target/debug/build/axvora-communication/2701a33923c1c647/out/axvora_communication-2701a33923c1c647)\n   Doc-tests axvora_communication\ncargo test -p axvora-host --features service-communication\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s\n     Running unittests src/lib.rs (target/debug/build/axvora-host/3ecb245b1bf39309/out/axvora_host-3ecb245b1bf39309)\n   Doc-tests axvora_host\ncargo check -p axvora --features service-http\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s\ncargo check -p axvora-db --features sqlite\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\ncargo check -p axvora-db --features postgres\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\ncargo check -p axvora-db --features mysql\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\ncargo check -p axvora-db --features 'sqlite,postgres,mysql'\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s\ncargo check -p axvora-db --features migrations\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\ncargo check -p axvora-transfer --features xlsx\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\ncargo check -p axvora-auth --features jwt\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\ncargo check -p axvora-host --features security\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\ncargo check -p axvora --features security\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\ncargo check -p axvora --features crypto\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\ncargo check -p axvora --features crypto-rustls-aws-lc\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\ncargo check -p axvora-cli --features 'sqlite,postgres,mysql'\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s\ncargo check -p axvora-cli --features 'sqlite-migrations,postgres-migrations,mysql-migrations'\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s"
+}

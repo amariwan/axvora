@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T090846Z-clippy",
+  "requirement": "CRYPTO-005",
+  "task": "T-CRYPTO-005",
+  "gate": "clippy",
+  "scope": "workspace",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "clippy",
+    "--workspace",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T09:08:46Z",
+  "finished_at": "2026-12-06T09:08:46Z",
+  "duration_ms": 219,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      ".harness/quality-gates.toml": "f913a153884c26cdb7d73a39d474aa3c3eb5ea71a996b8b74c1ac9847d9d1c44",
+      ".harness/requirements.toml": "d870017f465f9fd6465cf03c164f1546a16f23dc668fc4e83b65ac1421c0b1de",
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "scripts/check_crypto_inventory.py": "9236213a87b729ba1957f3425414c8612843fade19689cc64abb4e3ba420564b"
+    },
+    "digest": "5118c5f4348cba98232e7031e272d83222683048f1a5e899217ff95d44fe3683"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s"
+}

@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T215720Z-check",
+  "requirement": "HARNESS-001",
+  "task": "T-HARNESS-001",
+  "gate": "check",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "check",
+    "--workspace",
+    "--all-targets"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-05T21:57:20Z",
+  "finished_at": "2026-12-05T21:57:20Z",
+  "duration_ms": 409,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      ".harness/config.toml": "da532e3135f7bba88fbced03de12bd181842320851c2b1df2e9cbe36f037f58f",
+      ".harness/quality-gates.toml": "39b82191d34ceaa6c717005edd598d69392ba0090859f850d3414271b2f544d6",
+      ".harness/requirements.toml": "9d27af866b493e305a2736e70aa44bf12cd1fe6ee06d3a9febaadefbf074e6e8",
+      ".harness/skill-lock.json": "ca891808c7f8fd2a94513a69a06a559537cfa4785002a28184ee939c75df0484",
+      "Cargo.lock": "ec96a7ea19d839cc1d248a30cf0ef04965c7641245d4eba46463b127c1c108b0",
+      "Cargo.toml": "e032866bb68b5e71fcddd4f76080f0e9b8ec1979a6edabd54a946977879a1809",
+      "tools/harness/src/audit.rs": "00eaaae5bf6cec07b05fafe98cfa70933b30802d54aef488973765a5bf9ddfda",
+      "tools/harness/src/cli.rs": "a1770551ed25c5d09d22eca11bc0a4f078938616b893cb7439252a7a8dc1e8a9",
+      "tools/harness/src/context.rs": "baf98d8658b35ad89b0cd84ffabdf383b25fad725e7ca171a64542e1eb796d22",
+      "tools/harness/src/doctor.rs": "3065be0202c4b2b10f43d6564f0714f660e31b1fb07c2fc2ce1f3b4e49c0ad84",
+      "tools/harness/src/error.rs": "fb1661c0fa6964747ca01dac8e74802ddc6816339efa5627cac01f71d2a4501f",
+      "tools/harness/src/evaluate.rs": "68a9c46dd68f1348c8aee9ffb43a944b7361197d24c7ffb15c16dae674061882",
+      "tools/harness/src/evidence.rs": "c4c07cf344fa9db0e329a82a5de5a8d64842d1eab172651e7b1e2e4a0c3bd6b2",
+      "tools/harness/src/gates.rs": "b57478d48cfb607820ac680cbecd77fe7c7e72ae29a65f800b367899ac40bf2d",
+      "tools/harness/src/graph.rs": "2c6abd5acce9d9024b2463275907b7853dc6bc40403316ceffd30ee4c40c9218",
+      "tools/harness/src/handoff.rs": "30e8bd9afb36f3f5ea1286fbe9a5bdfe8ec6a0f235145e412f1ab299853e2fff",
+      "tools/harness/src/lib.rs": "41c64a7725a1d99812ccdf859709c161231895de16a20d31caf6b799c85781b1",
+      "tools/harness/src/main.rs": "f4b98b97b6f8a246f32067357e9c40f376192943125b65c41124ddda65e111e1",
+      "tools/harness/src/model.rs": "c110debcd2541ec5cab45102f970e244011318aa703d13f8a4e671356e185447",
+      "tools/harness/src/review.rs": "ea33d1c900bd5ea682922569391198bae52e7c17b94a0cb268be684b7f633468",
+      "tools/harness/src/store.rs": "d67450de1ea6a535b8d81e021d1ca8c8927c07833862124c82fb1765cc334e96",
+      "tools/harness/src/tasks.rs": "5ddf38482f85dd3150196445669df84cc817d05a375078df37018f485828fe48",
+      "tools/harness/tests/harness.rs": "0474e9eae31bdc99719e4e50dd5f91d357368b848963e9a61b5fe34b6607f301"
+    },
+    "digest": "7a9806fbf57d60a3306c53419e5c75599f9e48e5459e1bd7a947474d5b440e34"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Blocking waiting for file lock on build directory\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.35s"
+}

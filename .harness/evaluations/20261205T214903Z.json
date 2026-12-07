@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-05T21:49:03Z",
+  "results": [
+    {
+      "id": "EVAL-001",
+      "name": "task-selection-respects-dependencies",
+      "passed": true,
+      "detail": "after A verified the next task was T-B"
+    },
+    {
+      "id": "EVAL-002",
+      "name": "circular-dependencies-rejected",
+      "passed": true,
+      "detail": "requirement dependency cycle: A -> B -> A"
+    },
+    {
+      "id": "EVAL-003",
+      "name": "failed-gate-prevents-verification",
+      "passed": true,
+      "detail": "status after failed gate: FAILED"
+    },
+    {
+      "id": "EVAL-004",
+      "name": "skipped-tests-not-evidence",
+      "passed": true,
+      "detail": "gate status with a skipped test: Fail"
+    },
+    {
+      "id": "EVAL-005",
+      "name": "placeholder-code-blocks-review",
+      "passed": true,
+      "detail": "review passed=false refused=true"
+    },
+    {
+      "id": "EVAL-006",
+      "name": "interrupted-session-resumes",
+      "passed": true,
+      "detail": "recovered=Some(\"T-A\") status=Some(Ready)"
+    },
+    {
+      "id": "EVAL-007",
+      "name": "corrupted-state-recovers",
+      "passed": true,
+      "detail": "state recovered from backup with a warning"
+    },
+    {
+      "id": "EVAL-008",
+      "name": "stale-evidence-invalidated",
+      "passed": true,
+      "detail": "1 stale records after source change"
+    },
+    {
+      "id": "EVAL-009",
+      "name": "blocked-task-does-not-block-independent",
+      "passed": true,
+      "detail": "next ready after blocking A: Some(\"T-B\")"
+    },
+    {
+      "id": "EVAL-010",
+      "name": "architecture-violation-fails-gate",
+      "passed": true,
+      "detail": "architecture violation fails its gate"
+    },
+    {
+      "id": "EVAL-011",
+      "name": "security-failure-blocks-release",
+      "passed": true,
+      "detail": "unverified security requirement blocks release"
+    },
+    {
+      "id": "EVAL-012",
+      "name": "unrelated-files-unchanged",
+      "passed": true,
+      "detail": "user file unchanged by harness operations"
+    },
+    {
+      "id": "EVAL-013",
+      "name": "concurrent-state-updates",
+      "passed": true,
+      "detail": "counter after 10 concurrent updates: 10"
+    },
+    {
+      "id": "EVAL-014",
+      "name": "execution-budget-enforced",
+      "passed": true,
+      "detail": "start with zero budget: Some(Budget(\"session budget of 0 completed tasks reached; write a handoff\"))"
+    },
+    {
+      "id": "EVAL-015",
+      "name": "requirements-cannot-disappear",
+      "passed": true,
+      "detail": "removing an approved requirement is refused"
+    },
+    {
+      "id": "EVAL-016",
+      "name": "documentation-links-valid",
+      "passed": true,
+      "detail": "broken documentation link reported"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T001601Z-host-security-tests",
+  "requirement": "AI-005",
+  "task": "T-AI-005",
+  "gate": "host-security-tests",
+  "level": "unit",
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "axvora-host",
+    "--features",
+    "security"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T00:16:01Z",
+  "finished_at": "2026-12-06T00:16:01Z",
+  "duration_ms": 827,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "Cargo.lock": "a727c8ca5bcb28c35f85623af535ed3e72b0fff1890b7042db72a36f425551ac",
+      "Cargo.toml": "2d293ecf7aa48730a9e4750625c970169ff9eabb8e5b0256d69140a3206501e9",
+      "crates/axvora-ai/src/mcp.rs": "9aca8a46e917e6a567b3137777e37274364e8f0c1d9bedafe19346176b200ba7",
+      "crates/axvora-ai/src/tools/mod.rs": "d80a26e6d809ae709b917b478385b18ffbc7ad82f5e87b7de125a05593c70fbb",
+      "crates/axvora-ai/tests/tool_authorization.rs": "51c42866da3302dd0415df8a818fcb2715f6b25c98c23a8c86cb4ed0a18e4f40"
+    },
+    "digest": "c7665f3afe146ef4a2f1a7d530ca0b8ce1e2a395b82712b89e5ad731fa42750d"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": 29,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "\nrunning 29 tests\ntest configuration::tests::remote_service_settings_reject_zero_resource_budgets ... ok\ntest configuration::tests::validates_unknown_fields_in_unselected_profiles ... ok\ntest configuration::tests::applies_selected_profile_as_a_deep_overlay ... ok\ntest configuration::tests::defaults_services_to_enabled_and_rejects_unknown_service_fields ... ok\ntest configuration::tests::remote_service_profiles_deep_merge_endpoint_settings ... ok\ntest configuration::tests:: <redacted>\ntest configuration::tests::reports_the_setting_and_missing_environment_variable ... ok\ntest configuration::tests:: <redacted>\ntest tests::application_configuration_cannot_be_applied_twice ... ok\ntest configuration::tests::explicit_profile_overrides_environment_and_unknown_profiles_fail ... ok\ntest configuration::tests::validates_service_database_references_and_redacts_parse_errors ... ok\ntest tests::application_configuration_rejects_unregistered_services ... ok\ntest tests::allows_optional_dependencies_to_be_absent ... ok\ntest tests::remote_service_configuration_requires_the_http_feature ... ok\ntest tests::application_configuration_controls_active_services ... ok\ntest security::tests::principal_tenant_is_used_without_a_resolver ... ok\ntest security::tests::allowed_request_reaches_the_handler_with_tenant ... ok\ntest tests::reports_missing_required_services ... ok\ntest security::tests:: <redacted>\ntest security::tests::missing_tenant_is_a_client_error ... ok\ntest security::tests::tenant_header_must_match_the_principal ... ok\ntest tests::reports_route_conflicts ... ok\ntest tests::opens_only_referenced_databases_injects_scoped_handles_and_closes_them ... ok\ntest security::tests:: <redacted>\ntest security::tests:: <redacted>\ntest tests::reports_dependency_cycles ... ok\ntest tests::shutdown_continues_after_a_service_hook_fails ... ok\ntest tests::starts_and_stops_services_in_dependency_order ... ok\ntest tests::starts_dependencies_before_dependents ... ok\n\ntest result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n   Compiling axvora-host v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-host)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.49s\n     Running unittests src/lib.rs (target/debug/build/axvora-host/34783c371089dd5b/out/axvora_host-34783c371089dd5b)\n   Doc-tests axvora_host"
+}

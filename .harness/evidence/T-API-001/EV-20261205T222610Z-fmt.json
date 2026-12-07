@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T222610Z-fmt",
+  "requirement": "API-001",
+  "task": "T-API-001",
+  "gate": "fmt",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "fmt",
+    "--all",
+    "--",
+    "--check"
+  ],
+  "exit_code": 1,
+  "status": "FAIL",
+  "started_at": "2026-12-05T22:26:10Z",
+  "finished_at": "2026-12-05T22:26:10Z",
+  "duration_ms": 210,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      "Cargo.lock": "fb97fbfe78a0a4b8746d52ce52682e8cd8d85aeaeb694df6b26c2263258f76fc",
+      "Cargo.toml": "55703886d19a27703cbbb39cb1fdde60cb66590a4aa909fc221d7e080de57d82",
+      "crates/axvora-api/src/etag.rs": "c23dd5ff82037f8e9b2d36d8c9adad0a2fc198db929d048b2e90823f0f4efa39",
+      "crates/axvora-api/src/idempotency.rs": "dcfaa321f04a073fc1a56aef689c5f30ba0e5f05bb7e9b8b00d00724e07a729b",
+      "crates/axvora-api/src/lib.rs": "63433ddea0ca855b49a793e5bf7af7d464c4e411475e6dc96db676743f42378a"
+    },
+    "digest": "dd4133f9e046d973b7fa03ba63260b47428f03aed675b6c1fe1328c45e02467e"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "Diff in /Users/snow/dev/apps/web/axvora/crates/axvora-host/src/configuration.rs:105:\n             .as_table_mut()\n             .and_then(|root| root.remove(\"profiles\"))\n             .unwrap_or_else(|| toml::Value::Table(toml::map::Map::new()));\n\u001b[31m-        let profiles = profiles.as_table().ok_or_else(|| ConfigurationError::InvalidSetting {\n\u001b(B\u001b[m\u001b[31m-            setting: \"profiles\".into(),\n\u001b(B\u001b[m\u001b[31m-            reason: \"must be a table of named profile overlays\".into(),\n\u001b(B\u001b[m\u001b[31m-        })?;\n\u001b(B\u001b[m\u001b[32m+        let profiles = profiles\n\u001b(B\u001b[m\u001b[32m+            .as_table()\n\u001b(B\u001b[m\u001b[32m+            .ok_or_else(|| ConfigurationError::InvalidSetting {\n\u001b(B\u001b[m\u001b[32m+                setting: \"profiles\".into(),\n\u001b(B\u001b[m\u001b[32m+                reason: \"must be a table of named profile overlays\".into(),\n\u001b(B\u001b[m\u001b[32m+            })?;\n\u001b(B\u001b[m         let selected_profile = profile.unwrap_or(&configured_environment);\n         if profile.is_some() && !profiles.contains_key(selected_profile) {\n             return Err(ConfigurationError::MissingProfile {\nDiff in /Users/snow/dev/apps/web/axvora/crates/axvora-host/src/configuration.rs:123:\n                     reason: \"profile names must not be empty\".into(),\n                 });\n             }\n\u001b[31m-            let overlay_table = overlay.as_table().ok_or_else(|| ConfigurationError::InvalidSetting {\n\u001b(B\u001b[m\u001b[31m-                setting: format!(\"profiles.{name}\"),\n\u001b(B\u001b[m\u001b[31m-                reason: \"must be a table\".into(),\n\u001b(B\u001b[m\u001b[31m-            })?;\n\u001b(B\u001b[m\u001b[31m-            if let Some(key) = overlay_table.keys().find(|key| {\n\u001b(B\u001b[m\u001b[31m-                !matches!(key.as_str(), \"services\" | \"databases\" | \"crypto\")\n\u001b(B\u001b[m\u001b[31m-            }) {\n\u001b(B\u001b[m\u001b[32m+            let overlay_table =\n\u001b(B\u001b[m\u001b[32m+                overlay\n\u001b(B\u001b[m\u001b[32m+                    .as_table()\n\u001b(B\u001b[m\u001b[32m+                    .ok_or_else(|| ConfigurationError::InvalidSetting {\n\u001b(B\u001b[m\u001b[32m+                        setting: format!(\"profiles.{name}\"),\n\u001b(B\u001b[m\u001b[32m+                        reason: \"must be a table\".into(),\n\u001b(B\u001b[m\u001b[32m+                    })?;\n\u001b(B\u001b[m\u001b[32m+            if let Some(key) = overlay_table\n\u001b(B\u001b[m\u001b[32m+                .keys()\n\u001b(B\u001b[m\u001b[32m+                .find(|key| !matches!(key.as_str(), \"services\" | \"databases\" | \"crypto\"))\n\u001b(B\u001b[m\u001b[32m+            {\n\u001b(B\u001b[m                 return Err(ConfigurationError::InvalidSetting {\n                     setting: format!(\"profiles.{name}.{key}\"),\n\u001b[31m-                    reason: \"profile overlays may only configure services, databases, and crypto\".into(),\n\u001b(B\u001b[m\u001b[32m+                    reason: \"profile overlays may only configure services, databases, and crypto\"\n\u001b(B\u001b[m\u001b[32m+                        .into(),\n\u001b(B\u001b[m                 });\n             }\n             let mut candidate = base.clone();"
+}

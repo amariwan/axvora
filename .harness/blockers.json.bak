@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "revision": 2962,
+  "blockers": [
+    {
+      "id": "B-20261206T054750Z-1",
+      "task": "T-DB-003",
+      "kind": "infrastructure",
+      "reason": "Real PostgreSQL verification requires AXVORA_TEST_POSTGRES_URL or a running PostgreSQL server. No test URL is configured, localhost:5432 is closed, and Docker daemon is unavailable; required real_provider evidence cannot be produced safely in this environment.",
+      "created_at": "2026-12-06T05:47:50Z",
+      "cleared_at": "2026-12-06T10:55:53Z"
+    },
+    {
+      "id": "B-20261206T060126Z-2",
+      "task": "T-AUTH-001",
+      "kind": "dependency",
+      "reason": "Authentication source changes are pending verification, but the workspace cannot be loaded: crates/axvora-ai/Cargo.toml enables dep:a2a while a2a is non-optional. The file is outside this task and appears to be active shared work, so it was left unchanged.",
+      "created_at": "2026-12-06T06:01:26Z",
+      "cleared_at": "2026-12-06T06:06:09Z"
+    },
+    {
+      "id": "B-20261206T062817Z-3",
+      "task": "T-MSG-001",
+      "kind": "infrastructure",
+      "reason": "Workspace fmt gate cannot parse missing crates/axvora-ai/src/memory.rs, crates/axvora-ai/tests/memory_isolation.rs, and crates/axvora-ai/tests/memory_privacy.rs; messaging package fmt/check/clippy/tests pass. Real-provider evidence also needs Redis, but neither redis-server nor Redis on localhost exists and the Docker daemon is unavailable.",
+      "created_at": "2026-12-06T06:28:17Z",
+      "cleared_at": "2026-12-06T06:31:12Z"
+    },
+    {
+      "id": "B-20261206T063136Z-4",
+      "task": "T-MSG-001",
+      "kind": "infrastructure",
+      "reason": "Redis integration cannot reach required real-provider evidence: redis-server/redis-cli are not installed, localhost:6379 is closed, and Docker is installed but its daemon socket is unavailable. SQL transaction atomicity and messaging component compile/unit gates pass.",
+      "created_at": "2026-12-06T06:31:36Z",
+      "cleared_at": "2026-12-06T10:55:58Z"
+    },
+    {
+      "id": "B-20261206T063141Z-5",
+      "task": "T-CRYPTO-003",
+      "kind": "infrastructure",
+      "reason": "All local envelope encryption tests, check, Clippy, audit, and deny gates pass. Required isolated OpenBao integration is unverified because OPENBAO_TEST_BINARY is unset and no OpenBao executable is available in PATH; scripts/test_openbao_transit.sh requires a pinned v2.7.3 binary.",
+      "created_at": "2026-12-06T06:31:41Z",
+      "cleared_at": "2026-12-06T10:55:58Z"
+    },
+    {
+      "id": "B-20261206T065118Z-6",
+      "task": "T-DB-001",
+      "kind": "dependency",
+      "reason": "Required workspace fmt gate fails on unrelated pre-existing formatting in crates/axvora-ai/src/vector.rs; scoped axvora-db formatting passes. Preserving that user-owned file leaves DB-001 below required verification.",
+      "created_at": "2026-12-06T06:51:18Z",
+      "cleared_at": "2026-12-06T06:58:55Z"
+    },
+    {
+      "id": "B-20261206T065551Z-7",
+      "task": "T-DB-002",
+      "kind": "dependency",
+      "reason": "Required workspace fmt gate reports existing formatting differences in crates/axvora-ai/src/vector.rs. Scoped axvora-db formatting, workspace check/clippy/test, feature matrix, and real-file SQLite integration pass; preserving the unrelated file leaves DB-002 below required verification.",
+      "created_at": "2026-12-06T06:55:51Z",
+      "cleared_at": "2026-12-06T07:08:50Z"
+    },
+    {
+      "id": "B-20261206T070145Z-8",
+      "task": "T-DB-001",
+      "kind": "dependency",
+      "reason": "Workspace gates have passed since the original failure, but exhausted attempts cannot be reset because harness task start does not persist FAILED when it returns the attempt-budget error. Fixing the harness transition is required before DB-001 can be retried.",
+      "created_at": "2026-12-06T07:01:45Z",
+      "cleared_at": "2026-12-06T07:08:50Z"
+    },
+    {
+      "id": "B-20261206T085205Z-9",
+      "task": "T-FW-001",
+      "kind": "external",
+      "reason": "Required workspace fmt gate currently fails on unrelated crates/axvora-ai files. Preserve those concurrent changes; retry FW-001 after they are formatted or authorized for formatting.",
+      "created_at": "2026-12-06T08:52:05Z",
+      "cleared_at": "2026-12-06T08:54:47Z"
+    },
+    {
+      "id": "B-20261206T090807Z-10",
+      "task": "T-CRYPTO-004",
+      "kind": "infrastructure",
+      "reason": "Required crypto-openbao-live gate needs a configured executable OpenBao v2.7.3 binary; OPENBAO_TEST_BINARY is unset and no bao executable is available.",
+      "created_at": "2026-12-06T09:08:07Z",
+      "cleared_at": "2026-12-06T10:55:58Z"
+    }
+  ]
+}

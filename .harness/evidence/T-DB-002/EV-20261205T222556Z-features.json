@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T222556Z-features",
+  "requirement": "DB-002",
+  "task": "T-DB-002",
+  "gate": "features",
+  "level": "compile",
+  "command": [
+    "just",
+    "features"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-05T22:25:56Z",
+  "finished_at": "2026-12-05T22:25:56Z",
+  "duration_ms": 941,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      "Cargo.lock": "fb97fbfe78a0a4b8746d52ce52682e8cd8d85aeaeb694df6b26c2263258f76fc",
+      "Cargo.toml": "55703886d19a27703cbbb39cb1fdde60cb66590a4aa909fc221d7e080de57d82",
+      "crates/axvora-db/src/lib.rs": "93fbb7984e896961b604baab0e88b3b0b15e3e928ba46c87004233948a864e93",
+      "crates/axvora-db/src/migrations.rs": "b27a0ce1f5ab9ce493b1b2584f0d623492ce38a75c9e4a5be48ef97190910d1a",
+      "crates/axvora-db/src/mysql.rs": "071471b079af80df72e62d174e45ff96ca3982e0871fe1992b2ce7e2ac95b902",
+      "crates/axvora-db/src/postgres.rs": "a35bfc31b55146728e5757d216ff7d5a0e5043c2c8075faff79fef31a77df6ca",
+      "crates/axvora-db/src/sqlite.rs": "fe4ed4055304c1568b7ce3953eedd83c190de4981e7bc7a672db5456c61a5639",
+      "crates/axvora-db/src/transaction.rs": "31f4ba722f89a720f37e2fbbdcfe291c83aa585f5d8ba95ba560cd592c675b9a"
+    },
+    "digest": "f9900303b50c6e25000a321e5aa6f3facae730bd1ba0e103c446ac84d4a8b440"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [
+    "Re-verify after the SQLx/native binding upgrade."
+  ],
+  "output_tail": "cargo check -p axvora-db --features sqlite\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\ncargo check -p axvora-db --features postgres\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\ncargo check -p axvora-db --features mysql\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\ncargo check -p axvora-db --features 'sqlite,postgres,mysql'\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\ncargo check -p axvora-db --features migrations\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\ncargo check -p axvora-transfer --features xlsx\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s\ncargo check -p axvora-auth --features jwt\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s\ncargo check -p axvora-host --features security\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\ncargo check -p axvora --features security\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\ncargo check -p axvora --features crypto\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s\ncargo check -p axvora --features crypto-rustls-aws-lc\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s\ncargo check -p axvora-cli --features 'sqlite,postgres,mysql'\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s\ncargo check -p axvora-cli --features 'sqlite-migrations,postgres-migrations,mysql-migrations'\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s"
+}

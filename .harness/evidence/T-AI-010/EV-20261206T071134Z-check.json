@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T071134Z-check",
+  "requirement": "AI-010",
+  "task": "T-AI-010",
+  "gate": "check",
+  "scope": "workspace",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "check",
+    "--workspace",
+    "--all-targets"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T07:11:34Z",
+  "finished_at": "2026-12-06T07:11:34Z",
+  "duration_ms": 1623,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-ai/src/prompts.rs": "b0a8c7cf6378b2d30ef16452f0671ea87e7106fcdea2fa76a064428e8da2c5cc",
+      "crates/axvora-ai/src/structured.rs": "5aa4eb29f69ee9a75b52b3b2dbd2a365f8e177402929b1621b9e841a1d7d2121"
+    },
+    "digest": "d1a5b08a5285cde91cde0c9905584faabf2b752c4a37fd14aeb9a6c9569552ea"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "   Compiling ring v0.17.14\n   Compiling rustls v0.23.48\n    Checking rcgen v0.14.11\n    Checking rustls-webpki v0.103.17\n    Checking axvora-crypto v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-crypto)\n    Checking tokio-rustls v0.26.6\n    Checking axvora-communication v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-communication)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.57s"
+}

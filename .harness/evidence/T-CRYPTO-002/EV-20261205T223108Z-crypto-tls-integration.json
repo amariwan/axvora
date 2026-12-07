@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T223108Z-crypto-tls-integration",
+  "requirement": "CRYPTO-002",
+  "task": "T-CRYPTO-002",
+  "gate": "crypto-tls-integration",
+  "level": "integration",
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "axvora-crypto",
+    "--all-features",
+    "real_loopback_tls_connection_negotiates_and_transfers_data"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-05T22:31:08Z",
+  "finished_at": "2026-12-05T22:31:08Z",
+  "duration_ms": 104,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      "Cargo.lock": "fb97fbfe78a0a4b8746d52ce52682e8cd8d85aeaeb694df6b26c2263258f76fc",
+      "Cargo.toml": "55703886d19a27703cbbb39cb1fdde60cb66590a4aa909fc221d7e080de57d82",
+      "crates/axvora-crypto/src/rustls_aws_lc.rs": "856e393ad20c302c3fcce836ad87249426cf288c1cc9c7890f3bde5b4063698d"
+    },
+    "digest": "27d04ca93f3c767351696523306449c07f15fedbfcaeb9e489b310d9e9d0a1ab"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": 1,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [
+    "TLS gateway/proxy/database/broker path verification remains deployment-specific."
+  ],
+  "output_tail": "\nrunning 1 test\ntest rustls_aws_lc::tests::real_loopback_tls_connection_negotiates_and_transfers_data ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.02s\n\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s\n     Running unittests src/lib.rs (target/debug/build/axvora-crypto/9521866f5535dca6/out/axvora_crypto-9521866f5535dca6)"
+}

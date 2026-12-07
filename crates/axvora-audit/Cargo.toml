@@ -1,0 +1,31 @@
+[package]
+name = "axvora-audit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Tamper-evident audit event contracts for AXVORA."
+
+[dependencies]
+async-trait.workspace = true
+axvora-tenancy = { workspace = true }
+jiff.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sqlx = { workspace = true, optional = true }
+thiserror.workspace = true
+
+[features]
+default = []
+sqlite = ["dep:sqlx", "sqlx/sqlite"]
+postgres = ["dep:sqlx", "sqlx/postgres"]
+mysql = ["dep:sqlx", "sqlx/mysql"]
+
+[dev-dependencies]
+sqlx = { workspace = true, features = ["sqlite", "runtime-tokio"] }
+tempfile.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

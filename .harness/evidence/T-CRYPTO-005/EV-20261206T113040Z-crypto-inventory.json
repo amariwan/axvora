@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T113040Z-crypto-inventory",
+  "requirement": "CRYPTO-005",
+  "task": "T-CRYPTO-005",
+  "gate": "crypto-inventory",
+  "scope": "component",
+  "level": "compile",
+  "command": [
+    "python3",
+    "scripts/check_crypto_inventory.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T11:30:40Z",
+  "finished_at": "2026-12-06T11:30:40Z",
+  "duration_ms": 102,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      ".harness/quality-gates.toml": "f18b85f92bb505f7eba446679373588453423090ffeeb4a5de745e7c1d0c56b5",
+      ".harness/requirements.toml": "ec89823acbb44ac11e1993f8a1c9f26581ce05df07ced78bedfa204487b11b38",
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "scripts/check_crypto_inventory.py": "9236213a87b729ba1957f3425414c8612843fade19689cc64abb4e3ba420564b"
+    },
+    "digest": "f63a86442f098c1cc719567c907ed06598db3010f37a1925c6a0753ad29d53ce"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "PASS crypto inventory: <redacted>"
+}

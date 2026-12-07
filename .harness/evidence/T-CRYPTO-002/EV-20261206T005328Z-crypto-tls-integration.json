@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T005328Z-crypto-tls-integration",
+  "requirement": "CRYPTO-002",
+  "task": "T-CRYPTO-002",
+  "gate": "crypto-tls-integration",
+  "scope": "component",
+  "level": "integration",
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "axvora-crypto",
+    "--all-features",
+    "real_loopback_tls_connection_negotiates_and_transfers_data"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T00:53:28Z",
+  "finished_at": "2026-12-06T00:53:28Z",
+  "duration_ms": 1237,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-crypto/src/rustls_aws_lc.rs": "a09501e4912fe29f5265ec3fec338ccccea96a5f6c27c2801a250a4f069a9310"
+    },
+    "digest": "ff32ddff54d3d7ff8bcbd11bfbbb33f99475b08c95452faea0624b763edc4418"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": 1,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [
+    "TLS gateway/proxy/database/broker path verification remains deployment-specific."
+  ],
+  "output_tail": "\nrunning 1 test\ntest rustls_aws_lc::tests::real_loopback_tls_connection_negotiates_and_transfers_data ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.02s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s\n\n   Compiling axvora-crypto v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-crypto)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.11s\n     Running unittests src/lib.rs (target/debug/build/axvora-crypto/3cf701ed0754f143/out/axvora_crypto-3cf701ed0754f143)\n     Running tests/key_reference_store.rs (target/debug/build/axvora-crypto/51af37dedf762c8c/out/key_reference_store-51af37dedf762c8c)\n     Running tests/openbao_live.rs (target/debug/build/axvora-crypto/4087d40ed7dbd14b/out/openbao_live-4087d40ed7dbd14b)"
+}

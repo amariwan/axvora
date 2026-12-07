@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T001559Z-check",
+  "requirement": "AI-005",
+  "task": "T-AI-005",
+  "gate": "check",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "check",
+    "--workspace",
+    "--all-targets"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T00:15:59Z",
+  "finished_at": "2026-12-06T00:15:59Z",
+  "duration_ms": 105,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "Cargo.lock": "a727c8ca5bcb28c35f85623af535ed3e72b0fff1890b7042db72a36f425551ac",
+      "Cargo.toml": "2d293ecf7aa48730a9e4750625c970169ff9eabb8e5b0256d69140a3206501e9",
+      "crates/axvora-ai/src/mcp.rs": "9aca8a46e917e6a567b3137777e37274364e8f0c1d9bedafe19346176b200ba7",
+      "crates/axvora-ai/src/tools/mod.rs": "d80a26e6d809ae709b917b478385b18ffbc7ad82f5e87b7de125a05593c70fbb",
+      "crates/axvora-ai/tests/tool_authorization.rs": "51c42866da3302dd0415df8a818fcb2715f6b25c98c23a8c86cb4ed0a18e4f40"
+    },
+    "digest": "c7665f3afe146ef4a2f1a7d530ca0b8ce1e2a395b82712b89e5ad731fa42750d"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "warning: unused dependency `serde_json`\n  --> crates/axvora-ai/Cargo.toml:16:1\n   |\n16 | serde_json.workspace = true\n   | ^^^^^^^^^^\n   |\n   = note: `cargo::unused_dependencies` is set to `warn` by default\nhelp: consider removing the dependency on `serde_json`\nwarning: `axvora-ai` (manifest) generated 1 warning\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s"
+}

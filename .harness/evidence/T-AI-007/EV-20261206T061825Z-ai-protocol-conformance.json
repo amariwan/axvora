@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T061825Z-ai-protocol-conformance",
+  "requirement": "AI-007",
+  "task": "T-AI-007",
+  "gate": "ai-protocol-conformance",
+  "scope": "component",
+  "level": "integration",
+  "command": [
+    "cargo",
+    "nextest",
+    "run",
+    "-p",
+    "axvora-ai",
+    "--features",
+    "mcp,tools-mcp,a2a-client,a2a-server",
+    "--lib",
+    "--test",
+    "mcp_conformance",
+    "--test",
+    "protocol_conformance",
+    "--test",
+    "tool_authorization"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T06:18:25Z",
+  "finished_at": "2026-12-06T06:18:25Z",
+  "duration_ms": 4299,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-ai/src/a2a.rs": "5de6383209847d9047c1db89ff55a995b2c647160f2e4c6eb349d3b0b1d1d6d5",
+      "crates/axvora-ai/src/orchestration.rs": "a82323641cc1ed85ac24d1483bd2719749826f81d432fa9c2192c9ee87b48460"
+    },
+    "digest": "73356e333e083ee502b60a629908c489e91fc7d60c629865ccf88647fe45968a"
+  },
+  "summary": {
+    "tests_run": 18,
+    "tests_passed": 18,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "   Compiling axvora-ai v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-ai)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.46s\n────────────\n Nextest run ID da36218f-d337-4817-a503-74bcc2b0063e with nextest profile: default\n    Starting 18 tests across 4 binaries\n        PASS [   0.013s] ( 1/18) axvora-ai::mcp_conformance protocol_versions_are_pinned_to_sdk_supported_revisions\n        PASS [   0.014s] ( 2/18) axvora-ai::protocol_conformance a2a_v1_agent_card_fixture_uses_official_types_and_supported_bindings\n        PASS [   0.014s] ( 3/18) axvora-ai routing::tests::deterministic_cost_ranking_uses_stable_model_id_tiebreaker\n        PASS [   0.014s] ( 4/18) axvora-ai routing::tests::restricted_inputs_never_fall_back_to_cloud\n        PASS [   0.016s] ( 5/18) axvora-ai routing::tests::billable_fallbacks_require_one_shared_idempotency_key\n        PASS [   0.016s] ( 6/18) axvora-ai tools::tests:: <redacted>\n        PASS [   0.018s] ( 7/18) axvora-ai security::tests::provider_approval_is_explicit_and_local_only_is_enforced\n        PASS [   0.018s] ( 8/18) axvora-ai a2a::tests::accepts_allowlisted_https_card_and_opt_in_loopback_http\n        PASS [   0.018s] ( 9/18) axvora-ai routing::tests::fallback_chains_are_bounded_and_unhealthy_models_are_rejected\n        PASS [   0.018s] (10/18) axvora-ai a2a::tests::client_connection_rejects_card_before_network_access\n        PASS [   0.019s] (11/18) axvora-ai::mcp_conformance official_sdk_negotiates_protocol_over_bounded_in_memory_transport\n        PASS [   0.020s] (12/18) axvora-ai a2a::tests::rejects_untrusted_urls_versions_and_transport_bindings\n        PASS [   0.021s] (13/18) axvora-ai tools::tests::mcp_exposure_is_explicit_and_registrations_are_immutable\n        PASS [   0.021s] (14/18) axvora-ai tools::tests::validates_and_authorizes_model_arguments_before_handler_execution\n        PASS [   0.021s] (15/18) axvora-ai tools::tests::requires_tenant_approval_and_idempotency_and_records_redacted_audit\n        PASS [   0.023s] (16/18) axvora-ai:: <redacted>\n        PASS [   0.029s] (17/18) axvora-ai:: <redacted>\n        PASS [   0.129s] (18/18) axvora-ai a2a::tests::outbound_client_does_not_follow_redirects_to_other_hosts\n────────────\n     Summary [   0.129s] 18 tests run: 18 passed, 0 skipped"
+}

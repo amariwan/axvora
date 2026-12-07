@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T115453Z-ai-telemetry-privacy",
+  "requirement": "AI-013",
+  "task": "T-AI-013",
+  "gate": "ai-telemetry-privacy",
+  "scope": "component",
+  "level": "integration",
+  "command": [
+    "cargo",
+    "nextest",
+    "run",
+    "-p",
+    "axvora-ai",
+    "--features",
+    "telemetry,tools-mcp,retrieval,workflows",
+    "--lib",
+    "--test",
+    "tool_authorization",
+    "--test",
+    "retrieval_authorization",
+    "--test",
+    "ai_workflows",
+    "--test",
+    "agent_budgets"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T11:54:53Z",
+  "finished_at": "2026-12-06T11:54:53Z",
+  "duration_ms": 518,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "Cargo.toml": "fb013b9815c1245fdf712869687b085fb1240d8ae1cbe27d8de54164fb64ca66",
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-ai/Cargo.toml": "d150daabc9dea6f9a6a5647c4a4e0434519f54e3ab0bf9e9c3e28cf72eb6316f",
+      "crates/axvora-ai/src/gateway/mod.rs": "b3f7a5886c3e27c42efa7bc2856afbb25d553f7a45c3052b7492515bada8a591",
+      "crates/axvora-ai/src/telemetry.rs": "1cd6a5243482da8999021f7da59df745ec8d7b2ac270a691122a9b5d90ce2b4d"
+    },
+    "digest": "42087e00d9d2a783b291ea49e9f7f7654abdac09aded887fe89e23f62a853553"
+  },
+  "summary": {
+    "tests_run": 36,
+    "tests_passed": 36,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n────────────\n Nextest run ID ed506ce4-8d09-436e-8633-7601f6fa0f7e with nextest profile: default\n    Starting 36 tests across 5 binaries\n        PASS [   0.008s] ( 1/36) axvora-ai telemetry::tests::operation_labels_are_fixed_and_low_cardinality\n        PASS [   0.009s] ( 2/36) axvora-ai tools::tests:: <redacted>\n        PASS [   0.009s] ( 3/36) axvora-ai routing::tests::fallback_chains_are_bounded_and_unhealthy_models_are_rejected\n        PASS [   0.010s] ( 4/36) axvora-ai routing::tests::restricted_inputs_never_fall_back_to_cloud\n        PASS [   0.010s] ( 5/36) axvora-ai routing::tests::configured_region_and_provider_allowlists_fail_closed\n        PASS [   0.011s] ( 6/36) axvora-ai telemetry::tests::cost_observations_require_a_configured_model_and_share_one_canonical_unit\n        PASS [   0.011s] ( 7/36) axvora-ai routing::tests::billable_fallbacks_require_one_shared_idempotency_key\n        PASS [   0.011s] ( 8/36) axvora-ai telemetry::tests::model_dimensions_are_allowlisted_and_bounded\n        PASS [   0.019s] ( 9/36) axvora-ai tools::tests::mcp_exposure_is_explicit_and_registrations_are_immutable\n        PASS [   0.020s] (10/36) axvora-ai tools::tests::approval_must_match_exact_tool_arguments_principal_and_unexpired_claim\n        PASS [   0.020s] (11/36) axvora-ai tools::tests::validates_and_authorizes_model_arguments_before_handler_execution\n        PASS [   0.009s] (12/36) axvora-ai::ai_workflows deterministic_workflow_keeps_approval_retry_and_terminal_states_explicit\n        PASS [   0.020s] (13/36) axvora-ai security::tests::provider_approval_is_explicit_and_local_only_is_enforced\n        PASS [   0.009s] (14/36) axvora-ai::ai_workflows durable_job_envelope_contains_identity_and_reference_but_no_prompt_text\n        PASS [   0.009s] (15/36) axvora-ai::ai_workflows handler_rejects_malformed_or_wrong_kind_jobs_before_dispatch\n        PASS [   0.021s] (16/36) axvora-ai routing::tests::deterministic_cost_ranking_uses_stable_model_id_tiebreaker\n        PASS [   0.021s] (17/36) axvora-ai telemetry::tests::model_dimension_budget_is_shared_across_gateway_configurations\n        PASS [   0.022s] (18/36) axvora-ai tools::tests::state_changing_tools_require_approval_audit_and_mandatory_idempotency\n        PASS [   0.022s] (19/36) axvora-ai tools::tests::requires_tenant_approval_and_idempotency_and_records_redacted_audit\n        PASS [   0.014s] (20/36) axvora-ai::agent_budgets durable_model_response_is_interpreted_without_a_second_provider_call\n        PASS [   0.014s] (21/36) axvora-ai::agent_budgets provider_usage_overflow_is_rejected_without_panicking\n        PASS [   0.025s] (22/36) axvora-ai::agent_budgets ambiguous_model_failure_is_checkpointed_and_never_retried_automatically\n        PASS [   0.025s] (23/36) axvora-ai::agent_budgets budget_overrun_is_rejected_and_ambiguous_side_effect_is_not_replayed\n        PASS [   0.009s] (24/36) axvora-ai:: <redacted>\n        PASS [   0.009s] (25/36) axvora-ai:: <redacted>\n        PASS [   0.009s] (26/36) axvora-ai:: <redacted>\n        PASS [   0.008s] (27/36) axvora-ai:: <redacted>\n        PASS [   0.009s] (28/36) axvora-ai:: <redacted>\n        PASS [   0.009s] (29/36) axvora-ai:: <redacted>\n        PASS [   0.009s] (30/36) axvora-ai:: <redacted>\n        PASS [   0.021s] (31/36) axvora-ai::agent_budgets cancellation_is_observed_before_requesting_a_model_decision\n        PASS [   0.021s] (32/36) axvora-ai::agent_budgets checkpoints_are_partitioned_by_tenant_and_principal\n        PASS [   0.021s] (33/36) axvora-ai::agent_budgets consequential_tool_waits_for_exact_checkpointed_approval_and_never_replays\n        PASS [   0.030s] (34/36) axvora-ai:: <redacted>\n        PASS [   0.032s] (35/36) axvora-ai:: <redacted>\n        PASS [   0.110s] (36/36) axvora-ai::ai_workflows worker_cancellation_reaches_agent_workflow_handler\n────────────\n     Summary [   0.130s] 36 tests run: 36 passed, 0 skipped"
+}

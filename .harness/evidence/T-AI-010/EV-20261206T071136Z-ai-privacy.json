@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T071136Z-ai-privacy",
+  "requirement": "AI-010",
+  "task": "T-AI-010",
+  "gate": "ai-privacy",
+  "scope": "component",
+  "level": "integration",
+  "command": [
+    "cargo",
+    "nextest",
+    "run",
+    "-p",
+    "axvora-ai",
+    "--features",
+    "memory,prompts,structured-output",
+    "--test",
+    "memory_privacy",
+    "--test",
+    "structured_output"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T07:11:36Z",
+  "finished_at": "2026-12-06T07:11:36Z",
+  "duration_ms": 1316,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-ai/src/prompts.rs": "b0a8c7cf6378b2d30ef16452f0671ea87e7106fcdea2fa76a064428e8da2c5cc",
+      "crates/axvora-ai/src/structured.rs": "5aa4eb29f69ee9a75b52b3b2dbd2a365f8e177402929b1621b9e841a1d7d2121"
+    },
+    "digest": "d1a5b08a5285cde91cde0c9905584faabf2b752c4a37fd14aeb9a6c9569552ea"
+  },
+  "summary": {
+    "tests_run": 7,
+    "tests_passed": 7,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "   Compiling axvora-ai v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-ai)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.78s\n────────────\n Nextest run ID 44038c0a-8798-4ba3-bffb-051781d99aec with nextest profile: default\n    Starting 7 tests across 2 binaries\n        PASS [   0.012s] (1/7) axvora-ai:: <redacted>\n        PASS [   0.012s] (2/7) axvora-ai::memory_privacy retention_overrides_are_bounded_and_memory_cannot_set_policy\n        PASS [   0.012s] (3/7) axvora-ai::memory_privacy tightening_policy_hides_existing_personal_records_from_reads_and_exports\n        PASS [   0.012s] (4/7) axvora-ai::memory_privacy inferred_memory_keeps_uncertain_provenance_and_expiry\n        PASS [   0.013s] (5/7) axvora-ai::structured_output prompt_roles_privacy_and_versions_are_enforced\n        PASS [   0.018s] (6/7) axvora-ai::structured_output schema_type_and_business_invariants_are_checked_separately\n        PASS [   0.018s] (7/7) axvora-ai::structured_output native_output_requires_declared_capability_and_retries_only_within_bound\n────────────\n     Summary [   0.018s] 7 tests run: 7 passed, 0 skipped"
+}

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T111457Z-ai-provider-policy",
+  "requirement": "AI-003",
+  "task": "T-AI-003",
+  "gate": "ai-provider-policy",
+  "scope": "component",
+  "level": "unit",
+  "command": [
+    "cargo",
+    "nextest",
+    "run",
+    "-p",
+    "axvora-ai"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T11:14:57Z",
+  "finished_at": "2026-12-06T11:14:57Z",
+  "duration_ms": 417,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-ai/src/routing.rs": "628c8d857ff8547a4f910a42d7eab6c63d5ed57088ad672227556dfb411b6da2",
+      "crates/axvora-ai/src/security.rs": "09ef7f2320cf07ec074b7e3753615a61cf17e8cc4fd3ac172268ec59f73ae897"
+    },
+    "digest": "92faac90c1f20e3e3a0e0de5fc092dc9715f720a7bb4bf0624fc76770c75160f"
+  },
+  "summary": {
+    "tests_run": 16,
+    "tests_passed": 16,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s\n────────────\n Nextest run ID 4ee359a7-8d8c-4a3c-b607-e3eefdf643d8 with nextest profile: default\n    Starting 16 tests across 3 binaries\n        PASS [   0.007s] ( 1/16) axvora-ai routing::tests::fallback_chains_are_bounded_and_unhealthy_models_are_rejected\n        PASS [   0.009s] ( 2/16) axvora-ai::contracts fixed_provider_reports_streaming_as_unsupported\n        PASS [   0.009s] ( 3/16) axvora-ai::contracts registry_rejects_a_model_without_chat_support\n        PASS [   0.009s] ( 4/16) axvora-ai::capabilities each_non_chat_operation_has_an_independent_capability_contract\n        PASS [   0.010s] ( 5/16) axvora-ai::capabilities multimodal_request_constructors_enforce_payload_and_shape_bounds\n        PASS [   0.010s] ( 6/16) axvora-ai routing::tests::deterministic_cost_ranking_uses_stable_model_id_tiebreaker\n        PASS [   0.010s] ( 7/16) axvora-ai routing::tests::restricted_inputs_never_fall_back_to_cloud\n        PASS [   0.011s] ( 8/16) axvora-ai::contracts model_ids_reject_uppercase_and_whitespace\n        PASS [   0.011s] ( 9/16) axvora-ai::contracts registry_resolves_a_deterministic_chat_provider\n        PASS [   0.011s] (10/16) axvora-ai::contracts registry_rejects_provider_returning_a_different_model\n        PASS [   0.011s] (11/16) axvora-ai::contracts unsupported_capabilities_are_explicit\n        PASS [   0.012s] (12/16) axvora-ai routing::tests::billable_fallbacks_require_one_shared_idempotency_key\n        PASS [   0.013s] (13/16) axvora-ai routing::tests::configured_region_and_provider_allowlists_fail_closed\n        PASS [   0.013s] (14/16) axvora-ai::contracts policy_gateway_denies_unapproved_classification_before_provider_dispatch\n        PASS [   0.013s] (15/16) axvora-ai::capabilities deterministic_fixture_calls_each_operation_only_when_metadata_allows_it\n        PASS [   0.013s] (16/16) axvora-ai security::tests::provider_approval_is_explicit_and_local_only_is_enforced\n────────────\n     Summary [   0.014s] 16 tests run: 16 passed, 0 skipped"
+}

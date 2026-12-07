@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T222758Z-query-quality",
+  "requirement": "DB-009",
+  "task": "T-DB-009",
+  "gate": "query-quality",
+  "level": "unit",
+  "command": [
+    "sh",
+    "-c",
+    "cargo fmt -p axvora-query -- --check && cargo clippy -p axvora-query --all-targets -- -D warnings && cargo nextest run -p axvora-query"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-05T22:27:58Z",
+  "finished_at": "2026-12-05T22:27:58Z",
+  "duration_ms": 1351,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      "Cargo.lock": "fb97fbfe78a0a4b8746d52ce52682e8cd8d85aeaeb694df6b26c2263258f76fc",
+      "Cargo.toml": "55703886d19a27703cbbb39cb1fdde60cb66590a4aa909fc221d7e080de57d82",
+      "crates/axvora-query/src/lib.rs": "67ab30d2e16e7cc39694224c4a98ac65cea6dcc41ccaa92ce9f8cec53b4d908a"
+    },
+    "digest": "79a202e616239bd36ed3b876b9d39f454c8cf9a0188671828b8d0c8733826172"
+  },
+  "summary": {
+    "tests_run": 7,
+    "tests_passed": 7,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Checking serde v1.0.229\n    Checking axvora-query v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-query)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.33s\n   Compiling getrandom v0.4.3\n   Compiling serde v1.0.229\n   Compiling uuid v1.29.3\n   Compiling axvora-query v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-query)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.50s\n────────────\n Nextest run ID 5dcd54e2-6266-4552-9f68-ec441b4f8f6e with nextest profile: default\n    Starting 7 tests across 1 binary\n        PASS [   0.008s] (1/7) axvora-query tests::rejects_unknown_fields_and_injection_attempts\n        PASS [   0.008s] (2/7) axvora-query tests::compiles_filters_with_bound_parameters\n        PASS [   0.008s] (3/7) axvora-query tests::type_mismatches_are_rejected\n        PASS [   0.008s] (4/7) axvora-query tests::in_operator_expands_placeholders\n        PASS [   0.008s] (5/7) axvora-query tests::text_operators_add_like_patterns\n        PASS [   0.008s] (6/7) axvora-query tests::enforces_limits_and_duplicate_fields\n        PASS [   0.009s] (7/7) axvora-query tests::timestamps_are_validated\n────────────\n     Summary [   0.009s] 7 tests run: 7 passed, 0 skipped"
+}

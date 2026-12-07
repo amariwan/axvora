@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T222733Z-test",
+  "requirement": "DB-009",
+  "task": "T-DB-009",
+  "gate": "test",
+  "level": "unit",
+  "command": [
+    "cargo",
+    "nextest",
+    "run",
+    "--workspace"
+  ],
+  "exit_code": 100,
+  "status": "FAIL",
+  "started_at": "2026-12-05T22:27:33Z",
+  "finished_at": "2026-12-05T22:27:33Z",
+  "duration_ms": 4370,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      "Cargo.lock": "fb97fbfe78a0a4b8746d52ce52682e8cd8d85aeaeb694df6b26c2263258f76fc",
+      "Cargo.toml": "55703886d19a27703cbbb39cb1fdde60cb66590a4aa909fc221d7e080de57d82",
+      "crates/axvora-query/src/lib.rs": "67ab30d2e16e7cc39694224c4a98ac65cea6dcc41ccaa92ce9f8cec53b4d908a"
+    },
+    "digest": "16fcd6357f29cc06a537b14afcd2ba214cb1a4d3ee0d946f59cdd5ad758a2548"
+  },
+  "summary": {
+    "tests_run": 168,
+    "tests_passed": 0,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "\n        FAIL [   0.006s] ( 88/168) axvora-host configuration::tests:: <redacted>\n  stdout ───\n\n    running 1 test\n    test configuration::tests:: <redacted>\n\n    failures:\n\n    failures:\n        configuration::tests:: <redacted>\n\n    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n  stderr ───\n\n    thread 'configuration::tests::resolves_database_secrets_without_exposing_them_in_errors' (9836267) panicked at crates/axvora-host/src/configuration.rs:390:33:\n    valid application configuration: invalid application TOML near line 1, column 1\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n        FAIL [   0.007s] ( 89/168) axvora-host configuration::tests::defaults_services_to_enabled_and_rejects_unknown_service_fields\n  stdout ───\n\n    running 1 test\n    test configuration::tests::defaults_services_to_enabled_and_rejects_unknown_service_fields ... FAILED\n\n    failures:\n\n    failures:\n        configuration::tests::defaults_services_to_enabled_and_rejects_unknown_service_fields\n\n    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n  stderr ───\n\n    thread 'configuration::tests::defaults_services_to_enabled_and_rejects_unknown_service_fields' (9836258) panicked at crates/axvora-host/src/configuration.rs:419:33:\n    valid service configuration: invalid application TOML near line 1, column 1\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n        FAIL [   0.008s] ( 90/168) axvora-host configuration::tests::applies_selected_profile_as_a_deep_overlay\n  stdout ───\n\n    running 1 test\n    test configuration::tests::applies_selected_profile_as_a_deep_overlay ... FAILED\n\n    failures:\n\n    failures:\n        configuration::tests::applies_selected_profile_as_a_deep_overlay\n\n    test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s\n\n  stderr ───\n\n    thread 'configuration::tests::applies_selected_profile_as_a_deep_overlay' (9836257) panicked at crates/axvora-host/src/configuration.rs:435:33:\n    valid production profile: invalid application TOML near line 1, column 1\n    note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n        PASS [   0.006s] ( 91/168) axvora-host configuration::tests::validates_unknown_fields_in_unselected_profiles\n        PASS [   0.006s] ( 92/168) axvora-host tests::allows_optional_dependencies_to_be_absent\n        PASS [   0.041s] ( 93/168) axvora-cli::bin/axvora tests::service_scaffold_refuses_a_symlinked_services_directory\n        PASS [   0.064s] ( 94/168) axvora-cli::bin/axvora tests::service_remove_rejects_enabled_dependents_before_mutating_files\n        PASS [   0.069s] ( 95/168) axvora-cli::bin/axvora tests::disabling_a_required_service_preserves_config_and_service_files\n        PASS [   0.092s] ( 96/168) axvora-cli::bin/axvora project::tests::creates_standalone_application_files_without_mutating_the_framework_workspace\n        PASS [   0.084s] ( 97/168) axvora-cli::bin/axvora tests::service_scaffold_preserves_preexisting_temporary_files\n        PASS [   0.093s] ( 98/168) axvora-cli::bin/axvora tests::service_remove_requires_confirmation_and_archives_files_without_data_loss\n        PASS [   0.070s] ( 99/168) axvora-harness::harness init_is_idempotent\n        PASS [   0.091s] (100/168) axvora-cli::bin/axvora tests::service_scaffold_refuses_invalid_or_existing_targets_without_overwriting\n        PASS [   0.099s] (101/168) axvora-cli::bin/axvora tests::service_scaffold_creates_crate_and_preserves_application_config\n        PASS [   2.406s] (102/168) axvora-harness::harness all_evaluation_scenarios_pass\n────────────\n     Summary [   2.476s] 102/168 tests run: 96 passed, 6 failed, 0 skipped\n        FAIL [   0.007s] ( 85/168) axvora-host configuration::tests::explicit_profile_overrides_environment_and_unknown_profiles_fail\n        FAIL [   0.007s] ( 86/168) axvora-host configuration::tests::reports_the_setting_and_missing_environment_variable\n        FAIL [   0.006s] ( 87/168) axvora-host configuration::tests::validates_service_database_references_and_redacts_parse_errors\n        FAIL [   0.006s] ( 88/168) axvora-host configuration::tests:: <redacted>\n        FAIL [   0.007s] ( 89/168) axvora-host configuration::tests::defaults_services_to_enabled_and_rejects_unknown_service_fields\n        FAIL [   0.008s] ( 90/168) axvora-host configuration::tests::applies_selected_profile_as_a_deep_overlay\nwarning: 66/168 tests were not run due to test failure (run with --no-fail-fast to run all tests, or run with --max-fail)\nerror: test run failed"
+}

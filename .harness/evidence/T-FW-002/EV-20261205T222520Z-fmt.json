@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T222520Z-fmt",
+  "requirement": "FW-002",
+  "task": "T-FW-002",
+  "gate": "fmt",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "fmt",
+    "--all",
+    "--",
+    "--check"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-05T22:25:20Z",
+  "finished_at": "2026-12-05T22:25:20Z",
+  "duration_ms": 210,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      "Cargo.lock": "fb97fbfe78a0a4b8746d52ce52682e8cd8d85aeaeb694df6b26c2263258f76fc",
+      "Cargo.toml": "55703886d19a27703cbbb39cb1fdde60cb66590a4aa909fc221d7e080de57d82",
+      "crates/axvora/Cargo.toml": "c9ec9200eaa84adb945326452b08ab3c8a75281d00a3f8c9f4040e86afef3b74",
+      "crates/axvora/src/lib.rs": "55e3947219fc7bd3d87725c7955d35356cef2270156e6737cd8a9ed492aa6e69"
+    },
+    "digest": "f121b3d8e8bbd478e51c878dd946f3864970936cb317c16e8a8a78b8a0ff8890"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": ""
+}

@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T110952Z-fmt",
+  "requirement": "CRYPTO-005",
+  "task": "T-CRYPTO-005",
+  "gate": "fmt",
+  "scope": "workspace",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "fmt",
+    "--all",
+    "--",
+    "--check"
+  ],
+  "exit_code": 1,
+  "status": "FAIL",
+  "started_at": "2026-12-06T11:09:52Z",
+  "finished_at": "2026-12-06T11:09:52Z",
+  "duration_ms": 419,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      ".harness/quality-gates.toml": "7d1bef460b4bb13960e65f026953e199ef9011581a3b799b41a687eea8198102",
+      ".harness/requirements.toml": "bc935b5eec340223446eebc4b56b1701bf869112c9695b784c9a57eb7c4b1b9f",
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "scripts/check_crypto_inventory.py": "9236213a87b729ba1957f3425414c8612843fade19689cc64abb4e3ba420564b"
+    },
+    "digest": "360d71e2f662b2b62fcd96e77e0e9999be2e4636091a53a5804c6f808241556f"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "     let pool = sqlx::sqlite::SqlitePoolOptions::new()\nDiff in /Users/snow/dev/apps/web/axvora/crates/axvora-jobs/tests/tenant_isolation.rs:38:\n     assert!(store.get_for_tenant(&tenant_b, id_a).await?.is_none());\n \n     // Own tenant get succeeds\n-    let fetched_a = store.get_for_tenant(&tenant_a, id_a).await?.expect(\"job a exists\");\n+    let fetched_a = store\n+        .get_for_tenant(&tenant_a, id_a)\n+        .await?\n+        .expect(\"job a exists\");\n     assert_eq!(fetched_a.id, id_a);\n     assert_eq!(fetched_a.tenant_id.as_ref(), Some(&tenant_a));\n \nDiff in /Users/snow/dev/apps/web/axvora/crates/axvora-jobs/tests/tenant_isolation.rs:53:\n     ));\n \n     // Claim tenant A's job\n-    let claimed = store.claim_for_tenant(&tenant_a, \"worker-1\", 10, std::time::Duration::from_secs(60)).await?;\n+    let claimed = store\n+        .claim_for_tenant(\n+            &tenant_a,\n+            \"worker-1\",\n+            10,\n+            std::time::Duration::from_secs(60),\n+        )\n+        .await?;\n     assert_eq!(claimed.len(), 1);\n     assert_eq!(claimed[0].id, id_a);\n \nDiff in /Users/snow/dev/apps/web/axvora/crates/axvora-jobs/tests/tenant_isolation.rs:60:\n     // Own tenant progress and completion\n-    store.progress_for_tenant(&tenant_a, id_a, 50, Some(\"halfway\")).await?;\n-    let in_progress = store.get_for_tenant(&tenant_a, id_a).await?.expect(\"job a exists\");\n+    store\n+        .progress_for_tenant(&tenant_a, id_a, 50, Some(\"halfway\"))\n+        .await?;\n+    let in_progress = store\n+        .get_for_tenant(&tenant_a, id_a)\n+        .await?\n+        .expect(\"job a exists\");\n     assert_eq!(in_progress.progress, 50);\n \n     store.complete_for_tenant(&tenant_a, id_a).await?;\nDiff in /Users/snow/dev/apps/web/axvora/crates/axvora-jobs/tests/tenant_isolation.rs:66:\n-    let completed_a = store.get_for_tenant(&tenant_a, id_a).await?.expect(\"job a exists\");\n+    let completed_a = store\n+        .get_for_tenant(&tenant_a, id_a)\n+        .await?\n+        .expect(\"job a exists\");\n     assert_eq!(completed_a.state, JobState::Succeeded);\n \n     // Cancel tenant B's job\nDiff in /Users/snow/dev/apps/web/axvora/crates/axvora-jobs/tests/tenant_isolation.rs:70:\n     store.cancel_for_tenant(&tenant_b, id_b).await?;\n-    let cancelled_b = store.get_for_tenant(&tenant_b, id_b).await?.expect(\"job b exists\");\n+    let cancelled_b = store\n+        .get_for_tenant(&tenant_b, id_b)\n+        .await?\n+        .expect(\"job b exists\");\n     assert_eq!(cancelled_b.state, JobState::Cancelled);\n \n     Ok(())\nDiff in /Users/snow/dev/apps/web/axvora/crates/axvora-messaging/tests/tenant_isolation.rs:3:\n use uuid::Uuid;\n \n use axvora_messaging::{\n-    MessagingError, Outbox, OutboxMessage, TenantInbox, TenantOutbox,\n-    sql::sqlite::Store,\n+    MessagingError, Outbox, OutboxMessage, TenantInbox, TenantOutbox, sql::sqlite::Store,\n };\n use axvora_tenancy::TenantId;\n \nDiff in /Users/snow/dev/apps/web/axvora/crates/axvora-messaging/tests/tenant_isolation.rs:11:\n #[tokio::test]\n-async fn sqlite_messaging_tenant_isolation_outbox_and_inbox() -> Result<(), Box<dyn std::error::Error>> {\n+async fn sqlite_messaging_tenant_isolation_outbox_and_inbox()\n+-> Result<(), Box<dyn std::error::Error>> {\n     let pool = sqlx::sqlite::SqlitePoolOptions::new()\n         .max_connections(1)\n         .connect(\"sqlite::memory:\")"
+}

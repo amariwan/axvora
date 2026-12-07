@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T115453Z-ai-privacy",
+  "requirement": "AI-013",
+  "task": "T-AI-013",
+  "gate": "ai-privacy",
+  "scope": "component",
+  "level": "integration",
+  "command": [
+    "cargo",
+    "nextest",
+    "run",
+    "-p",
+    "axvora-ai",
+    "--features",
+    "memory,prompts,structured-output",
+    "--test",
+    "memory_privacy",
+    "--test",
+    "structured_output"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T11:54:53Z",
+  "finished_at": "2026-12-06T11:54:53Z",
+  "duration_ms": 308,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "Cargo.toml": "fb013b9815c1245fdf712869687b085fb1240d8ae1cbe27d8de54164fb64ca66",
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-ai/Cargo.toml": "d150daabc9dea6f9a6a5647c4a4e0434519f54e3ab0bf9e9c3e28cf72eb6316f",
+      "crates/axvora-ai/src/gateway/mod.rs": "b3f7a5886c3e27c42efa7bc2856afbb25d553f7a45c3052b7492515bada8a591",
+      "crates/axvora-ai/src/telemetry.rs": "1cd6a5243482da8999021f7da59df745ec8d7b2ac270a691122a9b5d90ce2b4d"
+    },
+    "digest": "42087e00d9d2a783b291ea49e9f7f7654abdac09aded887fe89e23f62a853553"
+  },
+  "summary": {
+    "tests_run": 7,
+    "tests_passed": 7,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s\n────────────\n Nextest run ID b6e87263-6f7e-441e-838a-81ff1f42d4a3 with nextest profile: default\n    Starting 7 tests across 2 binaries\n        PASS [   0.006s] (1/7) axvora-ai::structured_output prompt_roles_privacy_and_versions_are_enforced\n        PASS [   0.006s] (2/7) axvora-ai::memory_privacy retention_overrides_are_bounded_and_memory_cannot_set_policy\n        PASS [   0.006s] (3/7) axvora-ai::memory_privacy inferred_memory_keeps_uncertain_provenance_and_expiry\n        PASS [   0.007s] (4/7) axvora-ai:: <redacted>\n        PASS [   0.007s] (5/7) axvora-ai::memory_privacy tightening_policy_hides_existing_personal_records_from_reads_and_exports\n        PASS [   0.008s] (6/7) axvora-ai::structured_output schema_type_and_business_invariants_are_checked_separately\n        PASS [   0.008s] (7/7) axvora-ai::structured_output native_output_requires_declared_capability_and_retries_only_within_bound\n────────────\n     Summary [   0.008s] 7 tests run: 7 passed, 0 skipped"
+}

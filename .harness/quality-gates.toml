@@ -1,0 +1,550 @@
+schema = 1
+
+# Fast gates: run after every edit slice.
+[[gates]]
+id = "fmt"
+tier = "fast"
+scope = "workspace"
+description = "Non-mutating rustfmt check."
+command = ["cargo", "fmt", "--all", "--", "--check"]
+level = "compile"
+timeout_secs = 300
+
+[[gates]]
+id = "check"
+tier = "fast"
+scope = "workspace"
+description = "Workspace compilation of every target."
+command = ["cargo", "check", "--workspace", "--all-targets"]
+level = "compile"
+timeout_secs = 900
+
+# Standard gates: required before a task can be verified.
+[[gates]]
+id = "clippy"
+tier = "standard"
+scope = "workspace"
+description = "Workspace Clippy with warnings denied."
+command = ["cargo", "clippy", "--workspace", "--all-targets", "--", "-D", "warnings"]
+level = "compile"
+timeout_secs = 1200
+
+[[gates]]
+id = "test"
+tier = "standard"
+scope = "workspace"
+description = "Workspace test suite; skipped tests never count as passing."
+command = ["cargo", "nextest", "run", "--workspace"]
+level = "unit"
+forbid_skips = true
+timeout_secs = 1800
+
+[[gates]]
+id = "doc"
+tier = "standard"
+scope = "workspace"
+description = "Rustdoc with warnings denied."
+command = ["sh", "-c", "RUSTDOCFLAGS='-D warnings' cargo doc --workspace --no-deps"]
+level = "compile"
+timeout_secs = 900
+
+[[gates]]
+id = "architecture"
+tier = "standard"
+scope = "workspace"
+description = "Documented crate dependency boundaries."
+command = ["python3", "scripts/check_architecture.py"]
+level = "compile"
+timeout_secs = 300
+
+[[gates]]
+id = "fmt-harness"
+tier = "fast"
+description = "rustfmt check scoped to the harness crate."
+command = ["cargo", "fmt", "-p", "axvora-harness", "--", "--check"]
+level = "compile"
+timeout_secs = 300
+
+[[gates]]
+id = "clippy-harness"
+tier = "standard"
+description = "Clippy scoped to the harness crate."
+command = ["cargo", "clippy", "-p", "axvora-harness", "--all-targets", "--", "-D", "warnings"]
+level = "compile"
+timeout_secs = 600
+
+[[gates]]
+id = "test-harness"
+tier = "standard"
+description = "Harness unit, integration, and evaluation tests."
+command = ["cargo", "nextest", "run", "-p", "axvora-harness"]
+level = "unit"
+forbid_skips = true
+timeout_secs = 600
+
+[[gates]]
+id = "query-quality"
+tier = "standard"
+description = "Scoped format, Clippy, and tests for axvora-query."
+command = ["sh", "-c", "cargo fmt -p axvora-query -- --check && cargo clippy -p axvora-query --all-targets -- -D warnings && cargo nextest run -p axvora-query"]
+level = "unit"
+forbid_skips = true
+timeout_secs = 900
+
+[[gates]]
+id = "api-quality"
+tier = "standard"
+description = "Scoped format, Clippy, and tests for axvora-api."
+command = ["sh", "-c", "cargo fmt -p axvora-api -- --check && cargo clippy -p axvora-api --all-targets -- -D warnings && cargo nextest run -p axvora-api"]
+level = "unit"
+forbid_skips = true
+timeout_secs = 900
+
+[[gates]]
+id = "features"
+tier = "standard"
+description = "Optional feature combinations compile independently and together."
+command = ["just", "features"]
+level = "compile"
+timeout_secs = 1800
+
+[[gates]]
+id = "http-integration"
+tier = "standard"
+description = "Minimal HTTP service round-trip without databases, brokers, or Docker."
+command = ["cargo", "nextest", "run", "-p", "example-minimal", "--test", "http_smoke"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 600
+
+[[gates]]
+id = "monolith-integration"
+tier = "standard"
+description = "Modular monolith integration test: multiple dependent services in one process."
+command = ["cargo", "test", "-p", "example-modular-monolith", "--test", "monolith_smoke"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 600
+
+[[gates]]
+id = "cli-extract-integration"
+tier = "standard"
+description = "Service extraction and plan verification integration test."
+command = ["cargo", "test", "-p", "axvora-cli", "--test", "service_extraction"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 600
+
+[[gates]]
+id = "db-sqlite-integration"
+tier = "standard"
+description = "SQLite provider and migration integration tests against real database files."
+command = ["cargo", "nextest", "run", "-p", "axvora-db", "--features", "sqlite,migrations"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 900
+
+# Security gates.
+[[gates]]
+id = "deny"
+tier = "security"
+description = "cargo-deny advisories, licenses, bans, and sources."
+command = ["cargo", "deny", "check"]
+level = "compile"
+timeout_secs = 600
+
+[[gates]]
+id = "audit"
+tier = "security"
+description = "RustSec advisory audit (optional tool)."
+command = ["cargo", "audit"]
+level = "compile"
+timeout_secs = 600
+
+[[gates]]
+id = "security-scan"
+tier = "security"
+description = "Repository security policy checks."
+command = ["python3", "scripts/check_security.py"]
+level = "compile"
+timeout_secs = 600
+
+[[gates]]
+id = "host-security-tests"
+tier = "security"
+description = "HTTP authentication, tenant, and authorization guard tests."
+command = ["cargo", "test", "-p", "axvora-host", "--features", "security"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 1200
+
+[[gates]]
+id = "jobs-sqlite-tenant-integration"
+tier = "deep"
+description = "Durable SQLite job queue tests, including tenant isolation and schema upgrade."
+command = ["cargo", "test", "-p", "axvora-jobs", "--features", "sqlite"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 1200
+
+[[gates]]
+id = "messaging-sqlite-tenant-integration"
+tier = "deep"
+description = "SQLite outbox tests, including tenant ownership in transaction-scoped writes."
+command = ["cargo", "test", "-p", "axvora-messaging", "--features", "sqlite"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 1200
+
+[[gates]]
+id = "audit-sqlite-tenant-integration"
+tier = "deep"
+description = "File-backed SQLite audit tests for per-tenant persistence, concurrency, rollback, and verification."
+command = ["cargo", "test", "-p", "axvora-audit", "--features", "sqlite"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 1200
+
+[[gates]]
+id = "oidc-security-tests"
+tier = "security"
+description = "JWT/OIDC and HTTP-client tests, including JWKS rotation, bounded response bodies, endpoint policy, and redirect rejection."
+command = ["cargo", "test", "-p", "axvora-auth", "--features", "oidc-http"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 1200
+
+# Deep gates: opt-in, infrastructure or long-running.
+[[gates]]
+id = "integration"
+tier = "deep"
+description = "Ignored integration tests; requires real services."
+command = ["cargo", "nextest", "run", "--workspace", "--run-ignored", "only"]
+level = "integration"
+timeout_secs = 3600
+
+[[gates]]
+id = "coverage"
+tier = "deep"
+description = "Diagnostic coverage report, never a release proxy."
+command = ["cargo", "llvm-cov", "nextest", "--workspace", "--all-features", "--summary-only"]
+level = "integration"
+timeout_secs = 3600
+
+# Release gates.
+[[gates]]
+id = "machete"
+tier = "release"
+description = "Unused dependency detection."
+command = ["cargo-machete", "."]
+level = "production"
+timeout_secs = 600
+
+[[gates]]
+id = "package"
+tier = "release"
+description = "Every workspace package can be packaged."
+command = ["cargo", "package", "--workspace", "--no-verify"]
+level = "compile"
+timeout_secs = 1800
+
+[[gates]]
+id = "semver"
+tier = "release"
+description = "Public API compatibility."
+command = ["cargo", "semver-checks", "check-release"]
+level = "compile"
+timeout_secs = 1800
+
+# Crypto capability gates.
+[[gates]]
+id = "crypto-tests"
+tier = "security"
+scope = "component"
+description = "Crypto policy, inventory, and enabled provider regression tests."
+command = ["cargo", "test", "-p", "axvora-crypto", "--all-features", "--lib"]
+level = "unit"
+forbid_skips = true
+timeout_secs = 900
+
+[[gates]]
+id = "crypto-openbao-live"
+tier = "security"
+scope = "integration"
+description = "Data and admin contracts against an isolated, pinned OpenBao dev server."
+command = ["bash", "scripts/test_openbao_transit.sh"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 1200
+
+[[gates]]
+id = "crypto-tls-integration"
+tier = "security"
+description = "A local TCP exchange proves the configured TLS adapter negotiates and transfers application data."
+command = ["cargo", "test", "-p", "axvora-crypto", "--all-features", "real_loopback_tls_connection_negotiates_and_transfers_data"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 900
+
+[[gates]]
+id = "crypto-inventory"
+tier = "security"
+description = "Crypto inventory schema and dependency versions match Cargo.lock."
+command = ["python3", "scripts/check_crypto_inventory.py"]
+level = "compile"
+timeout_secs = 300
+
+[[gates]]
+id = "crypto-pq-signatures"
+tier = "security"
+scope = "integration"
+description = "ML-DSA public API signing, verification, identifier round trip, and cross-parameter rejection."
+command = ["cargo", "test", "-p", "axvora-crypto", "--features", "ml-dsa", "--test", "ml_dsa_signatures"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 900
+
+[[gates]]
+id = "crypto-spiffe-integration"
+tier = "security"
+scope = "integration"
+description = "SPIFFE workload identity, SVID authorization, trust domain enforcement, and outage fail-closed lifecycle."
+command = ["cargo", "test", "-p", "axvora-crypto", "--test", "spiffe_workload"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 600
+
+[[gates]]
+id = "crypto-migration"
+tier = "security"
+scope = "integration"
+description = "Resumable, checkpointed, integrity-verified ciphertext migration through the public API."
+command = ["cargo", "test", "-p", "axvora-crypto", "--test", "migration_resume"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 900
+
+# Optional AI capability gates. These are deliberately scoped test suites: each
+# becomes executable as its corresponding verified AI slice lands.
+[[gates]]
+id = "ai-provider-conformance"
+tier = "standard"
+description = "AI model providers conform to declared capabilities, errors, cancellation, and deterministic fixtures."
+command = ["cargo", "nextest", "run", "-p", "axvora-ai", "--features", "provider-openai,provider-ollama", "--test", "provider_conformance", "--test", "capabilities"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 900
+
+[[gates]]
+id = "ai-provider-policy"
+tier = "standard"
+description = "AI model routing and provider fallback enforce locality and classification policies."
+command = ["cargo", "nextest", "run", "-p", "axvora-ai"]
+level = "unit"
+forbid_skips = true
+timeout_secs = 600
+
+[[gates]]
+id = "ai-mcp-conformance"
+tier = "standard"
+description = "MCP server and client behavior conforms to pinned protocol versions and supported transports."
+command = ["cargo", "nextest", "run", "-p", "axvora-ai", "--features", "tools-mcp", "--test", "mcp_conformance", "--test", "tool_authorization"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 1200
+
+[[gates]]
+id = "ai-protocol-conformance"
+tier = "standard"
+description = "A2A and MCP protocol compatibility fixtures match the documented supported versions."
+command = ["cargo", "nextest", "run", "-p", "axvora-ai", "--features", "mcp,tools-mcp,a2a-client,a2a-server", "--lib", "--test", "mcp_conformance", "--test", "protocol_conformance", "--test", "tool_authorization"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 1200
+
+[[gates]]
+id = "ai-multi-agent"
+tier = "standard"
+description = "Multi-agent orchestration bounds graph depth, parallel work, caller authority, cancellation, tokens, and cost."
+command = ["cargo", "nextest", "run", "-p", "axvora-ai", "--features", "multi-agent", "--test", "multi_agent"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 1200
+
+[[gates]]
+id = "ai-memory-isolation"
+tier = "standard"
+description = "Memory provider integration keeps all operations scoped to tenant and principal identity."
+command = ["cargo", "nextest", "run", "-p", "axvora-ai", "--features", "memory-sqlite", "--test", "memory_isolation"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 1200
+
+[[gates]]
+id = "ai-privacy"
+tier = "standard"
+description = "Memory policy rejects sensitive data by default and retains expiry and provenance."
+command = ["cargo", "nextest", "run", "-p", "axvora-ai", "--features", "memory,prompts,structured-output", "--test", "memory_privacy", "--test", "structured_output"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 1200
+
+[[gates]]
+id = "ai-tool-authorization"
+tier = "security"
+description = "AI and MCP tool execution enforces principal, tenant, resource, approval, and side-effect policies."
+command = ["cargo", "nextest", "run", "-p", "axvora-ai", "--features", "tools-mcp", "--lib", "--test", "tool_authorization"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 900
+
+[[gates]]
+id = "ai-agent-budgets"
+tier = "standard"
+description = "Agent and workflow execution enforces depth, concurrency, deadline, token, and tool-call limits."
+command = ["cargo", "nextest", "run", "-p", "axvora-ai", "--features", "workflows", "--test", "agent_budgets", "--test", "ai_workflows"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 900
+
+[[gates]]
+id = "ai-a2a-security"
+tier = "security"
+description = "A2A endpoint allowlists reject SSRF targets and outbound clients do not follow redirects."
+command = ["cargo", "nextest", "run", "-p", "axvora-ai", "--features", "a2a-client", "--lib"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 900
+
+[[gates]]
+id = "ai-retrieval-access"
+tier = "security"
+description = "RAG retrieval filters unauthorized tenant and resource data before model context assembly."
+command = ["cargo", "nextest", "run", "-p", "axvora-ai", "--features", "retrieval", "--test", "retrieval_authorization"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 900
+
+[[gates]]
+id = "ai-structured-output"
+tier = "standard"
+description = "AI structured output rejects invalid schemas, malformed responses, and business-invariant violations."
+command = ["cargo", "nextest", "run", "-p", "axvora-ai", "--features", "prompts,structured-output", "--test", "structured_output"]
+level = "unit"
+forbid_skips = true
+timeout_secs = 600
+
+[[gates]]
+id = "ai-telemetry-privacy"
+tier = "standard"
+description = "Optional AI telemetry stays payload-free, bounded, and is wired into routing, tools, retrieval, and workflows."
+command = ["cargo", "nextest", "run", "-p", "axvora-ai", "--features", "telemetry,tools-mcp,retrieval,workflows", "--lib", "--test", "tool_authorization", "--test", "retrieval_authorization", "--test", "ai_workflows", "--test", "agent_budgets"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 900
+
+[[gates]]
+id = "ai-evaluation"
+tier = "standard"
+description = "AI deterministic evaluation datasets run reproducibly and produce machine-readable evidence."
+command = ["cargo", "nextest", "run", "-p", "axvora-ai", "--features", "evaluation,prompts,structured-output,tools-mcp,memory-sqlite,retrieval,workflows", "--test", "deterministic_evaluation", "--test", "structured_output", "--test", "tool_authorization", "--test", "memory_isolation", "--test", "retrieval_authorization", "--test", "ai_workflows"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 1200
+
+[[gates]]
+id = "ai-config-cli"
+tier = "standard"
+description = "Optional AI configuration validates without activation and the CLI status redacts credential references and values."
+command = ["sh", "-c", "cargo check -p axvora-cli && cargo check -p axvora-cli --features ai-config && cargo clippy -p axvora-cli --features ai-config --all-targets -- -D warnings && cargo nextest run -p axvora-cli --features ai-config --test ai_status && cargo nextest run -p axvora-host --features ai-config --test ai_configuration"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 900
+
+[[gates]]
+id = "ai-harness-integrity"
+tier = "standard"
+description = "AI requirement dependencies, quality gate references, project skills, and implementation evidence reconcile through the AXVORA harness."
+command = ["cargo", "run", "-q", "-p", "axvora-harness", "--", "doctor"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 600
+
+[[gates]]
+id = "ai-contracts-reference"
+tier = "standard"
+description = "AI-disabled and deterministic AI-enabled synthetic contracts reference application."
+command = ["sh", "-c", "cargo check -p example-contracts && cargo check -p example-contracts --features ai-reference-openai && cargo check -p example-contracts --features ai-reference-ollama && cargo clippy -p example-contracts --all-targets --features ai-reference-openai,ai-reference-ollama -- -D warnings && cargo nextest run -p example-contracts --features ai-reference-openai,ai-reference-ollama && cargo run -p example-contracts && AXVORA_AI_PROVIDER=fixture cargo run -p example-contracts --features ai-reference"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 900
+
+[[gates]]
+id = "db-postgres-live"
+tier = "standard"
+scope = "component"
+description = "Real PostgreSQL integration tests covering connections, native transactions, recovery, and migrations."
+command = ["cargo", "test", "-p", "axvora-db", "--features", "postgres,migrations", "--test", "relational", "--", "--ignored", "postgres"]
+level = "real_provider"
+forbid_skips = true
+timeout_secs = 1200
+
+[[gates]]
+id = "db-mysql-mariadb-live"
+tier = "standard"
+scope = "component"
+description = "Real MySQL and MariaDB integration tests covering connections, native transactions, recovery, and migrations."
+command = ["cargo", "test", "-p", "axvora-db", "--features", "mysql,migrations", "--test", "relational", "--", "--ignored", "mysql", "mariadb"]
+level = "real_provider"
+forbid_skips = true
+timeout_secs = 1200
+
+[[gates]]
+id = "msg-redis-live"
+tier = "standard"
+scope = "component"
+description = "Real Redis Streams broker integration tests covering consumer groups, acks, dead-letter routing, and replay."
+command = ["cargo", "test", "-p", "axvora-messaging", "--features", "redis", "--test", "redis_live"]
+level = "real_provider"
+forbid_skips = true
+timeout_secs = 1200
+
+[[gates]]
+id = "storage-integration"
+tier = "standard"
+scope = "component"
+description = "Object storage providers: filesystem, S3-compatible, and Azure Blob integration tests."
+command = ["cargo", "test", "-p", "axvora-storage", "--features", "s3,azure"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 600
+
+[[gates]]
+id = "transfer-integration"
+tier = "standard"
+scope = "component"
+description = "Streaming CSV, JSON-lines, XML, and XLSX import/export with formula injection neutralization."
+command = ["cargo", "test", "-p", "axvora-transfer"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 600
+
+[[gates]]
+id = "notif-integration"
+tier = "standard"
+scope = "component"
+description = "Notification transports including localized templates and SMTP delivery."
+command = ["cargo", "test", "-p", "axvora-notifications", "--features", "smtp"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 600
+
+[[gates]]
+id = "obs-integration"
+tier = "standard"
+scope = "component"
+description = "Structured logging, metrics with bounded cardinality, and OTLP/HTTP trace export."
+command = ["cargo", "test", "-p", "axvora-observability", "--features", "otlp-http,logging"]
+level = "integration"
+forbid_skips = true
+timeout_secs = 600

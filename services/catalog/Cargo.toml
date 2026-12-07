@@ -1,0 +1,13 @@
+[package]
+name = "axvora-service-catalog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+axvora = { path = "../../crates/axvora" }
+
+[lints]
+workspace = true

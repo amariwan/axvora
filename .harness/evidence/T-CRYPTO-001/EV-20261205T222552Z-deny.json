@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T222552Z-deny",
+  "requirement": "CRYPTO-001",
+  "task": "T-CRYPTO-001",
+  "gate": "deny",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "deny",
+    "check"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-05T22:25:52Z",
+  "finished_at": "2026-12-05T22:25:52Z",
+  "duration_ms": 621,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      "Cargo.lock": "fb97fbfe78a0a4b8746d52ce52682e8cd8d85aeaeb694df6b26c2263258f76fc",
+      "Cargo.toml": "55703886d19a27703cbbb39cb1fdde60cb66590a4aa909fc221d7e080de57d82",
+      "crates/axvora-crypto/src/lib.rs": "74b6094a4dd782080c3606d9fb168b43c6ffb26a20a835f8eb40ecae4cd563d6",
+      "crates/axvora-crypto/src/rustls_aws_lc.rs": "8d3749c3d64434e6cf679732163016e92d585b17fb28071e4fc7cd955224fc1f",
+      "scripts/check_crypto_inventory.py": "9236213a87b729ba1957f3425414c8612843fade19689cc64abb4e3ba420564b"
+    },
+    "digest": "46f6d410e34b12797359494d60a0465f24acb3e832c83a6f698f9539f71375a6"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [
+    "No external CBOM export or runtime inventory discovery is claimed."
+  ],
+  "output_tail": "      │   │       │       ├── example-minimal v0.1.0\n      │   │       │       └── example-modular-monolith v0.1.0\n      │   │       └── (dev) axvora-transfer v0.1.0\n      │   │           └── axvora v0.1.0 (*)\n      │   └── signal-hook-registry v1.4.9\n      │       └── tokio v1.54.1\n      │           ├── axum v0.8.9\n      │           │   ├── axvora v0.1.0 (*)\n      │           │   ├── axvora-api v0.1.0\n      │           │   │   ├── axvora v0.1.0 (*)\n      │           │   │   └── axvora-host v0.1.0\n      │           │   │       ├── axvora v0.1.0 (*)\n      │           │   │       └── axvora-cli v0.1.0 (*)\n      │           │   └── axvora-host v0.1.0 (*)\n      │           ├── (dev) axvora-api v0.1.0 (*)\n      │           ├── axvora-cli v0.1.0 (*)\n      │           ├── (dev) axvora-db v0.1.0\n      │           │   ├── axvora v0.1.0 (*)\n      │           │   ├── axvora-cli v0.1.0 (*)\n      │           │   └── axvora-host v0.1.0 (*)\n      │           ├── axvora-host v0.1.0 (*)\n      │           ├── axvora-integration v0.1.0\n      │           │   └── axvora v0.1.0 (*)\n      │           ├── (dev) axvora-jobs v0.1.0\n      │           │   └── axvora v0.1.0 (*)\n      │           ├── (dev) axvora-messaging v0.1.0\n      │           │   └── axvora v0.1.0 (*)\n      │           ├── (dev) axvora-notifications v0.1.0\n      │           │   └── axvora v0.1.0 (*)\n      │           ├── (dev) axvora-storage v0.1.0 (*)\n      │           ├── example-minimal v0.1.0 (*)\n      │           ├── example-modular-monolith v0.1.0 (*)\n      │           ├── hyper v1.13.0\n      │           │   ├── axum v0.8.9 (*)\n      │           │   └── hyper-util v0.1.21\n      │           │       └── axum v0.8.9 (*)\n      │           ├── hyper-util v0.1.21 (*)\n      │           ├── sqlx-core v0.9.1\n      │           │   ├── sqlx v0.9.1\n      │           │   │   └── axvora-db v0.1.0 (*)\n      │           │   ├── sqlx-mysql v0.9.1\n      │           │   │   └── sqlx v0.9.1 (*)\n      │           │   ├── sqlx-postgres v0.9.1\n      │           │   │   └── sqlx v0.9.1 (*)\n      │           │   └── sqlx-sqlite v0.9.1\n      │           │       └── sqlx v0.9.1 (*)\n      │           ├── tokio-stream v0.1.19\n      │           │   └── sqlx-core v0.9.1 (*)\n      │           ├── tokio-util v0.7.20\n      │           │   └── axvora-storage v0.1.0 (*)\n      │           └── tower v0.5.3\n      │               ├── axum v0.8.9 (*)\n      │               ├── (dev) axvora-api v0.1.0 (*)\n      │               └── (dev) axvora-host v0.1.0 (*)\n      ├── etcetera v0.11.0\n      │   └── sqlx-postgres v0.9.1 (*)\n      ├── mio v1.2.5\n      │   └── tokio v1.54.1 (*)\n      ├── rustix v1.1.6 (*)\n      ├── schannel v0.1.30\n      │   └── rustls-native-certs v0.8.5\n      │       └── sqlx-core v0.9.1 (*)\n      ├── socket2 v0.6.5\n      │   └── tokio v1.54.1 (*)\n      ├── tempfile v3.27.0 (*)\n      ├── tokio v1.54.1 (*)\n      └── zip v9.9.0\n          ├── calamine v0.39.0\n          │   └── axvora-transfer v0.1.0 (*)\n          └── rust_xlsxwriter v0.105.0\n              └── axvora-transfer v0.1.0 (*)\n    ├ windows-sys v0.101.0\n      ├── anstyle-query v1.1.6\n      │   └── anstream v1.0.1\n      │       └── clap_builder v4.6.10\n      │           └── clap v4.6.10\n      │               ├── axvora-cli v0.1.0\n      │               └── axvora-harness v0.1.0\n      └── anstyle-wincon v3.0.12\n          └── anstream v1.0.1 (*)"
+}

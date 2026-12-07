@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T053633Z-test",
+  "requirement": "AI-003",
+  "task": "T-AI-003",
+  "gate": "test",
+  "scope": "workspace",
+  "level": "unit",
+  "command": [
+    "cargo",
+    "nextest",
+    "run",
+    "--workspace"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T05:36:33Z",
+  "finished_at": "2026-12-06T05:36:33Z",
+  "duration_ms": 5987,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-ai/src/routing.rs": "0b345e19315f89b82319a917a5af62305519d5de793815d41b266eabcd05d265",
+      "crates/axvora-ai/src/security.rs": "09ef7f2320cf07ec074b7e3753615a61cf17e8cc4fd3ac172268ec59f73ae897"
+    },
+    "digest": "d84c9c60083cb770b82fc4bef3f98b57919e55077b0589492e49bfe66ab0a827"
+  },
+  "summary": {
+    "tests_run": 250,
+    "tests_passed": 250,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "        PASS [   0.009s] (173/250) axvora-i18n tests::parses_and_normalizes_locales\n        PASS [   0.009s] (174/250) axvora-i18n tests::plural_categories_follow_language_rules\n        PASS [   0.009s] (175/250) axvora-i18n tests::plural_translation_selects_and_falls_back\n        PASS [   0.009s] (176/250) axvora-integration sigv4::tests::uri_encoding_follows_aws_rules\n        PASS [   0.008s] (177/250) axvora-integration tests::backoff_is_bounded\n        PASS [   0.009s] (178/250) axvora-integration sigv4::tests:: <redacted>\n        PASS [   0.010s] (179/250) axvora-integration sigv4::tests::matches_the_aws_s3_get_object_example\n        PASS [   0.009s] (180/250) axvora-integration sigv4::tests:: <redacted>\n        PASS [   0.010s] (181/250) axvora-integration sigv4::tests::query_parameters_are_encoded_and_sorted\n        PASS [   0.008s] (182/250) axvora-integration tests::empty_keys_are_rejected_and_redacted_in_debug\n        PASS [   0.008s] (183/250) axvora-integration tests:: <redacted>\n        PASS [   0.008s] (184/250) axvora-integration tests::non_retryable_status_stops_immediately\n        PASS [   0.008s] (185/250) axvora-integration tests::signatures_round_trip_and_detect_tampering\n        PASS [   0.011s] (186/250) axvora-jobs tests::cancelled_jobs_cannot_be_cancelled_twice\n        PASS [   0.011s] (187/250) axvora-jobs tests::claim_complete_and_retry_cycle\n        PASS [   0.012s] (188/250) axvora-jobs tests::cron_schedule_advances\n        PASS [   0.012s] (189/250) axvora-jobs tests::cron_schedule_accepts_five_field_expressions\n        PASS [   0.014s] (190/250) axvora-integration tests::retries_until_success\n        PASS [   0.009s] (191/250) axvora-jobs tests::retry_backoff_is_bounded\n        PASS [   0.010s] (192/250) axvora-jobs tests::cron_schedule_rejects_subminute_schedules\n        PASS [   0.011s] (193/250) axvora-jobs tests::exhausted_jobs_fail_terminally\n        PASS [   0.008s] (194/250) axvora-jobs tests::worker_processes_success_failure_and_unknown_kinds\n        PASS [   0.011s] (195/250) axvora-messaging tests::failed_publish_keeps_message_pending_with_attempt_count\n        PASS [   0.010s] (196/250) axvora-messaging tests::outbox_publishes_and_marks_messages\n        PASS [   0.009s] (197/250) axvora-notifications tests::renders_to_every_channel_in_preference_order\n        PASS [   0.009s] (198/250) axvora-notifications tests::requested_channels_are_filtered_to_available_templates\n        PASS [   0.010s] (199/250) axvora-notifications tests::missing_variables_fail_rendering\n        PASS [   0.012s] (200/250) axvora-messaging tests::inbox_suppresses_duplicate_delivery\n        PASS [   0.009s] (201/250) axvora-notifications tests::template_renders_subject_and_body\n        PASS [   0.008s] (202/250) axvora-observability tests::escapes_label_values\n        PASS [   0.008s] (203/250) axvora-observability tests::rejects_invalid_names_and_bounds_series\n        PASS [   0.007s] (204/250) axvora-observability tests::renders_counters_gauges_and_histograms\n        PASS [   0.008s] (205/250) axvora-observability tests::readiness_and_liveness_use_distinct_scopes\n        PASS [   0.008s] (206/250) axvora-query tests::enforces_limits_and_duplicate_fields\n        PASS [   0.008s] (207/250) axvora-query tests::compiles_filters_with_bound_parameters\n        PASS [   0.008s] (208/250) axvora-query tests::rejects_unknown_fields_and_injection_attempts\n        PASS [   0.008s] (209/250) axvora-query tests::text_operators_add_like_patterns\n        PASS [   0.008s] (210/250) axvora-query tests::in_operator_expands_placeholders\n        PASS [   0.009s] (211/250) axvora-query tests::type_mismatches_are_rejected\n        PASS [   0.009s] (212/250) axvora-query tests::timestamps_are_validated\n        PASS [   0.010s] (213/250) axvora-resilience tests::concurrency_limiter_rejects_when_queue_is_full\n        PASS [   0.009s] (214/250) axvora-resilience tests::rate_limiter_bounds_tracked_keys\n        PASS [   0.009s] (215/250) axvora-resilience tests::rate_limiter_refills_and_rejects_over_budget\n        PASS [   0.031s] (216/250) axvora-jobs tests::worker_stops_on_shutdown_signal\n        PASS [   0.009s] (217/250) axvora-storage tests::keys_reject_traversal_and_absolute_paths\n        PASS [   0.007s] (218/250) axvora-tenancy tests::cross_tenant_records_are_rejected\n        PASS [   0.007s] (219/250) axvora-tenancy tests::store_requires_active_tenants\n        PASS [   0.007s] (220/250) axvora-tenancy tests::header_resolution_requires_the_configured_header\n        PASS [   0.006s] (221/250) axvora-tenancy tests::tenant_ids_are_restricted\n        PASS [   0.017s] (222/250) axvora-resilience tests::timeout_is_explicit\n        PASS [   0.022s] (223/250) axvora-resilience tests::half_open_failure_reopens_immediately\n        PASS [   0.008s] (224/250) axvora-transfer tests::duplicate_xml_fields_are_rejected\n        PASS [   0.009s] (225/250) axvora-transfer tests::duplicate_headers_are_rejected\n        PASS [   0.008s] (226/250) axvora-transfer tests::exports_and_imports_csv_rows\n        PASS [   0.008s] (227/250) axvora-transfer tests::exports_and_imports_xml_rows\n        PASS [   0.026s] (228/250) axvora-resilience tests::circuit_opens_after_threshold_and_recovers\n        PASS [   0.008s] (229/250) axvora-transfer tests::formula_cells_are_neutralised\n        PASS [   0.007s] (230/250) axvora-transfer tests::json_lines_export_is_streamed\n        PASS [   0.119s] (231/250) axvora-harness::harness stale_lock_recovery_keeps_a_live_local_owner\n        PASS [   0.131s] (232/250) axvora-harness::harness snapshot_recovers_a_multi_file_transaction_journal\n        PASS [   0.022s] (233/250) axvora-storage tests::round_trips_streamed_objects\n        PASS [   0.010s] (234/250) axvora-transfer tests::malformed_xml_is_reported\n        PASS [   0.009s] (235/250) axvora-transfer tests::unknown_xml_entities_are_rejected\n        PASS [   0.010s] (236/250) axvora-transfer tests::xml_import_rejects_oversized_fields_as_they_are_read\n        PASS [   0.010s] (237/250) axvora-transfer tests::ragged_rows_are_rejected\n        PASS [   0.010s] (238/250) axvora-workflow tests::applies_a_valid_path_and_records_history\n        PASS [   0.010s] (239/250) axvora-workflow tests::definitions_reject_duplicate_and_terminal_transitions\n        PASS [   0.010s] (240/250) axvora-workflow tests::invalid_events_do_not_mutate_state\n        PASS [   0.009s] (241/250) axvora-workflow tests::terminal_states_reject_further_events\n        PASS [   0.011s] (242/250) axvora-workflow tests::events_from_reports_available_transitions\n        PASS [   0.016s] (243/250) example-minimal::http_smoke minimal_http_service_round_trips_without_infrastructure\n        PASS [   0.422s] (244/250) axvora-harness::harness evidence_fingerprint_tracks_only_resolved_local_dependencies\n        PASS [   0.534s] (245/250) axvora-harness::harness interrupted_task_with_remaining_attempts_returns_to_ready\n        PASS [   0.550s] (246/250) axvora-harness::harness handoff_ends_session_and_resume_starts_a_fresh_budget\n        PASS [   0.786s] (247/250) axvora-harness::harness agents_receive_distinct_sessions_and_cannot_take_each_others_task\n        PASS [   0.924s] (248/250) axvora-harness::harness missing_integration_gate_is_reported_as_integration_blocked\n        PASS [   1.011s] (249/250) axvora-harness::harness workspace_gate_failure_preserves_component_verification\n        PASS [   3.609s] (250/250) axvora-harness::harness all_evaluation_scenarios_pass\n────────────\n     Summary [   3.739s] 250 tests run: 250 passed, 0 skipped"
+}

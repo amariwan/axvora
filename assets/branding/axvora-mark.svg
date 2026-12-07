@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="axvora-mark-title">
+  <title id="axvora-mark-title">AXVORA mark</title>
+  <rect width="512" height="512" rx="112" fill="#0A0E13"/>
+  <g fill="none" stroke="#E8EDF2" stroke-width="18" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M128 194 L256 260 L256 392 L128 326 Z"/>
+    <path d="M384 194 L256 260 L256 392 L384 326 Z"/>
+  </g>
+  <path d="M256 128 L384 194 L256 260 L128 194 Z" fill="#F0A32B"/>
+</svg>

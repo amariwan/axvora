@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T222609Z-clippy",
+  "requirement": "DB-009",
+  "task": "T-DB-009",
+  "gate": "clippy",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "clippy",
+    "--workspace",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-05T22:26:09Z",
+  "finished_at": "2026-12-05T22:26:09Z",
+  "duration_ms": 210,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      "Cargo.lock": "fb97fbfe78a0a4b8746d52ce52682e8cd8d85aeaeb694df6b26c2263258f76fc",
+      "Cargo.toml": "55703886d19a27703cbbb39cb1fdde60cb66590a4aa909fc221d7e080de57d82",
+      "crates/axvora-query/src/lib.rs": "67ab30d2e16e7cc39694224c4a98ac65cea6dcc41ccaa92ce9f8cec53b4d908a"
+    },
+    "digest": "16fcd6357f29cc06a537b14afcd2ba214cb1a4d3ee0d946f59cdd5ad758a2548"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s"
+}

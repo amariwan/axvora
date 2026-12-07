@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T222308Z-fmt",
+  "requirement": "DB-002",
+  "task": "T-DB-002",
+  "gate": "fmt",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "fmt",
+    "--all",
+    "--",
+    "--check"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-05T22:23:08Z",
+  "finished_at": "2026-12-05T22:23:08Z",
+  "duration_ms": 205,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      "Cargo.lock": "fb97fbfe78a0a4b8746d52ce52682e8cd8d85aeaeb694df6b26c2263258f76fc",
+      "Cargo.toml": "55703886d19a27703cbbb39cb1fdde60cb66590a4aa909fc221d7e080de57d82",
+      "crates/axvora-db/src/lib.rs": "93fbb7984e896961b604baab0e88b3b0b15e3e928ba46c87004233948a864e93",
+      "crates/axvora-db/src/migrations.rs": "b27a0ce1f5ab9ce493b1b2584f0d623492ce38a75c9e4a5be48ef97190910d1a",
+      "crates/axvora-db/src/mysql.rs": "071471b079af80df72e62d174e45ff96ca3982e0871fe1992b2ce7e2ac95b902",
+      "crates/axvora-db/src/postgres.rs": "a35bfc31b55146728e5757d216ff7d5a0e5043c2c8075faff79fef31a77df6ca",
+      "crates/axvora-db/src/sqlite.rs": "fe4ed4055304c1568b7ce3953eedd83c190de4981e7bc7a672db5456c61a5639",
+      "crates/axvora-db/src/transaction.rs": "31f4ba722f89a720f37e2fbbdcfe291c83aa585f5d8ba95ba560cd592c675b9a"
+    },
+    "digest": "aaacca3ae0a4d081ccdb3dbcf1d2d53e5aec4bfeef3e4bf8e9fe12441bea5acf"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [
+    "Re-verify after the SQLx/native binding upgrade."
+  ],
+  "output_tail": ""
+}

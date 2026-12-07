@@ -1,0 +1,118 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/axvora-core",
+  "crates/axvora-crypto",
+  "crates/axvora-host",
+  "crates/axvora-db",
+  "crates/axvora-api",
+  "crates/axvora-query",
+  "crates/axvora-auth",
+  "crates/axvora-authz",
+  "crates/axvora-tenancy",
+  "crates/axvora-messaging",
+  "crates/axvora-jobs",
+  "crates/axvora-storage",
+  "crates/axvora-documents",
+  "crates/axvora-transfer",
+  "crates/axvora-audit",
+  "crates/axvora-notifications",
+  "crates/axvora-integration",
+  "crates/axvora-workflow",
+  "crates/axvora-calendar",
+  "crates/axvora-flags",
+  "crates/axvora-i18n",
+  "crates/axvora-ai",
+  "crates/axvora-communication",
+  "crates/axvora-resilience",
+  "crates/axvora-observability",
+  "crates/axvora",
+  "apps/cli",
+  "examples/minimal",
+  "examples/modular-monolith",
+  "examples/contracts", "services/catalog",
+  "tools/harness",
+  "benchmarks",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+rust-version = "1.94"
+
+[workspace.dependencies]
+async-trait = "0.1"
+a2a = { package = "a2a-lf", version = "=0.4.3", default-features = false }
+a2a-client = { package = "a2a-client-lf", version = "=0.3.0", default-features = false }
+a2a-server = { package = "a2a-server-lf", version = "=0.6.0", default-features = false }
+axum = "0.8"
+bytes = "1"
+calamine = "0.39"
+clap = { version = "4", features = ["derive"] }
+cronexpr = "2.0"
+csv = "1.4"
+futures-util = "0.3"
+getrandom = "0.3"
+genai = { version = "=0.7.7", default-features = false, features = ["rustls-tls"] }
+hmac = "0.12"
+http = "1"
+jiff = { version = "1.1", features = ["serde"] }
+jsonwebtoken = { version = "~10.3", default-features = false, features = ["aws_lc_rs", "use_pem"] }
+jsonschema = { version = "=0.64.1", default-features = false }
+opentelemetry = { version = "=0.31.0", default-features = false, features = ["metrics", "trace"] }
+quick-xml = "0.42"
+rust_xlsxwriter = "0.105"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls", "stream"] }
+rmcp = { version = "=3.12.1", default-features = false }
+rcgen = { version = "0.14.11", default-features = false, features = ["crypto", "ring"] }
+rustls = { version = "0.23.48", default-features = false, features = ["std", "tls12"] }
+sha2 = "0.10"
+sqlx = { version = "0.9.1", default-features = false }
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring", "tls12"] }
+tokio-util = { version = "0.7", features = ["io"] }
+url = "2"
+toml = "0.8"
+toml_edit = "0.22"
+tower = { version = "0.5", features = ["util"] }
+uuid = { version = "1", features = ["serde", "v4"] }
+
+axvora-api = { path = "crates/axvora-api", default-features = false }
+axvora-ai = { path = "crates/axvora-ai", default-features = false }
+axvora-audit = { path = "crates/axvora-audit", default-features = false }
+axvora-auth = { path = "crates/axvora-auth", default-features = false }
+axvora-authz = { path = "crates/axvora-authz", default-features = false }
+axvora-calendar = { path = "crates/axvora-calendar", default-features = false }
+axvora-communication = { path = "crates/axvora-communication", default-features = false }
+axvora-core = { path = "crates/axvora-core" }
+axvora-crypto = { path = "crates/axvora-crypto", default-features = false }
+axvora-db = { path = "crates/axvora-db", default-features = false }
+axvora-documents = { path = "crates/axvora-documents", default-features = false }
+axvora-flags = { path = "crates/axvora-flags", default-features = false }
+axvora-host = { path = "crates/axvora-host" }
+axvora-i18n = { path = "crates/axvora-i18n", default-features = false }
+axvora-integration = { path = "crates/axvora-integration", default-features = false }
+axvora-jobs = { path = "crates/axvora-jobs", default-features = false }
+axvora-messaging = { path = "crates/axvora-messaging", default-features = false }
+axvora-notifications = { path = "crates/axvora-notifications", default-features = false }
+axvora-query = { path = "crates/axvora-query", default-features = false }
+axvora-resilience = { path = "crates/axvora-resilience", default-features = false }
+axvora-observability = { path = "crates/axvora-observability", default-features = false }
+axvora-storage = { path = "crates/axvora-storage", default-features = false }
+axvora-tenancy = { path = "crates/axvora-tenancy", default-features = false }
+axvora-transfer = { path = "crates/axvora-transfer", default-features = false }
+axvora-workflow = { path = "crates/axvora-workflow", default-features = false }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+dbg_macro = "warn"

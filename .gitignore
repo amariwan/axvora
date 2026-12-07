@@ -1,0 +1,23 @@
+/target
+.superpowers/
+**/target
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+dist/
+node_modules/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+*.swp
+
+# Context engine cache and generated maps
+.harness/context/cache/
+.harness/context/maps/
+graphify-out/
+/.tools/

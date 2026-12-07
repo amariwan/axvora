@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T222802Z-api-quality",
+  "requirement": "API-001",
+  "task": "T-API-001",
+  "gate": "api-quality",
+  "level": "unit",
+  "command": [
+    "sh",
+    "-c",
+    "cargo fmt -p axvora-api -- --check && cargo clippy -p axvora-api --all-targets -- -D warnings && cargo nextest run -p axvora-api"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-05T22:28:02Z",
+  "finished_at": "2026-12-05T22:28:02Z",
+  "duration_ms": 3548,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      "Cargo.lock": "fb97fbfe78a0a4b8746d52ce52682e8cd8d85aeaeb694df6b26c2263258f76fc",
+      "Cargo.toml": "55703886d19a27703cbbb39cb1fdde60cb66590a4aa909fc221d7e080de57d82",
+      "crates/axvora-api/src/etag.rs": "c23dd5ff82037f8e9b2d36d8c9adad0a2fc198db929d048b2e90823f0f4efa39",
+      "crates/axvora-api/src/idempotency.rs": "dcfaa321f04a073fc1a56aef689c5f30ba0e5f05bb7e9b8b00d00724e07a729b",
+      "crates/axvora-api/src/lib.rs": "63433ddea0ca855b49a793e5bf7af7d464c4e411475e6dc96db676743f42378a"
+    },
+    "digest": "8034ec57dd00b1e0bef4eb9b2050d704e8babea76f3ac1a5489887379bbfd3d1"
+  },
+  "summary": {
+    "tests_run": 22,
+    "tests_passed": 22,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Checking tokio v1.54.1\n    Checking serde v1.0.229\n    Checking thiserror v2.0.21\n    Checking serde_urlencoded v0.7.1\n    Checking hyper v1.13.0\n    Checking tower v0.5.3\n    Checking hyper-util v0.1.21\n    Checking axum v0.8.9\n    Checking axvora-api v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-api)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.63s\n   Compiling axvora-api v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-api)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.36s\n────────────\n Nextest run ID a38b0ed6-af87-483d-a0eb-a9a1e6ecbdb6 with nextest profile: default\n    Starting 22 tests across 1 binary\n        PASS [   0.014s] ( 1/22) axvora-api tests::page_preserves_window\n        PASS [   0.014s] ( 2/22) axvora-api idempotency::tests::store_reports_in_flight_and_releases_abandoned_keys\n        PASS [   0.014s] ( 3/22) axvora-api etag::tests::if_match_fails_without_a_current_representation\n        PASS [   0.014s] ( 4/22) axvora-api etag::tests::wildcard_conditions_require_an_existing_representation\n        PASS [   0.015s] ( 5/22) axvora-api etag::tests::tags_round_trip_through_headers\n        PASS [   0.015s] ( 6/22) axvora-api idempotency::tests::repeated_requests_replay_the_first_response\n        PASS [   0.015s] ( 7/22) axvora-api etag::tests::lists_are_parsed_with_optional_whitespace\n        PASS [   0.018s] ( 8/22) axvora-api etag::tests::invalid_tags_are_rejected\n        PASS [   0.018s] ( 9/22) axvora-api etag::tests::if_none_match_returns_not_modified_for_safe_methods\n        PASS [   0.018s] (10/22) axvora-api tests::pagination_defaults_and_rejects_oversized_limits\n        PASS [   0.018s] (11/22) axvora-api idempotency::tests::different_keys_execute_independently\n        PASS [   0.019s] (12/22) axvora-api tests::api_error_does_not_leak_internal_details\n        PASS [   0.019s] (13/22) axvora-api etag::tests::comparisons_follow_rfc_strength_rules\n        PASS [   0.019s] (14/22) axvora-api etag::tests::precondition_statuses_map_to_http\n        PASS [   0.019s] (15/22) axvora-api idempotency::tests::requests_without_a_key_are_not_deduplicated\n        PASS [   0.020s] (16/22) axvora-api etag::tests::if_match_uses_strong_comparison\n        PASS [   0.020s] (17/22) axvora-api idempotency::tests::invalid_keys_are_rejected\n        PASS [   0.020s] (18/22) axvora-api idempotency::tests::the_same_key_with_a_different_body_conflicts\n        PASS [   0.008s] (19/22) axvora-api tests::request_id_is_bounded\n        PASS [   0.008s] (20/22) axvora-api tests::validation_errors_are_actionable\n        PASS [   0.008s] (21/22) axvora-api tests::problem_uses_status_and_canonical_title\n        PASS [   0.008s] (22/22) axvora-api tests::problem_extends_with_machine_readable_fields\n────────────\n     Summary [   0.023s] 22 tests run: 22 passed, 0 skipped"
+}

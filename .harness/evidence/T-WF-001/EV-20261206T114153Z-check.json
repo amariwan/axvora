@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T114153Z-check",
+  "requirement": "WF-001",
+  "task": "T-WF-001",
+  "gate": "check",
+  "scope": "workspace",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "check",
+    "--workspace",
+    "--all-targets"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T11:41:53Z",
+  "finished_at": "2026-12-06T11:41:53Z",
+  "duration_ms": 208,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "cargo-package:path+file:///Users/snow/dev/apps/web/axvora/crates/axvora-calendar#0.1.0": "38c75c54c8c4a17e7be44678a79e448019bdf41c75a8f6b1cd9bf7f438a946c7",
+      "cargo-package:path+file:///Users/snow/dev/apps/web/axvora/crates/axvora-workflow#0.1.0": "8da619ac67ea1570be0dd44bf792ef649069ff2f32f3554e242cad2fa7ca05c3",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#jiff-core@1.1.0": "548a9c333da4a63fd7140b40228fe4104c2779b30f2f5be14fda51aea9525112",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#jiff-static@1.1.0": "d441ba714fd239d1a68b5aaf3ca79e2e733ae30c81e57d6d6eb00242532dd5d2",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#jiff-tzdb-platform@1.0.0": "024f440cecba7f6b28fd07726aaf06fdf42249fff6678cbb3ded51bea8cd14f2",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#jiff-tzdb@1.0.0": "25a9d3604d7e9cea75edfa3116bef7f91169783bd534be7ed0c438c8a52a1e87",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#jiff@1.1.0": "0b44c80f8239c0c672fe416dac93d87fdbcc8a8d658844b58c41b34345ad64d2",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#log@0.4.35": "4180775707fda44273fb6ca4d25fc7fd1e473ef6c908cb55c453e9e6d7c5673f",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#portable-atomic-util@0.2.8": "9f0e88212ef59274e88a2a5f3b60b934aa109ed4a4476fe090b9ef2c628f7265",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#portable-atomic@1.15.0": "e1ee4acc03adb8c170f7d0e2719953ad6e7af5dc37fbc4e9a5e1448a60b93fd6",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.107": "dbd2c7396b6339534ad5ae4361e2c8401b06471075df37a6ccb52d99a547d476",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#quote@1.0.47": "31d8b82f9fe1737f7591fcb418512906ac9d84b6dee6d0066219dcfa56ad18dd",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229": "a2ce9d9e7fb6ec5ce60fa0459dc12f0e877225e5655d2c87ee01352c79324f2a",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229": "f2379ae8d8582837e449a9f2d722c3f8251df79cca5e94ae39dc9b6ee9427b10",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#serde_derive@1.0.229": "323bf1e840eec2fd2930b45826960296492baf67c9db9c14bb4ab358fb27d7bc",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#syn@3.0.10": "1ed5df4906bd182d9087f02ffad54ac43399d02cf1579c77482a7df69e481dec",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#thiserror-impl@2.0.21": "24a843e5ca71a4722e3f77dab52d0287c75a85ae9972a5f676f2e2abff8aec79",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#thiserror@2.0.21": "de59e523c3a17686fd0a893f8834f57a7083ccfa23edfc20743d20244583e184",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#unicode-ident@1.0.27": "e4bbe03b5dae78dfbe43e204d62f42cc7e3b17330145bf3645f0d16edb406292",
+      "cargo-package:registry+https://github.com/rust-lang/crates.io-index#windows-link@0.2.1": "f6f27eacc26535ea5f66f8c81207ee486101dc2c6d6e900eee8c62f06df6a62b",
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-calendar/Cargo.toml": "525bae6760f6ac94df97ec5b54162ea7dbb5b7a0f80062facc8f8eac61d0080d",
+      "crates/axvora-calendar/src/lib.rs": "81c2036adc5d7851b422205adef063d5409a25bb81daea2168305617aa1f8a07",
+      "crates/axvora-workflow/Cargo.toml": "3028698273c5df6130af210045fffe1e7b89c8fd923b25379224ec56fee45650",
+      "crates/axvora-workflow/src/lib.rs": "16ec4aa9285fdfbb64162ca0a42e78ea663fcb2f1b38c3208092f75d1323297d"
+    },
+    "digest": "f87f6adc559e8ecb18a8ffed082082521a91ca7f11a9ded55eb067c5f16b578f"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.10s"
+}

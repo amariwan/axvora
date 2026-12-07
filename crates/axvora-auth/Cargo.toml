@@ -1,0 +1,32 @@
+[package]
+name = "axvora-auth"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Authentication primitives for AXVORA: principals, JWT, and hashed API keys."
+
+[dependencies]
+async-trait.workspace = true
+getrandom.workspace = true
+jsonwebtoken = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, optional = true }
+url = { workspace = true, optional = true }
+reqwest = { workspace = true, optional = true }
+
+[features]
+default = []
+jwt = ["dep:jsonwebtoken"]
+ldap = ["dep:tokio", "dep:url"]
+oidc-http = ["jwt", "dep:reqwest", "dep:url"]
+
+[dev-dependencies]
+serde_json.workspace = true
+tokio.workspace = true
+
+[lints]
+workspace = true

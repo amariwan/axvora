@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T113249Z-deny",
+  "requirement": "CRYPTO-005",
+  "task": "T-CRYPTO-005",
+  "gate": "deny",
+  "scope": "component",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "deny",
+    "check"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T11:32:49Z",
+  "finished_at": "2026-12-06T11:32:49Z",
+  "duration_ms": 934,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      ".harness/quality-gates.toml": "f18b85f92bb505f7eba446679373588453423090ffeeb4a5de745e7c1d0c56b5",
+      ".harness/requirements.toml": "834323c4b1b59f729921f5e6ba6f0f9c6cd3646e7b63a900a7b3974224552b4c",
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "scripts/check_crypto_inventory.py": "9236213a87b729ba1957f3425414c8612843fade19689cc64abb4e3ba420564b"
+    },
+    "digest": "3745676f9198dcb090a68f114035cfc137f5b02b54470fbfb8324df1386079ed"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "      │           ├── tonic v0.14.9 (*)\n      │           ├── tower v0.5.3 (*)\n      │           ├── tower-http v0.6.11 (*)\n      │           └── wasm-bindgen-futures v0.4.80\n      │               ├── reqwest v0.13.5 (*)\n      │               └── wasm-streams v0.5.0\n      │                   └── reqwest v0.13.5 (*)\n      ├── etcetera v0.11.0\n      │   └── sqlx-postgres v0.9.1 (*)\n      ├── mio v1.2.5\n      │   └── tokio v1.54.1 (*)\n      ├── nu-ansi-term v0.50.3\n      │   └── tracing-subscriber v0.3.23\n      │       └── axvora-observability v0.1.0 (*)\n      ├── rustix v1.1.6 (*)\n      ├── rustls-platform-verifier v0.7.1 (*)\n      ├── schannel v0.1.30\n      │   └── rustls-native-certs v0.8.5\n      │       ├── rustls-platform-verifier v0.7.1 (*)\n      │       └── sqlx-core v0.9.1 (*)\n      ├── socket2 v0.6.5\n      │   ├── hyper-util v0.1.21 (*)\n      │   ├── tokio v1.54.1 (*)\n      │   └── tonic v0.14.9 (*)\n      ├── tempfile v3.27.0 (*)\n      ├── tokio v1.54.1 (*)\n      ├── winapi-util v0.1.11\n      │   ├── same-file v1.0.6\n      │   │   └── walkdir v2.5.1\n      │   │       ├── i18n-embed v0.16.0\n      │   │       │   ├── age v0.13.0\n      │   │       │   │   └── axvora-crypto v0.1.0 (*)\n      │   │       │   └── i18n-embed-fl v0.10.1\n      │   │       │       └── age v0.13.0 (*)\n      │   │       ├── (build) jni v0.22.4 (*)\n      │   │       ├── rust-embed v8.14.0\n      │   │       │   ├── age v0.13.0 (*)\n      │   │       │   └── i18n-embed v0.16.0 (*)\n      │   │       ├── rust-embed-impl v8.14.0\n      │   │       │   └── rust-embed v8.14.0 (*)\n      │   │       └── rust-embed-utils v8.14.0\n      │   │           ├── rust-embed v8.14.0 (*)\n      │   │           └── rust-embed-impl v8.14.0 (*)\n      │   └── walkdir v2.5.1 (*)\n      └── zip v9.9.0\n          ├── calamine v0.39.0\n          │   └── axvora-transfer v0.1.0 (*)\n          └── rust_xlsxwriter v0.105.0\n              └── axvora-transfer v0.1.0 (*)\n    ├ windows-sys v0.101.0\n      ├── anstyle-query v1.1.6\n      │   └── anstream v1.0.1\n      │       └── clap_builder v4.6.10\n      │           └── clap v4.6.10\n      │               ├── axvora-cli v0.1.0\n      │               └── axvora-harness v0.1.0\n      ├── anstyle-wincon v3.0.12\n      │   └── anstream v1.0.1 (*)\n      └── openbao-sdk v2.3.0\n          └── axvora-crypto v0.1.0\n              ├── axvora v0.1.0\n              │   ├── axvora-service-catalog v0.1.0\n              │   ├── example-contracts v0.1.0\n              │   ├── example-minimal v0.1.0\n              │   └── example-modular-monolith v0.1.0\n              └── axvora-host v0.1.0\n                  ├── axvora v0.1.0 (*)\n                  └── axvora-cli v0.1.0 (*)\n\nwarning[advisory-not-detected]: advisory was not encountered\n   ┌─ /Users/snow/dev/apps/web/axvora/deny.toml:10:4\n   │\n10 │   \"RUSTSEC-2026-0374\",\n   │    ━━━━━━━━━━━━━━━━━ no crate matched advisory criteria\n\nwarning[advisory-not-detected]: advisory was not encountered\n   ┌─ /Users/snow/dev/apps/web/axvora/deny.toml:11:4\n   │\n11 │   \"RUSTSEC-2026-0543\",\n   │    ━━━━━━━━━━━━━━━━━ no crate matched advisory criteria"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T115327Z-check",
+  "requirement": "REL-001",
+  "task": "T-REL-001",
+  "gate": "check",
+  "scope": "workspace",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "check",
+    "--workspace",
+    "--all-targets"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T11:53:27Z",
+  "finished_at": "2026-12-06T11:53:27Z",
+  "duration_ms": 209,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "Cargo.toml": "fb013b9815c1245fdf712869687b085fb1240d8ae1cbe27d8de54164fb64ca66",
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "deny.toml": "0437b518f6faacbc849f8020e2d37758b02b3ab978acbb10cc3e67b8d100ef07",
+      "justfile": "3500695a9c55e978197f9c6e82d84b62ae834ea7205fb9f0c2d03228b76a33a7"
+    },
+    "digest": "e1a8b6e297829f2384696ef2b5c647921411020c82c5165a8004bbe8a0bff777"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [
+    "Production readiness is not claimed."
+  ],
+  "output_tail": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.09s"
+}

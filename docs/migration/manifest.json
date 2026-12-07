@@ -1,0 +1,1735 @@
+{
+  "schema": "axvora-migration-manifest/v1",
+  "source": {
+    "repository": "https://github.com/axvora-rs/axvora",
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "branch": "master",
+    "worktree_dirty": true,
+    "note": "The source worktree contains uncommitted implementation; this revision identifies provenance only.",
+    "workspace_root": ".",
+    "workspace_manifest_sha256": "fb013b9815c1245fdf712869687b085fb1240d8ae1cbe27d8de54164fb64ca66",
+    "lockfile_sha256": "361ab71124098aa53722395464e086baae157709911bf02c1576ceb0c26e0141"
+  },
+  "target_org": "axvora-rs",
+  "migration_state": "twelve_new_repositories_locally_prepared_unpublished; twelve_new_public_repositories_empty; zero_packages_pending",
+  "repositories": [
+    {
+      "name": "axvora",
+      "responsibility": "Framework facade, CLI, developer experience",
+      "visibility": "public (per approved OSS scope)",
+      "state": "existing_public_repository_cloned_locally; master_history_preserved; local_extraction_unpublished",
+      "url": "https://github.com/axvora-rs/axvora",
+      "default_branch": "master"
+    },
+    {
+      "name": "foundation",
+      "responsibility": "Infrastructure-independent shared contracts",
+      "visibility": "public (per approved OSS scope)",
+      "state": "local_extracted_remote_created_empty",
+      "url": "https://github.com/axvora-rs/foundation",
+      "default_branch": null
+    },
+    {
+      "name": "runtime",
+      "responsibility": "Application host, lifecycle, HTTP primitives, observability and resilience",
+      "visibility": "public (per approved OSS scope)",
+      "state": "local_extracted_remote_created_empty",
+      "url": "https://github.com/axvora-rs/runtime",
+      "default_branch": null
+    },
+    {
+      "name": "data",
+      "responsibility": "Database contracts, providers and typed queries",
+      "visibility": "public (per approved OSS scope)",
+      "state": "local_extracted_remote_created_empty",
+      "url": "https://github.com/axvora-rs/data",
+      "default_branch": null
+    },
+    {
+      "name": "ai",
+      "responsibility": "AI models, providers, MCP, agents, RAG and memory",
+      "visibility": "public (per approved OSS scope)",
+      "state": "local_extracted_remote_created_empty",
+      "url": "https://github.com/axvora-rs/ai",
+      "default_branch": null
+    },
+    {
+      "name": "crypto",
+      "responsibility": "Encryption, cryptographic providers, signatures and key management",
+      "visibility": "public (per approved OSS scope)",
+      "state": "local_extracted_remote_created_empty",
+      "url": "https://github.com/axvora-rs/crypto",
+      "default_branch": null
+    },
+    {
+      "name": "identity",
+      "responsibility": "Authentication, authorization and tenancy",
+      "visibility": "public (per approved OSS scope)",
+      "state": "local_extracted_remote_created_empty",
+      "url": "https://github.com/axvora-rs/identity",
+      "default_branch": null
+    },
+    {
+      "name": "messaging",
+      "responsibility": "Messaging, background jobs and workers",
+      "visibility": "public (per approved OSS scope)",
+      "state": "local_extracted_remote_created_empty",
+      "url": "https://github.com/axvora-rs/messaging",
+      "default_branch": null
+    },
+    {
+      "name": "storage",
+      "responsibility": "Object storage, filesystem, provider integrations and request signing",
+      "visibility": "public (per approved OSS scope)",
+      "state": "local_extracted_remote_created_empty",
+      "url": "https://github.com/axvora-rs/storage",
+      "default_branch": null
+    },
+    {
+      "name": "enterprise",
+      "responsibility": "Documents, audit, notifications, workflow, calendar, transfer, flags and i18n",
+      "visibility": "public (per approved OSS scope)",
+      "state": "local_extracted_remote_created_empty",
+      "url": "https://github.com/axvora-rs/enterprise",
+      "default_branch": null
+    },
+    {
+      "name": "harness",
+      "responsibility": "Agentic engineering, context engineering and quality automation",
+      "visibility": "public (per approved OSS scope)",
+      "state": "local_extracted_remote_created_empty",
+      "url": "https://github.com/axvora-rs/harness",
+      "default_branch": null
+    },
+    {
+      "name": "studio",
+      "responsibility": "Optional graphical developer experience",
+      "visibility": "public (per approved OSS scope)",
+      "state": "local_boundary_established_remote_created_empty",
+      "url": "https://github.com/axvora-rs/studio",
+      "default_branch": null
+    },
+    {
+      "name": "integration",
+      "responsibility": "Cross-repository examples and integration verification",
+      "visibility": "public (per approved OSS scope)",
+      "state": "local_extracted_remote_created_empty",
+      "url": "https://github.com/axvora-rs/integration",
+      "default_branch": null
+    }
+  ],
+  "packages": [
+    {
+      "package": "axvora",
+      "version": "0.1.0",
+      "source_path": "crates/axvora",
+      "destination_repository": "axvora",
+      "destination_path": "crates/axvora",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "ai",
+        "ai-a2a",
+        "ai-a2a-client",
+        "ai-a2a-server",
+        "ai-agents",
+        "ai-embeddings",
+        "ai-evaluation",
+        "ai-mcp",
+        "ai-mcp-stdio",
+        "ai-mcp-streamable-http",
+        "ai-memory",
+        "ai-memory-postgres",
+        "ai-memory-sqlite",
+        "ai-multi-agent",
+        "ai-prompts",
+        "ai-provider-ollama",
+        "ai-provider-openai",
+        "ai-retrieval",
+        "ai-structured-output",
+        "ai-telemetry",
+        "ai-tools",
+        "ai-tools-mcp",
+        "ai-vector",
+        "ai-workflows",
+        "api",
+        "audit",
+        "audit-mysql",
+        "audit-postgres",
+        "audit-sqlite",
+        "auth",
+        "auth-jwt",
+        "auth-ldap",
+        "auth-oidc-http",
+        "authz",
+        "calendar",
+        "crypto",
+        "crypto-envelope-age",
+        "crypto-key-reference-postgres",
+        "crypto-key-reference-sqlite",
+        "crypto-ml-dsa",
+        "crypto-openbao-transit",
+        "crypto-rustls-aws-lc",
+        "csrf",
+        "database",
+        "default",
+        "documents",
+        "flags",
+        "full",
+        "i18n",
+        "integration",
+        "jobs",
+        "jobs-mysql",
+        "jobs-postgres",
+        "jobs-sqlite",
+        "messaging",
+        "messaging-mysql",
+        "messaging-postgres",
+        "messaging-redis",
+        "messaging-sqlite",
+        "mysql",
+        "mysql-migrations",
+        "notifications",
+        "notifications-smtp",
+        "observability",
+        "observability-logging",
+        "observability-otlp",
+        "postgres",
+        "postgres-migrations",
+        "query",
+        "resilience",
+        "security",
+        "service-communication",
+        "service-http",
+        "session",
+        "sqlite",
+        "sqlite-migrations",
+        "storage",
+        "storage-azure",
+        "storage-s3",
+        "tenancy",
+        "transfer",
+        "transfer-xlsx",
+        "workflow"
+      ],
+      "workspace_dependencies": [
+        {
+          "package": "axvora-ai",
+          "repository": "ai",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-crypto",
+          "repository": "crypto",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-db",
+          "repository": "data",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-query",
+          "repository": "data",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-audit",
+          "repository": "enterprise",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-calendar",
+          "repository": "enterprise",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-documents",
+          "repository": "enterprise",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-flags",
+          "repository": "enterprise",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-i18n",
+          "repository": "enterprise",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-notifications",
+          "repository": "enterprise",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-transfer",
+          "repository": "enterprise",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-workflow",
+          "repository": "enterprise",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-core",
+          "repository": "foundation",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": true
+        },
+        {
+          "package": "axvora-auth",
+          "repository": "identity",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-authz",
+          "repository": "identity",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-tenancy",
+          "repository": "identity",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-jobs",
+          "repository": "messaging",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-messaging",
+          "repository": "messaging",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-api",
+          "repository": "runtime",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-communication",
+          "repository": "runtime",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-host",
+          "repository": "runtime",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": true
+        },
+        {
+          "package": "axvora-observability",
+          "repository": "runtime",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-resilience",
+          "repository": "runtime",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-integration",
+          "repository": "storage",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-storage",
+          "repository": "storage",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        }
+      ],
+      "source_digest_sha256": "0d221625a11805a4ee9ed49562865e63295f0dc3c936c221f8c9750836c0d6fd",
+      "destination_digest_sha256": "0d221625a11805a4ee9ed49562865e63295f0dc3c936c221f8c9750836c0d6fd",
+      "content_check": "Rust source and tests copied byte-for-byte; destination workspace contains the facade and CLI only, with semver cross-repository dependencies."
+    },
+    {
+      "package": "axvora-ai",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-ai",
+      "destination_repository": "ai",
+      "destination_path": "crates/axvora-ai",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "a2a",
+        "a2a-client",
+        "a2a-server",
+        "agents",
+        "default",
+        "embeddings",
+        "evaluation",
+        "mcp",
+        "mcp-stdio",
+        "mcp-streamable-http",
+        "memory",
+        "memory-postgres",
+        "memory-sqlite",
+        "multi-agent",
+        "prompts",
+        "provider-ollama",
+        "provider-openai",
+        "retrieval",
+        "structured-output",
+        "telemetry",
+        "tools",
+        "tools-mcp",
+        "vector",
+        "workflows"
+      ],
+      "workspace_dependencies": [
+        {
+          "package": "axvora-workflow",
+          "repository": "enterprise",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-jobs",
+          "repository": "messaging",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        }
+      ],
+      "source_digest_sha256": "b27fed1b6e605ef07c49b13385742f746572dea6e979610a3d3486e6c881d88b",
+      "destination_digest_sha256": "4130524f9a685d2a6e73c88d9715787dac2f6c33819804bd84ae1c7201e76af9",
+      "content_check": "Rust code copied byte-for-byte except the deterministic evaluation test include path; its synthetic fixture is copied into tests/fixtures so package tests work independently."
+    },
+    {
+      "package": "axvora-api",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-api",
+      "destination_repository": "runtime",
+      "destination_path": "crates/axvora-api",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "default"
+      ],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "2b2e53907d1d22ec12dfaa77929b5eaf756bbb6661312339714348b85083ee63",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-audit",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-audit",
+      "destination_repository": "enterprise",
+      "destination_path": "crates/axvora-audit",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "default",
+        "mysql",
+        "postgres",
+        "sqlite"
+      ],
+      "workspace_dependencies": [
+        {
+          "package": "axvora-tenancy",
+          "repository": "identity",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        }
+      ],
+      "source_digest_sha256": "00f428d5ded83f3e6eecf8fc9813859e6ba6218586aad486ee5eacfd71a84584",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-auth",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-auth",
+      "destination_repository": "identity",
+      "destination_path": "crates/axvora-auth",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "default",
+        "jwt",
+        "ldap",
+        "oidc-http"
+      ],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "b8b1ee8cfcec43b10bb05f525ad8a182e264f5cac9bf42add6e4ee068b76acfc",
+      "content_check": "Rust source and test files copied byte-for-byte; only destination Cargo metadata was made standalone."
+    },
+    {
+      "package": "axvora-authz",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-authz",
+      "destination_repository": "identity",
+      "destination_path": "crates/axvora-authz",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "22f0cc330f5cec39539efe88ead03f027f840f25f41c507600977a644a2d66e4",
+      "content_check": "Rust source and test files copied byte-for-byte; only destination Cargo metadata was made standalone."
+    },
+    {
+      "package": "axvora-calendar",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-calendar",
+      "destination_repository": "enterprise",
+      "destination_path": "crates/axvora-calendar",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "default",
+        "tzdb"
+      ],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "fb0207730d9e1e578744f0ed3d1f229d1921703bbae71c35f8ddf18f59ac3d31",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-cli",
+      "version": "0.1.0",
+      "source_path": "apps/cli",
+      "destination_repository": "axvora",
+      "destination_path": "apps/cli/Cargo.toml",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "ai-config",
+        "default",
+        "migrations",
+        "mysql",
+        "mysql-migrations",
+        "postgres",
+        "postgres-migrations",
+        "sqlite",
+        "sqlite-migrations"
+      ],
+      "workspace_dependencies": [
+        {
+          "package": "axvora-db",
+          "repository": "data",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-core",
+          "repository": "foundation",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": true
+        },
+        {
+          "package": "axvora-host",
+          "repository": "runtime",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": true
+        }
+      ],
+      "source_digest_sha256": "7dc539c2c3ecba2a96c1a65395d647980939c67efb838ef8236dd3bca34ee6b2",
+      "destination_digest_sha256": "be8e7bcf14b1d8a02f6a28a1760cb04e3d10b75f77546046b55480ea831aaa45",
+      "content_check": "CLI source and tests copied; two test files use repository-local fixture paths, and synthetic catalog source/descriptor fixtures are bundled so service extraction tests run in an independent checkout."
+    },
+    {
+      "package": "axvora-communication",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-communication",
+      "destination_repository": "runtime",
+      "destination_path": "crates/axvora-communication",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "default",
+        "http"
+      ],
+      "workspace_dependencies": [
+        {
+          "package": "axvora-core",
+          "repository": "foundation",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": true
+        }
+      ],
+      "source_digest_sha256": "24e715e18c3daa323113e9e54983689a77ed1325c88a90b7278b6cb53e14d338",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-core",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-core",
+      "destination_repository": "foundation",
+      "destination_path": "crates/axvora-core",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "efcb8b36596b8e623fa3c6f2a11405a8c8f75b3a0c9571d68029f2622e319362",
+      "content_check": "Rust source and test files copied byte-for-byte; only destination Cargo metadata was made standalone."
+    },
+    {
+      "package": "axvora-crypto",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-crypto",
+      "destination_repository": "crypto",
+      "destination_path": "crates/axvora-crypto",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "default",
+        "envelope-age",
+        "key-reference-postgres",
+        "key-reference-sqlite",
+        "ml-dsa",
+        "openbao-transit",
+        "rustls-aws-lc"
+      ],
+      "workspace_dependencies": [
+        {
+          "package": "axvora-db",
+          "repository": "data",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        }
+      ],
+      "source_digest_sha256": "f2e8e11f0f2920e69f7570259a71a26f3a2ca83fa562d1301576c4da2a46b0cc",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-db",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-db",
+      "destination_repository": "data",
+      "destination_path": "crates/axvora-db",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "default",
+        "migrations",
+        "mysql",
+        "postgres",
+        "sqlite"
+      ],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "46d715439bca9cc0f9f741a4b7c18bdc166b8b79f39445c686785a08ca29ec8f",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-documents",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-documents",
+      "destination_repository": "enterprise",
+      "destination_path": "crates/axvora-documents",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "37f7e4f6279cb63fc79e9553595d3c4a68c03da6d0887d01a9d699b2fb17afba",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-flags",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-flags",
+      "destination_repository": "enterprise",
+      "destination_path": "crates/axvora-flags",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "dfb74c8c8214d4d6c69dfff4e37e4f61476c6890ad96e00539f1d6b86013edd5",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-harness",
+      "version": "0.1.0",
+      "source_path": "tools/harness",
+      "destination_repository": "harness",
+      "destination_path": "tools/harness/Cargo.toml",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "20d27ec85d92ec066d9228e90f771ce78d61bc5de20d6d1113747abf1ecc6ed1",
+      "content_check": "Harness library and CLI source copied; context integration tests use isolated fixtures so standalone verification does not depend on monorepo runtime state. Workspace and documentation are independently usable."
+    },
+    {
+      "package": "axvora-host",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-host",
+      "destination_repository": "runtime",
+      "destination_path": "crates/axvora-host",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "ai-config",
+        "crypto",
+        "csrf",
+        "default",
+        "security",
+        "service-communication",
+        "service-http",
+        "session"
+      ],
+      "workspace_dependencies": [
+        {
+          "package": "axvora-crypto",
+          "repository": "crypto",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-db",
+          "repository": "data",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-core",
+          "repository": "foundation",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": true
+        },
+        {
+          "package": "axvora-auth",
+          "repository": "identity",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-authz",
+          "repository": "identity",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-tenancy",
+          "repository": "identity",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-api",
+          "repository": "runtime",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-communication",
+          "repository": "runtime",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-observability",
+          "repository": "runtime",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        }
+      ],
+      "source_digest_sha256": "7dbea0e2f4f7c8fb58ec8ecdde34c64c1756cb0c3dd90917edab1623246bac8c",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-i18n",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-i18n",
+      "destination_repository": "enterprise",
+      "destination_path": "crates/axvora-i18n",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "3cb5ac7e8cdee95abb085e45ca2b8a26b1f42358e45052ed9f380ff64e22020e",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-integration",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-integration",
+      "destination_repository": "storage",
+      "destination_path": "crates/axvora-integration",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "d4fb506ca17ed63623b83029925442858aca6f6b554f9c8dfd0d51d22193f677",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-jobs",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-jobs",
+      "destination_repository": "messaging",
+      "destination_path": "crates/axvora-jobs",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "default",
+        "mysql",
+        "postgres",
+        "sqlite"
+      ],
+      "workspace_dependencies": [
+        {
+          "package": "axvora-tenancy",
+          "repository": "identity",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        }
+      ],
+      "source_digest_sha256": "5883a076d73c019ba2faf5ce5b27a6f933e1b54f527f175605168f4c39fb6963",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-messaging",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-messaging",
+      "destination_repository": "messaging",
+      "destination_path": "crates/axvora-messaging",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "default",
+        "mysql",
+        "postgres",
+        "redis",
+        "sqlite"
+      ],
+      "workspace_dependencies": [
+        {
+          "package": "axvora-tenancy",
+          "repository": "identity",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        }
+      ],
+      "source_digest_sha256": "7b3de0fccdc019c06515b00b2e3f12f1169bfd60b60ed72020284677cf133722",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-notifications",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-notifications",
+      "destination_repository": "enterprise",
+      "destination_path": "crates/axvora-notifications",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "default",
+        "smtp"
+      ],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "cea0647bd00611688ad4fb7c78c3f267ad27167dabbd2e251b9a96cdbad29a58",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-observability",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-observability",
+      "destination_repository": "runtime",
+      "destination_path": "crates/axvora-observability",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "default",
+        "logging",
+        "otlp-http"
+      ],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "7797ec828ea103f7e022cfb06602d3bdaf741f5d1005459017d2aa32ed393b2f",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-query",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-query",
+      "destination_repository": "data",
+      "destination_path": "crates/axvora-query",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [],
+      "workspace_dependencies": [
+        {
+          "package": "axvora-tenancy",
+          "repository": "identity",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        }
+      ],
+      "source_digest_sha256": "71fbe877b1506ccbc636e14641edb5c62e2ff3c1962cb875551f4eab1725ca36",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-resilience",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-resilience",
+      "destination_repository": "runtime",
+      "destination_path": "crates/axvora-resilience",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "8f1705aab823999226be3d8836ec748ba079a6e3774c5628be7dc39c12c0d03b",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-service-catalog",
+      "version": "0.1.0",
+      "source_path": "services/catalog",
+      "destination_repository": "integration",
+      "destination_path": "services/catalog/Cargo.toml",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [],
+      "workspace_dependencies": [
+        {
+          "package": "axvora",
+          "repository": "axvora",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": true
+        }
+      ],
+      "source_digest_sha256": "460577e3851710027b802ef784c8189dbf9c62eeaf740c71003daa16b3380f8d",
+      "content_check": "Rust sources and tests copied byte-for-byte; source-relative axvora dependencies converted to semver workspace dependencies. Local builds resolve the unpublished framework through the ecosystem Cargo patch; CI checks out the framework source graph."
+    },
+    {
+      "package": "axvora-storage",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-storage",
+      "destination_repository": "storage",
+      "destination_path": "crates/axvora-storage",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "azure",
+        "default",
+        "s3"
+      ],
+      "workspace_dependencies": [
+        {
+          "package": "axvora-tenancy",
+          "repository": "identity",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        },
+        {
+          "package": "axvora-integration",
+          "repository": "storage",
+          "kind": "normal",
+          "optional": true,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": false
+        }
+      ],
+      "source_digest_sha256": "e9c2d8e400c340a32feda97931ea279d0012781a06b1af0ac8a2c347e01cbee9",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-tenancy",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-tenancy",
+      "destination_repository": "identity",
+      "destination_path": "crates/axvora-tenancy",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "0cac64938863589dedee963101e589c6d45b8afd97a6bafac7d43080b3ab56d6",
+      "content_check": "Rust source and test files copied byte-for-byte; only destination Cargo metadata was made standalone."
+    },
+    {
+      "package": "axvora-transfer",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-transfer",
+      "destination_repository": "enterprise",
+      "destination_path": "crates/axvora-transfer",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "default",
+        "xlsx"
+      ],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "4c33345806815fe960ccf398658f25242da4ddde070435734fa6256f640a573d",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "axvora-workflow",
+      "version": "0.1.0",
+      "source_path": "crates/axvora-workflow",
+      "destination_repository": "enterprise",
+      "destination_path": "crates/axvora-workflow",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [],
+      "workspace_dependencies": [],
+      "source_digest_sha256": "ea7723f6514307b8a9772f9d28144c3f9a5a6bfdb264db7afdb4686978ccfcce",
+      "content_check": "All Rust source and test files copied byte-for-byte; destination Cargo manifests and workspace metadata are standalone."
+    },
+    {
+      "package": "example-contracts",
+      "version": "0.1.0",
+      "source_path": "examples/contracts",
+      "destination_repository": "integration",
+      "destination_path": "examples/contracts/Cargo.toml",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [
+        "ai-reference",
+        "ai-reference-ollama",
+        "ai-reference-openai",
+        "default"
+      ],
+      "workspace_dependencies": [
+        {
+          "package": "axvora",
+          "repository": "axvora",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": true
+        }
+      ],
+      "source_digest_sha256": "f1e0086a273830d76d5616f2e00f6909175e8acbc27777d750b470f521ca94da",
+      "content_check": "Rust sources and tests copied byte-for-byte; source-relative axvora dependencies converted to semver workspace dependencies. Local builds resolve the unpublished framework through the ecosystem Cargo patch; CI checks out the framework source graph."
+    },
+    {
+      "package": "example-minimal",
+      "version": "0.1.0",
+      "source_path": "examples/minimal",
+      "destination_repository": "integration",
+      "destination_path": "examples/minimal/Cargo.toml",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [],
+      "workspace_dependencies": [
+        {
+          "package": "axvora",
+          "repository": "axvora",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": true
+        }
+      ],
+      "source_digest_sha256": "5e4b2f3e01535e3e1dab7961da431461eb0049f410aa03dbf42bc194a0fabf03",
+      "content_check": "Rust sources and tests copied byte-for-byte; source-relative axvora dependencies converted to semver workspace dependencies. Local builds resolve the unpublished framework through the ecosystem Cargo patch; CI checks out the framework source graph."
+    },
+    {
+      "package": "example-modular-monolith",
+      "version": "0.1.0",
+      "source_path": "examples/modular-monolith",
+      "destination_repository": "integration",
+      "destination_path": "examples/modular-monolith/Cargo.toml",
+      "source_revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+      "migration_state": "local_migrated_unpublished",
+      "features": [],
+      "workspace_dependencies": [
+        {
+          "package": "axvora",
+          "repository": "axvora",
+          "kind": "normal",
+          "optional": false,
+          "target": null,
+          "requested_version": "*",
+          "features": [],
+          "uses_default_features": true
+        }
+      ],
+      "source_digest_sha256": "eb690f987464034e19d2e2431763ca30ba4b7856f6c69ef4012bf613ea304a0d",
+      "content_check": "Rust sources and tests copied byte-for-byte; source-relative axvora dependencies converted to semver workspace dependencies. Local builds resolve the unpublished framework through the ecosystem Cargo patch; CI checks out the framework source graph."
+    }
+  ],
+  "workspace_edges": [
+    {
+      "from_package": "axvora-ai",
+      "from_repository": "ai",
+      "to_package": "axvora-workflow",
+      "to_repository": "enterprise",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora-ai",
+      "from_repository": "ai",
+      "to_package": "axvora-jobs",
+      "to_repository": "messaging",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-ai",
+      "to_repository": "ai",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-crypto",
+      "to_repository": "crypto",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-db",
+      "to_repository": "data",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-query",
+      "to_repository": "data",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-audit",
+      "to_repository": "enterprise",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-calendar",
+      "to_repository": "enterprise",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-documents",
+      "to_repository": "enterprise",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-flags",
+      "to_repository": "enterprise",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-i18n",
+      "to_repository": "enterprise",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-notifications",
+      "to_repository": "enterprise",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-transfer",
+      "to_repository": "enterprise",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-workflow",
+      "to_repository": "enterprise",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-core",
+      "to_repository": "foundation",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-auth",
+      "to_repository": "identity",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-authz",
+      "to_repository": "identity",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-tenancy",
+      "to_repository": "identity",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-jobs",
+      "to_repository": "messaging",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-messaging",
+      "to_repository": "messaging",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-api",
+      "to_repository": "runtime",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-communication",
+      "to_repository": "runtime",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-host",
+      "to_repository": "runtime",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-observability",
+      "to_repository": "runtime",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-resilience",
+      "to_repository": "runtime",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-integration",
+      "to_repository": "storage",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora",
+      "from_repository": "axvora",
+      "to_package": "axvora-storage",
+      "to_repository": "storage",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora-cli",
+      "from_repository": "axvora",
+      "to_package": "axvora-db",
+      "to_repository": "data",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora-cli",
+      "from_repository": "axvora",
+      "to_package": "axvora-core",
+      "to_repository": "foundation",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora-cli",
+      "from_repository": "axvora",
+      "to_package": "axvora-host",
+      "to_repository": "runtime",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora-crypto",
+      "from_repository": "crypto",
+      "to_package": "axvora-db",
+      "to_repository": "data",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora-query",
+      "from_repository": "data",
+      "to_package": "axvora-tenancy",
+      "to_repository": "identity",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora-audit",
+      "from_repository": "enterprise",
+      "to_package": "axvora-tenancy",
+      "to_repository": "identity",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora-service-catalog",
+      "from_repository": "integration",
+      "to_package": "axvora",
+      "to_repository": "axvora",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "example-contracts",
+      "from_repository": "integration",
+      "to_package": "axvora",
+      "to_repository": "axvora",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "example-minimal",
+      "from_repository": "integration",
+      "to_package": "axvora",
+      "to_repository": "axvora",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "example-modular-monolith",
+      "from_repository": "integration",
+      "to_package": "axvora",
+      "to_repository": "axvora",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora-jobs",
+      "from_repository": "messaging",
+      "to_package": "axvora-tenancy",
+      "to_repository": "identity",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora-messaging",
+      "from_repository": "messaging",
+      "to_package": "axvora-tenancy",
+      "to_repository": "identity",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora-communication",
+      "from_repository": "runtime",
+      "to_package": "axvora-core",
+      "to_repository": "foundation",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora-host",
+      "from_repository": "runtime",
+      "to_package": "axvora-crypto",
+      "to_repository": "crypto",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora-host",
+      "from_repository": "runtime",
+      "to_package": "axvora-db",
+      "to_repository": "data",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora-host",
+      "from_repository": "runtime",
+      "to_package": "axvora-core",
+      "to_repository": "foundation",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora-host",
+      "from_repository": "runtime",
+      "to_package": "axvora-auth",
+      "to_repository": "identity",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora-host",
+      "from_repository": "runtime",
+      "to_package": "axvora-authz",
+      "to_repository": "identity",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora-host",
+      "from_repository": "runtime",
+      "to_package": "axvora-tenancy",
+      "to_repository": "identity",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora-host",
+      "from_repository": "runtime",
+      "to_package": "axvora-api",
+      "to_repository": "runtime",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora-host",
+      "from_repository": "runtime",
+      "to_package": "axvora-communication",
+      "to_repository": "runtime",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    },
+    {
+      "from_package": "axvora-host",
+      "from_repository": "runtime",
+      "to_package": "axvora-observability",
+      "to_repository": "runtime",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora-storage",
+      "from_repository": "storage",
+      "to_package": "axvora-tenancy",
+      "to_repository": "identity",
+      "kind": "normal",
+      "optional": false,
+      "target": null
+    },
+    {
+      "from_package": "axvora-storage",
+      "from_repository": "storage",
+      "to_package": "axvora-integration",
+      "to_repository": "storage",
+      "kind": "normal",
+      "optional": true,
+      "target": null
+    }
+  ],
+  "decisions": [
+    {
+      "id": "MAP-001",
+      "status": "proposed",
+      "text": "Keep axvora-integration in storage: its current implementation is outbound provider signing (including SigV4), and axvora-storage is its only workspace consumer."
+    },
+    {
+      "id": "MAP-002",
+      "status": "proposed",
+      "text": "Keep examples and the service catalog in integration; they consume public facade contracts and are integration fixtures, not product capabilities."
+    },
+    {
+      "id": "MAP-003",
+      "status": "open",
+      "text": "The foundation currently consists of axvora-core only; separate stable error/context/config/testkit contracts need a source-level design before any new crates are introduced."
+    }
+  ]
+}

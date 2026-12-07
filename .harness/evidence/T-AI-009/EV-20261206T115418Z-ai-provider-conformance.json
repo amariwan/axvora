@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T115418Z-ai-provider-conformance",
+  "requirement": "AI-009",
+  "task": "T-AI-009",
+  "gate": "ai-provider-conformance",
+  "scope": "component",
+  "level": "integration",
+  "command": [
+    "cargo",
+    "nextest",
+    "run",
+    "-p",
+    "axvora-ai",
+    "--features",
+    "provider-openai,provider-ollama",
+    "--test",
+    "provider_conformance",
+    "--test",
+    "capabilities"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T11:54:18Z",
+  "finished_at": "2026-12-06T11:54:18Z",
+  "duration_ms": 418,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-ai/src/embeddings.rs": "029aef7281bc2aa66441402ff8b66eedf75b9eb44715a05dbe6fa4f1fdff0d33",
+      "crates/axvora-ai/src/retrieval.rs": "ba0b5a37af1da423a4f1c55abae865465b6945ccf465b607b8273b864ba625a5",
+      "crates/axvora-ai/src/vector.rs": "2c3fa5dd53dc6159ba27077ae82fc7bf6649e30a6108090ac453b281b5cbd82b"
+    },
+    "digest": "3442a071acb6f7c5d0042152f7ed97c29bbe8c68dd39248e91b555fa89d6b916"
+  },
+  "summary": {
+    "tests_run": 7,
+    "tests_passed": 7,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s\n────────────\n Nextest run ID 60ad45a4-57ca-416c-9584-2fed39776667 with nextest profile: default\n    Starting 7 tests across 2 binaries\n        PASS [   0.008s] (1/7) axvora-ai::capabilities each_non_chat_operation_has_an_independent_capability_contract\n        PASS [   0.008s] (2/7) axvora-ai::capabilities multimodal_request_constructors_enforce_payload_and_shape_bounds\n        PASS [   0.008s] (3/7) axvora-ai::capabilities deterministic_fixture_calls_each_operation_only_when_metadata_allows_it\n        PASS [   0.011s] (4/7) axvora-ai::provider_conformance gateway_enforces_cancellation_and_deadline_before_dispatch\n        PASS [   0.011s] (5/7) axvora-ai::provider_conformance gateway_cancels_in_flight_completion_and_stream\n        PASS [   0.021s] (6/7) axvora-ai::provider_conformance openai_compatible_stream_maps_text_and_finish_reason\n        PASS [   0.022s] (7/7) axvora-ai::provider_conformance openai_compatible_adapter_sends_expected_request_and_maps_response\n────────────\n     Summary [   0.022s] 7 tests run: 7 passed, 0 skipped"
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T005326Z-clippy",
+  "requirement": "CRYPTO-002",
+  "task": "T-CRYPTO-002",
+  "gate": "clippy",
+  "scope": "workspace",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "clippy",
+    "--workspace",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T00:53:26Z",
+  "finished_at": "2026-12-06T00:53:26Z",
+  "duration_ms": 308,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-crypto/src/rustls_aws_lc.rs": "a09501e4912fe29f5265ec3fec338ccccea96a5f6c27c2801a250a4f069a9310"
+    },
+    "digest": "ff32ddff54d3d7ff8bcbd11bfbbb33f99475b08c95452faea0624b763edc4418"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [
+    "TLS gateway/proxy/database/broker path verification remains deployment-specific."
+  ],
+  "output_tail": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.19s"
+}

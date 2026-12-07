@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T222550Z-crypto-tests",
+  "requirement": "CRYPTO-001",
+  "task": "T-CRYPTO-001",
+  "gate": "crypto-tests",
+  "level": "unit",
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "axvora-crypto",
+    "--all-features"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-05T22:25:50Z",
+  "finished_at": "2026-12-05T22:25:50Z",
+  "duration_ms": 1663,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      "Cargo.lock": "fb97fbfe78a0a4b8746d52ce52682e8cd8d85aeaeb694df6b26c2263258f76fc",
+      "Cargo.toml": "55703886d19a27703cbbb39cb1fdde60cb66590a4aa909fc221d7e080de57d82",
+      "crates/axvora-crypto/src/lib.rs": "74b6094a4dd782080c3606d9fb168b43c6ffb26a20a835f8eb40ecae4cd563d6",
+      "crates/axvora-crypto/src/rustls_aws_lc.rs": "8d3749c3d64434e6cf679732163016e92d585b17fb28071e4fc7cd955224fc1f",
+      "scripts/check_crypto_inventory.py": "9236213a87b729ba1957f3425414c8612843fade19689cc64abb4e3ba420564b"
+    },
+    "digest": "46f6d410e34b12797359494d60a0465f24acb3e832c83a6f698f9539f71375a6"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": 14,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [
+    "No external CBOM export or runtime inventory discovery is claimed."
+  ],
+  "output_tail": "\nrunning 14 tests\ntest rustls_aws_lc::tests::mandatory_hybrid_policy_rejects_classical_fallback ... ok\ntest rustls_aws_lc::tests::hybrid_policy_rejects_resumption_and_early_data ... ok\ntest tests::expired_exception_is_rejected ... ok\ntest tests::deprecated_algorithms_stop_being_allowed_at_their_deadline ... ok\ntest tests::mandatory_hybrid_policy_requires_tls13_and_only_hybrid_groups ... ok\ntest tests::inventory_exports_only_declared_metadata ... ok\ntest rustls_aws_lc::tests::negotiation_record_distinguishes_hybrid_from_resumed_sessions ... ok\ntest rustls_aws_lc::tests::unsupported_standardized_group_fails_closed ... ok\ntest rustls_aws_lc::tests::provider_keeps_the_configured_groups_in_policy_order ... ok\ntest rustls_aws_lc::tests::required_hybrid_handshake_fails_against_classical_only_peer ... ok\ntest rustls_aws_lc::tests::tls_client_rejects_an_untrusted_certificate ... ok\ntest rustls_aws_lc::tests::tls_client_rejects_a_hostname_mismatch ... ok\ntest rustls_aws_lc::tests::mutual_tls_validates_the_client_certificate ... ok\ntest rustls_aws_lc::tests::tls13_handshake_negotiates_the_required_hybrid_group ... ok\n\ntest result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s\n\n\nrunning 0 tests\n\ntest result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s\n\n   Compiling ring v0.17.14\n   Compiling rcgen v0.14.11\n   Compiling axvora-crypto v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-crypto)\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.29s\n     Running unittests src/lib.rs (target/debug/build/axvora-crypto/9521866f5535dca6/out/axvora_crypto-9521866f5535dca6)\n   Doc-tests axvora_crypto"
+}

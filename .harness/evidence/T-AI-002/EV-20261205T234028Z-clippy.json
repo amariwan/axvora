@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T234028Z-clippy",
+  "requirement": "AI-002",
+  "task": "T-AI-002",
+  "gate": "clippy",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "clippy",
+    "--workspace",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 101,
+  "status": "FAIL",
+  "started_at": "2026-12-05T23:40:28Z",
+  "finished_at": "2026-12-05T23:40:28Z",
+  "duration_ms": 518,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "Cargo.lock": "0fbff6f5887ad73a4c3162329496d4338dfd96a31fc5c52ff65a60a2856f652b",
+      "Cargo.toml": "33ef4a15481f01782011af500d0dd598cc3891154be89631be87e2226f8b1440",
+      "crates/axvora-ai/src/gateway/mod.rs": "9f3bdb0d0e84ccc1afc21e9fc5a13dfa5f80977874b191215892b62c1733096a",
+      "crates/axvora-ai/src/model.rs": "8e0dd2e9aeb943c1a41cc1f4728a2fd5bd62412bd77fbf48752614edfa03f556",
+      "crates/axvora-ai/src/providers/genai_provider.rs": "bc62904f8ba57b1dd82dcebc83e7c93747221a731628d75949410262d56138b2",
+      "crates/axvora-ai/src/providers/mod.rs": "7ad61019bb6c9969b20ed1177f81159c50795fe7c0835d98a69433c5233e9d11",
+      "crates/axvora-ai/tests/provider_conformance.rs": "9dbce1ebd87528d6590a90023e0ef714ef3fbc1d00c98c1814ebc60a79feba38"
+    },
+    "digest": "8bc560efcc728d5a61ab644099f6fb8ccb8cd00eaf27bdd4b5ea5b5058357b55"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Checking axvora-harness v0.1.0 (/Users/snow/dev/apps/web/axvora/tools/harness)\n    Checking axvora-crypto v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-crypto)\n    Checking axvora-communication v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-communication)\nerror: used `unwrap_err()` on a `Result` value\n   --> crates/axvora-communication/src/in_process.rs:268:21\n    |\n268 |           let error = transport\n    |  _____________________^\n269 | |             .send(&service, \"v1/ping\", b\"sensitive malformed payload\".to_vec())\n270 | |             .await\n271 | |             .unwrap_err();\n    | |_________________________^\n    |\n    = note: if this value is an `Ok`, it will panic\n    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#unwrap_used\n    = note: `-D clippy::unwrap-used` implied by `-D warnings`\n    = help: to override `-D warnings` add `#[allow(clippy::unwrap_used)]`\n\nerror: could not compile `axvora-communication` (lib test) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish..."
+}

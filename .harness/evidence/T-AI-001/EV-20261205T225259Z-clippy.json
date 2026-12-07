@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T225259Z-clippy",
+  "requirement": "AI-001",
+  "task": "T-AI-001",
+  "gate": "clippy",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "clippy",
+    "--workspace",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-05T22:52:59Z",
+  "finished_at": "2026-12-05T22:52:59Z",
+  "duration_ms": 312,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      "Cargo.lock": "2ccb947381f02cddbf70be7b3581f0e8b32d78264e36dff50bab4d29d073ae7a",
+      "Cargo.toml": "52771188fbc9331a6b5cf8ef7e0a9dbb13b883a3269768b92ebc947ac0ca76d3",
+      "crates/axvora-ai/src/lib.rs": "2e5120c31c2daaab344c01c3be77e7b916350b05d0182d66ffcf99c574310c07",
+      "crates/axvora-ai/src/model.rs": "7fecce2674811c9df58379db11ec522a9973ed3d7b2222ba8f936297d976fce1",
+      "crates/axvora-ai/src/registry.rs": "7e0a9fc8b25c867b2802d76a53a03b92ba38109fca6400d0045c5f92c4f18c43",
+      "crates/axvora-ai/src/testing.rs": "373b9759250ecb454b615f7eb9431a20bebf81ccd3d7ac134b7b21e0b7b5638a",
+      "crates/axvora-ai/tests/contracts.rs": "29b6ca577b1f3617b54d23b7fda5db11c5936c1af6242408c658defd0358ea7c",
+      "crates/axvora/Cargo.toml": "2c9a92a313a180371ea6f5a3179c553d1b28120998a3a7894fc48149cc17848a",
+      "crates/axvora/src/lib.rs": "3f6d6c807b4c6ea8cea92fd4bb733258e219b7a20ad229c2ac6c8d35a4a95b9f"
+    },
+    "digest": "baa775dad643cf6725ebdaa0e7f0061b1a51e0f9556b9d7cd8de70f05ea04a9b"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Checking axvora-crypto v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-crypto)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.19s"
+}

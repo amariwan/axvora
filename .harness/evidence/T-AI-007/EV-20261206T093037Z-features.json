@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T093037Z-features",
+  "requirement": "AI-007",
+  "task": "T-AI-007",
+  "gate": "features",
+  "scope": "component",
+  "level": "compile",
+  "command": [
+    "just",
+    "features"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T09:30:37Z",
+  "finished_at": "2026-12-06T09:30:37Z",
+  "duration_ms": 13555,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-ai/src/a2a.rs": "5de6383209847d9047c1db89ff55a995b2c647160f2e4c6eb349d3b0b1d1d6d5",
+      "crates/axvora-ai/src/orchestration.rs": "a82323641cc1ed85ac24d1483bd2719749826f81d432fa9c2192c9ee87b48460"
+    },
+    "digest": "e1b092de239662da154b20a6260ac3307a5992ed843d91f90bc398bf3fb6a7a1"
+  },
+  "summary": {
+    "tests_run": 7,
+    "tests_passed": 2,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "cargo check -p axvora-auth --features oidc-http\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s\ncargo test -p axvora-auth --features oidc-http http::tests\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s\n     Running unittests src/lib.rs (target/debug/build/axvora-auth/f69d7f26aa6ffab4/out/axvora_auth-f69d7f26aa6ffab4)\n     Running tests/oidc_jwks.rs (target/debug/build/axvora-auth/06f8a5f4d28a762b/out/oidc_jwks-06f8a5f4d28a762b)\ncargo test -p axvora-auth --features jwt keycloak\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s\n     Running unittests src/lib.rs (target/debug/build/axvora-auth/53af7846e6e474a0/out/axvora_auth-53af7846e6e474a0)\n     Running tests/oidc_jwks.rs (target/debug/build/axvora-auth/940bf33a95e8cd6e/out/oidc_jwks-940bf33a95e8cd6e)\ncargo check -p axvora --no-default-features --features auth-jwt\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s\ncargo test -p axvora-auth --all-features\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s\n     Running unittests src/lib.rs (target/debug/build/axvora-auth/d16f6ea634f26f49/out/axvora_auth-d16f6ea634f26f49)\n     Running tests/oidc_jwks.rs (target/debug/build/axvora-auth/56b53efe79e880d4/out/oidc_jwks-56b53efe79e880d4)\n   Doc-tests axvora_auth\ncargo test -p axvora-auth --features ldap\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s\n     Running unittests src/lib.rs (target/debug/build/axvora-auth/e22f7dffa4278e6b/out/axvora_auth-e22f7dffa4278e6b)\n     Running tests/oidc_jwks.rs (target/debug/build/axvora-auth/8dc2e77c964630da/out/oidc_jwks-8dc2e77c964630da)\n   Doc-tests axvora_auth\ncargo check -p axvora-host --features security\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s\ncargo check -p axvora --features security\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\ncargo check -p axvora --features crypto\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\ncargo check -p axvora --no-default-features --features resilience\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\ncargo check -p axvora --no-default-features --features observability\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\ncargo test -p axvora-observability --features otlp-http\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s\n     Running unittests src/lib.rs (target/debug/build/axvora-observability/9691caf36701b9c8/out/axvora_observability-9691caf36701b9c8)\n   Doc-tests axvora_observability\ncargo test -p axvora-observability --features logging\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s\n     Running unittests src/lib.rs (target/debug/build/axvora-observability/8b78059f575e2806/out/axvora_observability-8b78059f575e2806)\n   Doc-tests axvora_observability\ncargo check -p axvora --no-default-features --features observability-logging\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s\ncargo check -p axvora --no-default-features --features observability-otlp\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s\ncargo test -p axvora-notifications --features smtp\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s\n     Running unittests src/lib.rs (target/debug/build/axvora-notifications/8478b4870aa20457/out/axvora_notifications-8478b4870aa20457)\n   Doc-tests axvora_notifications\ncargo check -p axvora --features crypto-rustls-aws-lc\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s\ncargo check -p axvora --features crypto-envelope-age\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s\ncargo test -p axvora-crypto --features envelope-age --lib\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s\n     Running unittests src/lib.rs (target/debug/build/axvora-crypto/733a817ffb87f3ea/out/axvora_crypto-733a817ffb87f3ea)\ncargo check -p axvora --features crypto-ml-dsa\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s\ncargo test -p axvora-crypto --features ml-dsa --lib\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s\n     Running unittests src/lib.rs (target/debug/build/axvora-crypto/7ddd95d280c7bc79/out/axvora_crypto-7ddd95d280c7bc79)\ncargo check -p axvora --no-default-features --features crypto-key-reference-sqlite\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s\ncargo check -p axvora --no-default-features --features crypto-key-reference-postgres\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s\ncargo check -p axvora-cli --features 'sqlite,postgres,mysql'\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s\ncargo check -p axvora-cli --features 'sqlite-migrations,postgres-migrations,mysql-migrations'\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.08s\ncargo check -p axvora-cli\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.05s\ncargo check -p axvora-cli --features ai-config\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.06s\ncargo nextest run -p axvora-cli --features ai-config --test ai_status\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s\n────────────\n Nextest run ID ff50c11d-41d5-4b1f-bd63-bfc891edc1e8 with nextest profile: default\n    Starting 1 test across 1 binary\n        PASS [   0.160s] (1/1) axvora-cli:: <redacted>\n────────────\n     Summary [   0.161s] 1 test run: 1 passed, 0 skipped"
+}

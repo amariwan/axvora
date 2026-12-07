@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T222843Z-clippy",
+  "requirement": "DB-005",
+  "task": "T-DB-005",
+  "gate": "clippy",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "clippy",
+    "--workspace",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-05T22:28:43Z",
+  "finished_at": "2026-12-05T22:28:43Z",
+  "duration_ms": 411,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      "Cargo.lock": "fb97fbfe78a0a4b8746d52ce52682e8cd8d85aeaeb694df6b26c2263258f76fc",
+      "Cargo.toml": "55703886d19a27703cbbb39cb1fdde60cb66590a4aa909fc221d7e080de57d82",
+      "crates/axvora-db/src/lib.rs": "93fbb7984e896961b604baab0e88b3b0b15e3e928ba46c87004233948a864e93",
+      "crates/axvora-db/src/migrations.rs": "b27a0ce1f5ab9ce493b1b2584f0d623492ce38a75c9e4a5be48ef97190910d1a",
+      "crates/axvora-db/src/mysql.rs": "071471b079af80df72e62d174e45ff96ca3982e0871fe1992b2ce7e2ac95b902",
+      "crates/axvora-db/src/postgres.rs": "a35bfc31b55146728e5757d216ff7d5a0e5043c2c8075faff79fef31a77df6ca",
+      "crates/axvora-db/src/sqlite.rs": "fe4ed4055304c1568b7ce3953eedd83c190de4981e7bc7a672db5456c61a5639",
+      "crates/axvora-db/src/transaction.rs": "31f4ba722f89a720f37e2fbbdcfe291c83aa585f5d8ba95ba560cd592c675b9a",
+      "crates/axvora-host/src/configuration.rs": "24c3ee0e17f0833a1990cb79c7185c16189f6d8555ef41f3fdcd56761d4a29a6",
+      "crates/axvora-host/src/lib.rs": "b46a11caf0fcbcfc2ba4bf9d91366364cd18dc4987f130dddc7b566f20e58d7f",
+      "crates/axvora-host/src/security.rs": "31bb0d1456526cb6c6f180a37134960c6025a1924dd3296bf6011cfd00b77015"
+    },
+    "digest": "f19010ea57b3c171930db2b8b8779118ddab3bd88188ef18eeda1e9f9d4a059f"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [
+    "Savepoints, isolation selection, and ORM sessions remain open."
+  ],
+  "output_tail": "    Checking axvora-cli v0.1.0 (/Users/snow/dev/apps/web/axvora/apps/cli)\n    Checking axvora-crypto v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-crypto)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s"
+}

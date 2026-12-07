@@ -1,0 +1,207 @@
+name: axvora-test-infra
+
+networks:
+  axvora-test-net:
+    driver: bridge
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: axvora-test-postgres
+    networks:
+      - axvora-test-net
+    environment:
+      POSTGRES_USER: axvora_test
+      POSTGRES_PASSWORD: axvora_test_password
+      POSTGRES_DB: axvora_test
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U axvora_test -d axvora_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:8.4
+    container_name: axvora-test-mysql
+    networks:
+      - axvora-test-net
+    environment:
+      MYSQL_ROOT_PASSWORD: axvora_test_password
+      MYSQL_USER: axvora_test
+      MYSQL_PASSWORD: axvora_test_password
+      MYSQL_DATABASE: axvora_test
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "axvora_test", "-paxvora_test_password"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  mariadb:
+    image: mariadb:11.4
+    container_name: axvora-test-mariadb
+    networks:
+      - axvora-test-net
+    environment:
+      MARIADB_ROOT_PASSWORD: axvora_test_password
+      MARIADB_USER: axvora_test
+      MARIADB_PASSWORD: axvora_test_password
+      MARIADB_DATABASE: axvora_test
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: axvora-test-redis
+    networks:
+      - axvora-test-net
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    restart: unless-stopped
+
+  valkey:
+    image: valkey/valkey:8.0-alpine
+    container_name: axvora-test-valkey
+    networks:
+      - axvora-test-net
+    ports:
+      - "6380:6379"
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    restart: unless-stopped
+
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    container_name: axvora-test-minio
+    networks:
+      - axvora-test-net
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    restart: unless-stopped
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:3.33.0
+    container_name: axvora-test-azurite
+    networks:
+      - axvora-test-net
+    command: azurite-blob --blobHost 0.0.0.0 --blobPort 10000 --loose
+    ports:
+      - "10000:10000"
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z 127.0.0.1 10000 || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.1
+    container_name: axvora-test-keycloak
+    networks:
+      - axvora-test-net
+    command: start-dev --http-port 8080
+    environment:
+      KEYCLOAK_ADMIN: admin
+      KEYCLOAK_ADMIN_PASSWORD: admin
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  openbao:
+    image: openbao/openbao:2.7.3
+    container_name: axvora-test-openbao
+    networks:
+      - axvora-test-net
+    command: server -dev -dev-root-token-id=axvora-loopback-test-token -dev-listen-address=0.0.0.0:8200
+    environment:
+      BAO_DEV_ROOT_TOKEN_ID: axvora-loopback-test-token
+      BAO_DEV_LISTEN_ADDRESS: "0.0.0.0:8200"
+    ports:
+      - "8200:8200"
+    healthcheck:
+      test: ["CMD", "bao", "status", "-address=http://127.0.0.1:8200"]
+      interval: 2s
+      timeout: 2s
+      retries: 10
+    restart: unless-stopped
+
+  openldap:
+    image: osixia/openldap:1.5.0
+    container_name: axvora-test-openldap
+    networks:
+      - axvora-test-net
+    environment:
+      LDAP_ORGANISATION: "AXVORA Test"
+      LDAP_DOMAIN: "axvora.test"
+      LDAP_ADMIN_PASSWORD: "adminpassword"
+    ports:
+      - "1389:389"
+      - "1636:636"
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:v1.22
+    container_name: axvora-test-mailpit
+    networks:
+      - axvora-test-net
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.0
+    container_name: axvora-test-qdrant
+    networks:
+      - axvora-test-net
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    restart: unless-stopped
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.119.0
+    container_name: axvora-test-otel-collector
+    networks:
+      - axvora-test-net
+    command: ["--config=/etc/otelcol-contrib/config.yaml"]
+    volumes:
+      - ./deploy/docker/otel-collector-config.yaml:/etc/otelcol-contrib/config.yaml:ro
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+      - "8888:8888"
+    restart: unless-stopped
+
+  spire-server:
+    image: ghcr.io/spiffe/spire-server:1.11.1
+    container_name: axvora-test-spire-server
+    networks:
+      - axvora-test-net
+    ports:
+      - "8811:8811"
+    restart: unless-stopped

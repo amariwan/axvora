@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T233812Z-fmt",
+  "requirement": "CRYPTO-004",
+  "task": "T-CRYPTO-004",
+  "gate": "fmt",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "fmt",
+    "--all",
+    "--",
+    "--check"
+  ],
+  "exit_code": 1,
+  "status": "FAIL",
+  "started_at": "2026-12-05T23:38:12Z",
+  "finished_at": "2026-12-05T23:38:12Z",
+  "duration_ms": 209,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "Cargo.lock": "0fbff6f5887ad73a4c3162329496d4338dfd96a31fc5c52ff65a60a2856f652b",
+      "Cargo.toml": "33ef4a15481f01782011af500d0dd598cc3891154be89631be87e2226f8b1440",
+      "crates/axvora-crypto/src/lib.rs": "aaade7e05a85aad73087dce8ee711ae4131ebf6bf4bfba0c2eccd4796f7dd2e6",
+      "crates/axvora-crypto/src/openbao_transit.rs": "f80d4a328765b0786cfce0c42f3a8b0e1f386be91e892c46366a3ab269f2df29",
+      "crates/axvora-crypto/src/rustls_aws_lc.rs": "a09501e4912fe29f5265ec3fec338ccccea96a5f6c27c2801a250a4f069a9310",
+      "crates/axvora-host/src/configuration.rs": "13f50610491ac69e658699a08ebd48a386b05c3b14d77b7a47fa1c7f718cfb23",
+      "crates/axvora-host/src/lib.rs": "de3d2870ecbbed4e802d41d97534ece58299bff7c3db51852651e069f043feb8",
+      "crates/axvora-host/src/security.rs": "31bb0d1456526cb6c6f180a37134960c6025a1924dd3296bf6011cfd00b77015"
+    },
+    "digest": "960c3cca0a4dd80d6003430bf284fcc52f72331e8310805286cc44d27c185368"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "Error writing files: failed to resolve mod `in_process`: /Users/snow/dev/apps/web/axvora/crates/axvora-communication/src/in_process.rs does not exist"
+}

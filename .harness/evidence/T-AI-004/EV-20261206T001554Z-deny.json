@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T001554Z-deny",
+  "requirement": "AI-004",
+  "task": "T-AI-004",
+  "gate": "deny",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "deny",
+    "check"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T00:15:54Z",
+  "finished_at": "2026-12-06T00:15:54Z",
+  "duration_ms": 1148,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "Cargo.lock": "a727c8ca5bcb28c35f85623af535ed3e72b0fff1890b7042db72a36f425551ac",
+      "Cargo.toml": "2d293ecf7aa48730a9e4750625c970169ff9eabb8e5b0256d69140a3206501e9",
+      "crates/axvora-ai/Cargo.toml": "b3f1b74098b7d79e59e4db8c846b59ecd265101f3d4d44287cd75a70262ed876",
+      "crates/axvora-ai/src/mcp.rs": "9aca8a46e917e6a567b3137777e37274364e8f0c1d9bedafe19346176b200ba7",
+      "crates/axvora-ai/tests/mcp_conformance.rs": "cc53dc897cd1ae3692ff7a9ed217bec01eb08bbbb0e2d9cd4eeeb370a302ce5e"
+    },
+    "digest": "56420be0ee7fabe0f19f9bc8cc31c3a05c3cdf39b76c29f51e849d52a32b4964"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "      │           │   │   └── sqlx v0.9.1 (*)\n      │           │   └── sqlx-sqlite v0.9.1\n      │           │       └── sqlx v0.9.1 (*)\n      │           ├── tokio-rustls v0.26.6\n      │           │   ├── (dev) axvora-communication v0.1.0 (*)\n      │           │   ├── hyper-rustls v0.27.10 (*)\n      │           │   └── reqwest v0.13.5 (*)\n      │           ├── tokio-stream v0.1.19\n      │           │   ├── rmcp v3.12.1 (*)\n      │           │   └── sqlx-core v0.9.1 (*)\n      │           ├── tokio-util v0.7.20\n      │           │   ├── axvora-ai v0.1.0 (*)\n      │           │   ├── axvora-storage v0.1.0 (*)\n      │           │   ├── h2 v0.4.21 (*)\n      │           │   ├── reqwest v0.13.5 (*)\n      │           │   ├── rmcp v3.12.1 (*)\n      │           │   └── tower-http v0.6.11 (*)\n      │           ├── tower v0.5.3\n      │           │   ├── axum v0.8.9 (*)\n      │           │   ├── (dev) axvora-api v0.1.0 (*)\n      │           │   ├── (dev) axvora-host v0.1.0 (*)\n      │           │   ├── reqwest v0.13.5 (*)\n      │           │   └── tower-http v0.6.11 (*)\n      │           ├── tower-http v0.6.11 (*)\n      │           └── wasm-bindgen-futures v0.4.80\n      │               ├── reqwest v0.13.5 (*)\n      │               └── wasm-streams v0.5.0\n      │                   └── reqwest v0.13.5 (*)\n      ├── etcetera v0.11.0\n      │   └── sqlx-postgres v0.9.1 (*)\n      ├── mio v1.2.5\n      │   └── tokio v1.54.1 (*)\n      ├── rustix v1.1.6 (*)\n      ├── rustls-platform-verifier v0.7.1\n      │   └── reqwest v0.13.5 (*)\n      ├── schannel v0.1.30\n      │   └── rustls-native-certs v0.8.5\n      │       ├── rustls-platform-verifier v0.7.1 (*)\n      │       └── sqlx-core v0.9.1 (*)\n      ├── socket2 v0.6.5\n      │   ├── hyper-util v0.1.21 (*)\n      │   └── tokio v1.54.1 (*)\n      ├── tempfile v3.27.0 (*)\n      ├── tokio v1.54.1 (*)\n      ├── winapi-util v0.1.11\n      │   ├── same-file v1.0.6\n      │   │   └── walkdir v2.5.1\n      │   │       └── (build) jni v0.22.4\n      │   │           └── rustls-platform-verifier v0.7.1 (*)\n      │   └── walkdir v2.5.1 (*)\n      └── zip v9.9.0\n          ├── calamine v0.39.0\n          │   └── axvora-transfer v0.1.0 (*)\n          └── rust_xlsxwriter v0.105.0\n              └── axvora-transfer v0.1.0 (*)\n    ├ windows-sys v0.101.0\n      ├── anstyle-query v1.1.6\n      │   └── anstream v1.0.1\n      │       └── clap_builder v4.6.10\n      │           └── clap v4.6.10\n      │               ├── axvora-cli v0.1.0\n      │               └── axvora-harness v0.1.0\n      ├── anstyle-wincon v3.0.12\n      │   └── anstream v1.0.1 (*)\n      └── openbao-sdk v2.3.0\n          └── axvora-crypto v0.1.0\n              ├── axvora v0.1.0\n              │   ├── axvora-service-catalog v0.1.0\n              │   ├── example-contracts v0.1.0\n              │   ├── example-minimal v0.1.0\n              │   └── example-modular-monolith v0.1.0\n              └── axvora-host v0.1.0\n                  ├── axvora v0.1.0 (*)\n                  └── axvora-cli v0.1.0 (*)\n\nwarning[advisory-not-detected]: advisory was not encountered\n   ┌─ /Users/snow/dev/apps/web/axvora/deny.toml:10:4\n   │\n10 │   \"RUSTSEC-2026-0543\",\n   │    ━━━━━━━━━━━━━━━━━ no crate matched advisory criteria"
+}

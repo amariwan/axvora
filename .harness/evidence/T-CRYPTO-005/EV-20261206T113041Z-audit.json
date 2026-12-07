@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T113041Z-audit",
+  "requirement": "CRYPTO-005",
+  "task": "T-CRYPTO-005",
+  "gate": "audit",
+  "scope": "component",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "audit"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T11:30:41Z",
+  "finished_at": "2026-12-06T11:30:41Z",
+  "duration_ms": 1453,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      ".harness/quality-gates.toml": "f18b85f92bb505f7eba446679373588453423090ffeeb4a5de745e7c1d0c56b5",
+      ".harness/requirements.toml": "ec89823acbb44ac11e1993f8a1c9f26581ce05df07ced78bedfa204487b11b38",
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "scripts/check_crypto_inventory.py": "9236213a87b729ba1957f3425414c8612843fade19689cc64abb4e3ba420564b"
+    },
+    "digest": "f63a86442f098c1cc719567c907ed06598db3010f37a1925c6a0753ad29d53ce"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "Crate:     basic-toml\nVersion:   0.1.10\nWarning:   unmaintained\nTitle:     `basic-toml` is unmaintained\nDate:      2026-09-26\nID:        RUSTSEC-2026-0374\nURL:       https://rustsec.org/advisories/RUSTSEC-2026-0374\nSolution:  No fixed upgrade is available!\n\nCrate:     chrono\nVersion:   0.4.45\nWarning:   unmaintained\nTitle:     chrono is unmaintained\nDate:      2026-09-14\nID:        RUSTSEC-2026-0543\nURL:       https://rustsec.org/advisories/RUSTSEC-2026-0543\nSolution:  No fixed upgrade is available!\n\n    Fetching advisory database from `https://github.com/RustSec/advisory-db.git`\n      Loaded 1617 security advisories (from /Users/snow/.cargo/advisory-db)\n    Updating crates.io index\n    Scanning Cargo.lock for vulnerabilities (583 crate dependencies)\nwarning: 2 allowed warnings found"
+}

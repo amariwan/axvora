@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T001600Z-ai-mcp-conformance",
+  "requirement": "AI-005",
+  "task": "T-AI-005",
+  "gate": "ai-mcp-conformance",
+  "level": "integration",
+  "command": [
+    "cargo",
+    "nextest",
+    "run",
+    "-p",
+    "axvora-ai",
+    "--features",
+    "mcp",
+    "--test",
+    "mcp_conformance"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T00:16:00Z",
+  "finished_at": "2026-12-06T00:16:00Z",
+  "duration_ms": 308,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "Cargo.lock": "a727c8ca5bcb28c35f85623af535ed3e72b0fff1890b7042db72a36f425551ac",
+      "Cargo.toml": "2d293ecf7aa48730a9e4750625c970169ff9eabb8e5b0256d69140a3206501e9",
+      "crates/axvora-ai/src/mcp.rs": "9aca8a46e917e6a567b3137777e37274364e8f0c1d9bedafe19346176b200ba7",
+      "crates/axvora-ai/src/tools/mod.rs": "d80a26e6d809ae709b917b478385b18ffbc7ad82f5e87b7de125a05593c70fbb",
+      "crates/axvora-ai/tests/tool_authorization.rs": "51c42866da3302dd0415df8a818fcb2715f6b25c98c23a8c86cb4ed0a18e4f40"
+    },
+    "digest": "c7665f3afe146ef4a2f1a7d530ca0b8ce1e2a395b82712b89e5ad731fa42750d"
+  },
+  "summary": {
+    "tests_run": 2,
+    "tests_passed": 2,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s\n────────────\n Nextest run ID a7b047f6-f8fa-4b18-b456-8f40a3f7f401 with nextest profile: default\n    Starting 2 tests across 1 binary\n        PASS [   0.006s] (1/2) axvora-ai::mcp_conformance protocol_versions_are_pinned_to_sdk_supported_revisions\n        PASS [   0.007s] (2/2) axvora-ai::mcp_conformance official_sdk_negotiates_protocol_over_bounded_in_memory_transport\n────────────\n     Summary [   0.007s] 2 tests run: 2 passed, 0 skipped"
+}

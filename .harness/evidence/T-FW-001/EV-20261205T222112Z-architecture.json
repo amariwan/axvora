@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T222112Z-architecture",
+  "requirement": "FW-001",
+  "task": "T-FW-001",
+  "gate": "architecture",
+  "level": "compile",
+  "command": [
+    "python3",
+    "scripts/check_architecture.py"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-05T22:21:12Z",
+  "finished_at": "2026-12-05T22:21:12Z",
+  "duration_ms": 101,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      "Cargo.lock": "fb97fbfe78a0a4b8746d52ce52682e8cd8d85aeaeb694df6b26c2263258f76fc",
+      "Cargo.toml": "55703886d19a27703cbbb39cb1fdde60cb66590a4aa909fc221d7e080de57d82",
+      "crates/axvora-host/src/configuration.rs": "d6a12154059f03230215e0d2a83f2c748c0202b27a815d20483fb703dd300598",
+      "crates/axvora-host/src/lib.rs": "2e69c02562079de48be7c337fbf6c05e8e310d3944568e024619ecc42f576434",
+      "crates/axvora-host/src/security.rs": "31bb0d1456526cb6c6f180a37134960c6025a1924dd3296bf6011cfd00b77015",
+      "examples/minimal/Cargo.toml": "a6f9b49da3d0d982e6fa84c35e33428c1904b94732465a055726afbd2fef81ff",
+      "examples/minimal/src/main.rs": "851655b9a18d5329e225ed054b00dcdbc816f3709accdc1ee5be43954a3cf68e",
+      "examples/minimal/tests/http_smoke.rs": "1d22f327219fd45a136d4f6a35dd73fe652ba94371b1d599af7611fad36f7a1e",
+      "examples/modular-monolith/Cargo.toml": "7c94f115d1d0952627c21ef275d3ed0234ff9b44b467fc340d7d1a9a710f15e8",
+      "examples/modular-monolith/services/orders/service.toml": "0342133844ca46be98890fa088bdfaca2fc2a52bd024256785defa3abe2fe570",
+      "examples/modular-monolith/services/users/service.toml": "01480e3f6658e5613dd5ffa595300824f6c5a31f8c70697923cb41969b2d0d63",
+      "examples/modular-monolith/src/main.rs": "6c15ea90b02bf220c2027c0fd3fcf3dc61afe492267cef9ff3a7e2fecf70caf5"
+    },
+    "digest": "5c3198a9d9c4521330acb0e216d94f8c91a7b17e9ce9a9e6878948cb69d1300e"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "architecture boundaries valid for 28 workspace packages"
+}

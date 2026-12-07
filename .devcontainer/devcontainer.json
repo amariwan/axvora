@@ -1,0 +1,74 @@
+{
+	"name": "AXVORA | Rust Development",
+	"image": "mcr.microsoft.com/devcontainers/rust:2-1-trixie",
+	"remoteUser": "vscode",
+	"init": true,
+	"features": {
+		"ghcr.io/nils-geistmann/devcontainers-features/zsh:0": {},
+		"ghcr.io/devcontainers-extra/features/zsh-plugins:0": {},
+		"ghcr.io/devcontainers/features/docker-outside-of-docker:1": {},
+		"ghcr.io/devcontainers/features/github-cli:1": {}
+	},
+	"mounts": [
+		"source=axvora-cargo-registry,target=/usr/local/cargo/registry,type=volume",
+		"source=axvora-cargo-git,target=/usr/local/cargo/git,type=volume"
+	],
+	"containerEnv": {
+		"RUST_BACKTRACE": "1",
+		"RUST_LOG": "axvora=debug,tower_http=debug",
+		"CARGO_INCREMENTAL": "1",
+		"CARGO_TERM_COLOR": "always"
+	},
+	"forwardPorts": [
+		8080,
+		8081,
+		9090,
+		3000,
+		4317,
+		4318
+	],
+	"portsAttributes": {
+		"8080": {
+			"label": "AXVORA API"
+		},
+		"8081": {
+			"label": "AXVORA Service"
+		},
+		"9090": {
+			"label": "Prometheus"
+		},
+		"3000": {
+			"label": "Grafana"
+		},
+		"4317": {
+			"label": "OpenTelemetry gRPC"
+		},
+		"4318": {
+			"label": "OpenTelemetry HTTP"
+		}
+	},
+	"postCreateCommand": "bash .devcontainer/setup.sh",
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"rust-lang.rust-analyzer",
+				"vadimcn.vscode-lldb",
+				"tamasfe.even-better-toml",
+				"serayuzgur.crates",
+				"redhat.vscode-yaml",
+				"ms-azuretools.vscode-containers",
+				"github.vscode-github-actions",
+				"usernamehw.errorlens",
+				"editorconfig.editorconfig"
+			],
+			"settings": {
+				"terminal.integrated.defaultProfile.linux": "zsh",
+				"editor.formatOnSave": true,
+				"rust-analyzer.check.command": "clippy",
+				"[rust]": {
+					"editor.defaultFormatter": "rust-lang.rust-analyzer"
+				}
+			}
+		}
+	}
+}

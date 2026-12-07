@@ -1,0 +1,26 @@
+[package]
+name = "axvora-benchmarks"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "Reproducible performance benchmarks for AXVORA."
+
+[dependencies]
+async-trait.workspace = true
+axvora = { path = "../crates/axvora" }
+axvora-core = { path = "../crates/axvora-core" }
+axvora-host = { path = "../crates/axvora-host" }
+axvora-crypto = { path = "../crates/axvora-crypto", features = ["ml-dsa"] }
+axvora-db = { path = "../crates/axvora-db", features = ["sqlite"] }
+axvora-messaging = { path = "../crates/axvora-messaging", features = ["sqlite"] }
+axvora-jobs = { path = "../crates/axvora-jobs", features = ["sqlite"] }
+axvora-resilience = { path = "../crates/axvora-resilience" }
+sqlx = { workspace = true, features = ["sqlite", "runtime-tokio"] }
+tokio = { workspace = true, features = ["full"] }
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "id": "EV-20261205T222544Z-doc",
+  "requirement": "FW-001",
+  "task": "T-FW-001",
+  "gate": "doc",
+  "level": "compile",
+  "command": [
+    "sh",
+    "-c",
+    "RUSTDOCFLAGS='-D warnings' cargo doc --workspace --no-deps"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-05T22:25:44Z",
+  "finished_at": "2026-12-05T22:25:44Z",
+  "duration_ms": 939,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": null,
+    "files": {
+      "Cargo.lock": "fb97fbfe78a0a4b8746d52ce52682e8cd8d85aeaeb694df6b26c2263258f76fc",
+      "Cargo.toml": "55703886d19a27703cbbb39cb1fdde60cb66590a4aa909fc221d7e080de57d82",
+      "crates/axvora-host/src/configuration.rs": "7e38e2003a70bfb59660c778e0e5589bbda3821d323c1b8075f46d98e729bc94",
+      "crates/axvora-host/src/lib.rs": "b46a11caf0fcbcfc2ba4bf9d91366364cd18dc4987f130dddc7b566f20e58d7f",
+      "crates/axvora-host/src/security.rs": "31bb0d1456526cb6c6f180a37134960c6025a1924dd3296bf6011cfd00b77015",
+      "examples/minimal/Cargo.toml": "a6f9b49da3d0d982e6fa84c35e33428c1904b94732465a055726afbd2fef81ff",
+      "examples/minimal/src/main.rs": "851655b9a18d5329e225ed054b00dcdbc816f3709accdc1ee5be43954a3cf68e",
+      "examples/minimal/tests/http_smoke.rs": "1d22f327219fd45a136d4f6a35dd73fe652ba94371b1d599af7611fad36f7a1e",
+      "examples/modular-monolith/Cargo.toml": "7c94f115d1d0952627c21ef275d3ed0234ff9b44b467fc340d7d1a9a710f15e8",
+      "examples/modular-monolith/services/orders/service.toml": "0342133844ca46be98890fa088bdfaca2fc2a52bd024256785defa3abe2fe570",
+      "examples/modular-monolith/services/users/service.toml": "01480e3f6658e5613dd5ffa595300824f6c5a31f8c70697923cb41969b2d0d63",
+      "examples/modular-monolith/src/main.rs": "6c15ea90b02bf220c2027c0fd3fcf3dc61afe492267cef9ff3a7e2fecf70caf5"
+    },
+    "digest": "dad2365170600d9d9e1a9065295cb36ebf18d1c5a28392cdf42191e5b96a5593"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": " Documenting axvora-crypto v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-crypto)\n Documenting axvora-harness v0.1.0 (/Users/snow/dev/apps/web/axvora/tools/harness)\n Documenting axvora-host v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-host)\n Documenting axvora v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora)\n Documenting axvora-service-catalog v0.1.0 (/Users/snow/dev/apps/web/axvora/services/catalog)\n Documenting example-minimal v0.1.0 (/Users/snow/dev/apps/web/axvora/examples/minimal)\n Documenting example-modular-monolith v0.1.0 (/Users/snow/dev/apps/web/axvora/examples/modular-monolith)\n Documenting example-contracts v0.1.0 (/Users/snow/dev/apps/web/axvora/examples/contracts)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.87s\n   Generated /Users/snow/dev/apps/web/axvora/target/doc/axvora/index.html and 26 other files"
+}

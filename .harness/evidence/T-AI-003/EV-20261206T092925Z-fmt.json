@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T092925Z-fmt",
+  "requirement": "AI-003",
+  "task": "T-AI-003",
+  "gate": "fmt",
+  "scope": "workspace",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "fmt",
+    "--all",
+    "--",
+    "--check"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T09:29:25Z",
+  "finished_at": "2026-12-06T09:29:25Z",
+  "duration_ms": 419,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-ai/src/routing.rs": "c9afd7595bf6b11741fa4697490ac523375d300fad55a0eaa876712d582aea3d",
+      "crates/axvora-ai/src/security.rs": "09ef7f2320cf07ec074b7e3753615a61cf17e8cc4fd3ac172268ec59f73ae897"
+    },
+    "digest": "665cbfea5edaa4576a1e32b35fb6c78b315e329a64b66f1b4f16c83a8e7844cd"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": ""
+}

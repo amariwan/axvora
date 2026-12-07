@@ -1,0 +1,17 @@
+{
+  "version": 0,
+  "updated_at": "2026-12-06T10:18:57Z",
+  "entries": {
+    "session_S-20261206T10184262633Z": {
+      "id": "session_S-20261206T10184262633Z",
+      "scope": "SessionHandoff",
+      "title": "Compacted Session S-20261206T10184262633Z",
+      "content": "# AXVORA Session State (Compacted)\n\nSession ID: `S-20261206T10184262633Z`\nCompacted at: `2026-12-06T10:18:57Z`\n\n## Active Task\n\n- (no active task assigned)\n\n## Open Blockers\n\n- `B-20261206T054750Z-1` on `T-DB-003`: Real PostgreSQL verification requires AXVORA_TEST_POSTGRES_URL or a running PostgreSQL server. No test URL is configured, localhost:5432 is closed, and Docker daemon is unavailable; required real_provider evidence cannot be produced safely in this environment.\n- `B-20261206T063136Z-4` on `T-MSG-001`: Redis integration cannot reach required real-provider evidence: redis-server/redis-cli are not installed, localhost:6379 is closed, and Docker is installed but its daemon socket is unavailable. SQL transaction atomicity and messaging component compile/unit gates pass.\n- `B-20261206T063141Z-5` on `T-CRYPTO-003`: All local envelope encryption tests, check, Clippy, audit, and deny gates pass. Required isolated OpenBao integration is unverified because OPENBAO_TEST_BINARY is unset and no OpenBao executable is available in PATH; scripts/test_openbao_transit.sh requires a pinned v2.7.3 binary.\n- `B-20261206T090807Z-10` on `T-CRYPTO-004`: Required crypto-openbao-live gate needs a configured executable OpenBao v2.7.3 binary; OPENBAO_TEST_BINARY is unset and no bao executable is available.\n\n## Tasks Completed (This Session)\n\n- Completed count: 12\n\n## Immediate Next Action\n\nAcquire the next ready task with `just harness-next`.\n",
+      "requirement_id": null,
+      "source_path": ".harness/handoff.md",
+      "created_at": "2026-12-06T10:18:57Z",
+      "verified": true,
+      "invalidation_rule": "Superseded on next harness-handoff"
+    }
+  }
+}

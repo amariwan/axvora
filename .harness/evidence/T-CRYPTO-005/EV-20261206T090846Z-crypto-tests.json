@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T090846Z-crypto-tests",
+  "requirement": "CRYPTO-005",
+  "task": "T-CRYPTO-005",
+  "gate": "crypto-tests",
+  "scope": "component",
+  "level": "unit",
+  "command": [
+    "cargo",
+    "test",
+    "-p",
+    "axvora-crypto",
+    "--all-features",
+    "--lib"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T09:08:46Z",
+  "finished_at": "2026-12-06T09:08:46Z",
+  "duration_ms": 432,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      ".harness/quality-gates.toml": "f913a153884c26cdb7d73a39d474aa3c3eb5ea71a996b8b74c1ac9847d9d1c44",
+      ".harness/requirements.toml": "d870017f465f9fd6465cf03c164f1546a16f23dc668fc4e83b65ac1421c0b1de",
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "scripts/check_crypto_inventory.py": "9236213a87b729ba1957f3425414c8612843fade19689cc64abb4e3ba420564b"
+    },
+    "digest": "5118c5f4348cba98232e7031e272d83222683048f1a5e899217ff95d44fe3683"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": 47,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "\nrunning 47 tests\ntest migration::tests::checkpoint_from_another_policy_is_rejected ... ok\ntest migration::tests::policy_rejects_active_version_as_a_legacy_source ... ok\ntest migration::tests::concurrent_swap_conflicts_are_counted_and_retried_later ... ok\ntest migration::tests::unauthorized_legacy_version_fails_without_touching_records ... ok\ntest ml_dsa::tests::only_standardized_identifiers_are_accepted ... ok\ntest migration::tests::interrupted_run_resumes_from_the_durable_checkpoint ... ok\ntest migration::tests::failed_integrity_verification_never_swaps_the_record ... ok\ntest openbao_transit::tests::rejects_key_name_path_segments ... ok\ntest openbao_transit::tests::wrapped_key_version_must_match_ciphertext_header ... ok\ntest migration::tests::migrates_all_records_and_completes_the_checkpoint ... ok\ntest rustls_aws_lc::tests::hybrid_policy_allows_resumption_but_rejects_early_data ... ok\ntest rustls_aws_lc::tests::mandatory_hybrid_policy_rejects_classical_fallback ... ok\ntest rustls_aws_lc::tests::negotiation_record_distinguishes_hybrid_from_resumed_sessions ... ok\ntest rustls_aws_lc::tests::provider_keeps_the_configured_groups_in_policy_order ... ok\ntest openbao_transit::tests::context_is_bounded_and_transport_policy_fails_closed ... ok\ntest envelope::tests::empty_and_short_keys_are_rejected ... ok\ntest envelope::tests::context_mismatch_fails_before_the_key_provider ... ok\ntest envelope::tests::wrong_key_and_tampered_wrapped_key_fail_closed ... ok\ntest envelope::tests::truncated_and_oversized_headers_are_rejected ... ok\ntest rustls_aws_lc::tests::authentication_policy_cannot_be_ignored_by_provider_configuration ... ok\ntest rustls_aws_lc::tests::unsupported_standardized_group_fails_closed ... ok\ntest tests::cancelled_delete_retains_persistent_fence ... ok\ntest tests::data_keys_are_redacted_and_key_ids_are_validated ... ok\ntest tests::definitive_delete_failure_releases_the_fence ... ok\ntest envelope::tests::key_provider_failure_never_produces_plaintext ... ok\ntest tests::deprecated_algorithms_stop_being_allowed_at_their_deadline ... ok\ntest tests::expired_exception_is_rejected ... ok\ntest tests::inventory_exports_only_declared_metadata ... ok\ntest tests::key_deletion_is_blocked_while_ciphertext_references_remain ... ok\ntest tests::mandatory_hybrid_policy_requires_tls13_and_only_hybrid_groups ... ok\ntest tests::uncertain_delete_retains_fence_and_reports_unknown_outcome ... ok\ntest envelope::tests::round_trip_binds_context ... ok\ntest envelope::tests::tampered_context_hash_and_payload_fail_closed ... ok\ntest ml_dsa::tests::generated_keys_are_usable_and_distinct ... ok\ntest envelope::tests::cross_resource_envelope_swap_is_rejected ... ok\ntest ml_dsa::tests::tampered_message_signature_and_wrong_key_are_rejected ... ok\ntest ml_dsa::tests::malformed_signatures_and_cross_parameter_sets_are_rejected ... ok\ntest rustls_aws_lc::tests::required_hybrid_handshake_fails_against_classical_only_peer ... ok\ntest rustls_aws_lc::tests::tls_client_rejects_an_untrusted_certificate ... ok\ntest rustls_aws_lc::tests::tls_client_rejects_a_hostname_mismatch ... ok\ntest rustls_aws_lc::tests::real_loopback_tls_connection_negotiates_and_transfers_data ... ok\ntest rustls_aws_lc::tests::tls13_session_resumption_reports_its_fresh_hybrid_key_exchange ... ok\ntest rustls_aws_lc::tests::mutual_tls_validates_the_client_certificate ... ok\ntest rustls_aws_lc::tests::tls13_handshake_negotiates_the_required_hybrid_group ... ok\ntest ml_dsa::tests::encoded_key_and_signature_sizes_match_fips_204 ... ok\ntest ml_dsa::tests::signatures_round_trip_for_all_parameter_sets ... ok\ntest envelope::tests::large_objects_stream_through_the_standard_age_format ... ok\n\ntest result: ok. 47 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s\n\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.14s\n     Running unittests src/lib.rs (target/debug/build/axvora-crypto/b06157773fbbb841/out/axvora_crypto-b06157773fbbb841)"
+}

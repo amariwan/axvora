@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T093834Z-clippy",
+  "requirement": "AI-013",
+  "task": "T-AI-013",
+  "gate": "clippy",
+  "scope": "workspace",
+  "level": "compile",
+  "command": [
+    "cargo",
+    "clippy",
+    "--workspace",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T09:38:34Z",
+  "finished_at": "2026-12-06T09:38:34Z",
+  "duration_ms": 833,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "Cargo.toml": "fb013b9815c1245fdf712869687b085fb1240d8ae1cbe27d8de54164fb64ca66",
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-ai/Cargo.toml": "d150daabc9dea6f9a6a5647c4a4e0434519f54e3ab0bf9e9c3e28cf72eb6316f",
+      "crates/axvora-ai/src/gateway/mod.rs": "3a8ebb82ae3350c781b177371f96df35f07b9babbaebb1f6e847d40125bbb877",
+      "crates/axvora-ai/src/telemetry.rs": "5f05501ac234b05281bc951fd50374b3228765f50d93feecbbed350c6956d6b7"
+    },
+    "digest": "f5a38c2e317c9bdd39889f4bb3cb6d2ad538822eaf60c4fb4051a79a40af0246"
+  },
+  "summary": {
+    "tests_run": null,
+    "tests_passed": null,
+    "skipped": null,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Checking axvora-db v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-db)\n    Checking axvora-core v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-core)\n    Checking axvora-observability v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-observability)\n    Checking axvora-tenancy v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-tenancy)\n    Checking axvora-crypto v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-crypto)\n    Checking axvora-harness v0.1.0 (/Users/snow/dev/apps/web/axvora/tools/harness)\n    Checking axvora-ai v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-ai)\n    Checking axvora-notifications v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-notifications)\n    Checking axvora-integration v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-integration)\n    Checking axvora-auth v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-auth)\n    Checking axvora-transfer v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-transfer)\n    Checking axvora-api v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-api)\n    Checking axvora-communication v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-communication)\n    Checking axvora-storage v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-storage)\n    Checking axvora-host v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-host)\n    Checking axvora-audit v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-audit)\n    Checking axvora-query v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-query)\n    Checking axvora-jobs v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-jobs)\n    Checking axvora-messaging v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-messaging)\n    Checking axvora v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora)\n    Checking axvora-cli v0.1.0 (/Users/snow/dev/apps/web/axvora/apps/cli)\n    Checking axvora-flags v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-flags)\n    Checking axvora-i18n v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-i18n)\n    Checking axvora-calendar v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-calendar)\n    Checking example-modular-monolith v0.1.0 (/Users/snow/dev/apps/web/axvora/examples/modular-monolith)\n    Checking example-minimal v0.1.0 (/Users/snow/dev/apps/web/axvora/examples/minimal)\n    Checking axvora-service-catalog v0.1.0 (/Users/snow/dev/apps/web/axvora/services/catalog)\n    Checking example-contracts v0.1.0 (/Users/snow/dev/apps/web/axvora/examples/contracts)\n    Checking axvora-workflow v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-workflow)\n    Checking axvora-authz v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-authz)\n    Checking axvora-documents v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-documents)\n    Checking axvora-resilience v0.1.0 (/Users/snow/dev/apps/web/axvora/crates/axvora-resilience)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.71s"
+}

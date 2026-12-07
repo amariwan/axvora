@@ -1,0 +1,1798 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-06T10:27:57Z",
+  "entries": {
+    ".agents/policies/harness-policy.md": {
+      "path": ".agents/policies/harness-policy.md",
+      "sha256": "585bb2b158d1a2f79a0286bf803b4851f329f5ca6180af4ff69855973776cb46",
+      "size_bytes": 1493,
+      "line_count": 36,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "CONTRIBUTING.md": {
+      "path": "CONTRIBUTING.md",
+      "sha256": "1f729fea07b0225d14db5e32306651d3d24c363d4b034f035ff2343327eb7e68",
+      "size_bytes": 3541,
+      "line_count": 82,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "README.md": {
+      "path": "README.md",
+      "sha256": "53f5792e263361b332401cc0955419700f0353995cd3aa6256c21730d405f075",
+      "size_bytes": 14338,
+      "line_count": 256,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "ROADMAP.md": {
+      "path": "ROADMAP.md",
+      "sha256": "92045fbdb3800bd267d18ceeb97250d365af11bccfa41ae53847be0fc829d094",
+      "size_bytes": 2280,
+      "line_count": 49,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "SECURITY.md": {
+      "path": "SECURITY.md",
+      "sha256": "672a5f1a3357c4d4e7de0a86a19c5fd991f501cf1cbb184177c2ec2711ed052c",
+      "size_bytes": 3204,
+      "line_count": 82,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "apps/cli/src/extract.rs": {
+      "path": "apps/cli/src/extract.rs",
+      "sha256": "84e17688fac1b4507d359f3d33869687afaa1511d1313814f9a5a03ceb2c1659",
+      "size_bytes": 32536,
+      "line_count": 752,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "apps/cli/src/main.rs": {
+      "path": "apps/cli/src/main.rs",
+      "sha256": "e715a79735bd4655685a7ba03a91e3f5adc6c377da09fbece6a173b7428b7fd1",
+      "size_bytes": 89482,
+      "line_count": 2318,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "apps/cli/src/project.rs": {
+      "path": "apps/cli/src/project.rs",
+      "sha256": "58b3239c9eef85ea8aff3fd50393dc88f8aa48354f1887eb9cead0b2030c44d0",
+      "size_bytes": 9805,
+      "line_count": 204,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "apps/cli/tests/ai_status.rs": {
+      "path": "apps/cli/tests/ai_status.rs",
+      "sha256": "bc3e4e38f165202aba6e1c7e321a8b63b7e9812759b20c3dc627730cbe83663e",
+      "size_bytes": 2224,
+      "line_count": 76,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/a2a.rs": {
+      "path": "crates/axvora-ai/src/a2a.rs",
+      "sha256": "5de6383209847d9047c1db89ff55a995b2c647160f2e4c6eb349d3b0b1d1d6d5",
+      "size_bytes": 11775,
+      "line_count": 323,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/agents/mod.rs": {
+      "path": "crates/axvora-ai/src/agents/mod.rs",
+      "sha256": "ba2e55e0dedf05351929c6ff11c8cd321238bd7d23474454e034f074773eee7b",
+      "size_bytes": 30555,
+      "line_count": 780,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/capabilities.rs": {
+      "path": "crates/axvora-ai/src/capabilities.rs",
+      "sha256": "58454f381d69395d7439cf5e0b72ad404f4636c73a17cdea05cd63c8f19d617a",
+      "size_bytes": 29669,
+      "line_count": 970,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/embeddings.rs": {
+      "path": "crates/axvora-ai/src/embeddings.rs",
+      "sha256": "029aef7281bc2aa66441402ff8b66eedf75b9eb44715a05dbe6fa4f1fdff0d33",
+      "size_bytes": 3109,
+      "line_count": 105,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/evaluation.rs": {
+      "path": "crates/axvora-ai/src/evaluation.rs",
+      "sha256": "04bc58e2e2a2900b838ee56da1431ac730f99e6eed92082d3f59a5fc86a5e6b0",
+      "size_bytes": 13391,
+      "line_count": 341,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/gateway/mod.rs": {
+      "path": "crates/axvora-ai/src/gateway/mod.rs",
+      "sha256": "b3f7a5886c3e27c42efa7bc2856afbb25d553f7a45c3052b7492515bada8a591",
+      "size_bytes": 8771,
+      "line_count": 234,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/lib.rs": {
+      "path": "crates/axvora-ai/src/lib.rs",
+      "sha256": "bd9336a833408934b7c1abb24a82da3afe470d1524091576a37f3c16dada6cbf",
+      "size_bytes": 2603,
+      "line_count": 74,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/mcp.rs": {
+      "path": "crates/axvora-ai/src/mcp.rs",
+      "sha256": "3853029decbe45927abfcdd6e78de702b4376c4363d83bbaddc5b40e89207f7a",
+      "size_bytes": 8530,
+      "line_count": 226,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/memory/mod.rs": {
+      "path": "crates/axvora-ai/src/memory/mod.rs",
+      "sha256": "209ab02f41c53f6fdd4e748c3044a5233fad90a000ba0ffdba2c13fba559df40",
+      "size_bytes": 20341,
+      "line_count": 638,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/memory/postgres.rs": {
+      "path": "crates/axvora-ai/src/memory/postgres.rs",
+      "sha256": "555fd62951ffad9e82aed54dcbc2027b7548ec826b63a3cd20464ce17baf9fdd",
+      "size_bytes": 5647,
+      "line_count": 155,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/memory/sqlite.rs": {
+      "path": "crates/axvora-ai/src/memory/sqlite.rs",
+      "sha256": "78627c3daa8674945b75c31718ef6b8c9b01a12979335092fa036468acdd7e20",
+      "size_bytes": 5581,
+      "line_count": 155,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/model.rs": {
+      "path": "crates/axvora-ai/src/model.rs",
+      "sha256": "a0a86197cc63578ad3096081bef24336376e8dde683fb4ec1b92dab659fa02a6",
+      "size_bytes": 17591,
+      "line_count": 514,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/orchestration.rs": {
+      "path": "crates/axvora-ai/src/orchestration.rs",
+      "sha256": "a82323641cc1ed85ac24d1483bd2719749826f81d432fa9c2192c9ee87b48460",
+      "size_bytes": 23203,
+      "line_count": 617,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/prompts.rs": {
+      "path": "crates/axvora-ai/src/prompts.rs",
+      "sha256": "b0a8c7cf6378b2d30ef16452f0671ea87e7106fcdea2fa76a064428e8da2c5cc",
+      "size_bytes": 10500,
+      "line_count": 322,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/providers/genai_provider.rs": {
+      "path": "crates/axvora-ai/src/providers/genai_provider.rs",
+      "sha256": "c648bec25594352f7278a4e2ee5719a36d06d59367e226765b7a728ef1dbf0b2",
+      "size_bytes": 12824,
+      "line_count": 354,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/providers/mod.rs": {
+      "path": "crates/axvora-ai/src/providers/mod.rs",
+      "sha256": "7ad61019bb6c9969b20ed1177f81159c50795fe7c0835d98a69433c5233e9d11",
+      "size_bytes": 158,
+      "line_count": 5,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/registry.rs": {
+      "path": "crates/axvora-ai/src/registry.rs",
+      "sha256": "1dbf75ee8e725496cc2f06be50937f275c774af9e568368e29f13e286c518447",
+      "size_bytes": 3132,
+      "line_count": 91,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/retrieval.rs": {
+      "path": "crates/axvora-ai/src/retrieval.rs",
+      "sha256": "ba0b5a37af1da423a4f1c55abae865465b6945ccf465b607b8273b864ba625a5",
+      "size_bytes": 14410,
+      "line_count": 416,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/routing.rs": {
+      "path": "crates/axvora-ai/src/routing.rs",
+      "sha256": "628c8d857ff8547a4f910a42d7eab6c63d5ed57088ad672227556dfb411b6da2",
+      "size_bytes": 16789,
+      "line_count": 449,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/security.rs": {
+      "path": "crates/axvora-ai/src/security.rs",
+      "sha256": "09ef7f2320cf07ec074b7e3753615a61cf17e8cc4fd3ac172268ec59f73ae897",
+      "size_bytes": 2036,
+      "line_count": 56,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/structured.rs": {
+      "path": "crates/axvora-ai/src/structured.rs",
+      "sha256": "5aa4eb29f69ee9a75b52b3b2dbd2a365f8e177402929b1621b9e841a1d7d2121",
+      "size_bytes": 6720,
+      "line_count": 180,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/telemetry.rs": {
+      "path": "crates/axvora-ai/src/telemetry.rs",
+      "sha256": "1cd6a5243482da8999021f7da59df745ec8d7b2ac270a691122a9b5d90ce2b4d",
+      "size_bytes": 19639,
+      "line_count": 562,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/testing.rs": {
+      "path": "crates/axvora-ai/src/testing.rs",
+      "sha256": "3c5a8c8f294a332d576aa8a2905dd2eaef58f8542b6fcf30de70e84febd274b8",
+      "size_bytes": 2045,
+      "line_count": 83,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/tools/mod.rs": {
+      "path": "crates/axvora-ai/src/tools/mod.rs",
+      "sha256": "2aada4c53b9d43ba435c1dc5855f7714ded2be590e6def22e6c2be97e9063137",
+      "size_bytes": 32111,
+      "line_count": 936,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/vector.rs": {
+      "path": "crates/axvora-ai/src/vector.rs",
+      "sha256": "2c3fa5dd53dc6159ba27077ae82fc7bf6649e30a6108090ac453b281b5cbd82b",
+      "size_bytes": 13018,
+      "line_count": 387,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/src/workflows.rs": {
+      "path": "crates/axvora-ai/src/workflows.rs",
+      "sha256": "ac4338de9e7ba99e7b778ceaf20f6687c6c1d2411e5cbb911ef9280d46115f0d",
+      "size_bytes": 13247,
+      "line_count": 374,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/tests/agent_budgets.rs": {
+      "path": "crates/axvora-ai/tests/agent_budgets.rs",
+      "sha256": "347f1e594ca2211e22b1db843c37c70b46d3f8040121c79c0f992903594a4e81",
+      "size_bytes": 19460,
+      "line_count": 572,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/tests/ai_workflows.rs": {
+      "path": "crates/axvora-ai/tests/ai_workflows.rs",
+      "sha256": "2de3e61e43ed4b751b6cfa441d94230eedbf656c29fb68f358e8fd70093b0092",
+      "size_bytes": 6150,
+      "line_count": 179,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/tests/capabilities.rs": {
+      "path": "crates/axvora-ai/tests/capabilities.rs",
+      "sha256": "3cc9601cb3c9119018f2fac92ad57d32728cfbac80d3dda49068eccb81907c54",
+      "size_bytes": 15113,
+      "line_count": 464,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/tests/contracts.rs": {
+      "path": "crates/axvora-ai/tests/contracts.rs",
+      "sha256": "4d7d088bb163ac0430e15839d00fdfc75c443865c097a9597b3c420a78c03150",
+      "size_bytes": 10295,
+      "line_count": 308,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/tests/deterministic_evaluation.rs": {
+      "path": "crates/axvora-ai/tests/deterministic_evaluation.rs",
+      "sha256": "55d238c4a3f60c977e87b377a386f7a1a3bb9884ad5562c94add40ca46f2ac2a",
+      "size_bytes": 4158,
+      "line_count": 109,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/tests/mcp_conformance.rs": {
+      "path": "crates/axvora-ai/tests/mcp_conformance.rs",
+      "sha256": "cc53dc897cd1ae3692ff7a9ed217bec01eb08bbbb0e2d9cd4eeeb370a302ce5e",
+      "size_bytes": 2058,
+      "line_count": 64,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/tests/memory_isolation.rs": {
+      "path": "crates/axvora-ai/tests/memory_isolation.rs",
+      "sha256": "83f76a00e8b4d4dc3e841a60e2bfebd25228c7f881e655bb1e408d94967db6a6",
+      "size_bytes": 5066,
+      "line_count": 159,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/tests/memory_privacy.rs": {
+      "path": "crates/axvora-ai/tests/memory_privacy.rs",
+      "sha256": "70ecd017777433677e1c770cac3b34537c7e97d3ed84510ec3c438c2e46abb0a",
+      "size_bytes": 4914,
+      "line_count": 160,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/tests/multi_agent.rs": {
+      "path": "crates/axvora-ai/tests/multi_agent.rs",
+      "sha256": "6d31533e78eee64b346d6f708f9be640e41b3515fd519175d465396a89a0d20d",
+      "size_bytes": 14390,
+      "line_count": 449,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/tests/protocol_conformance.rs": {
+      "path": "crates/axvora-ai/tests/protocol_conformance.rs",
+      "sha256": "88e067001779a434236dbee950a34c620906e175fb40206b5152e5efa27dabe9",
+      "size_bytes": 1020,
+      "line_count": 28,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/tests/provider_conformance.rs": {
+      "path": "crates/axvora-ai/tests/provider_conformance.rs",
+      "sha256": "9e80ea2631fb3d38e443f586e0590d838aabd2689aa6b7a10596ed27d6e035c4",
+      "size_bytes": 14066,
+      "line_count": 383,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/tests/retrieval_authorization.rs": {
+      "path": "crates/axvora-ai/tests/retrieval_authorization.rs",
+      "sha256": "5b252df031ac672672e9fcb678e662331d3ca946676286f5bd84e9e568e8d8e5",
+      "size_bytes": 13227,
+      "line_count": 410,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/tests/structured_output.rs": {
+      "path": "crates/axvora-ai/tests/structured_output.rs",
+      "sha256": "909edf358f56bf4da911e7b87f9a84185f9e17d02d585e11847b0e4669cf3b8c",
+      "size_bytes": 9682,
+      "line_count": 313,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-ai/tests/tool_authorization.rs": {
+      "path": "crates/axvora-ai/tests/tool_authorization.rs",
+      "sha256": "b80312068689ee64e8f885eb92904deac541dcb3c13677918e49bbbf8095b188",
+      "size_bytes": 8210,
+      "line_count": 252,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-api/src/etag.rs": {
+      "path": "crates/axvora-api/src/etag.rs",
+      "sha256": "ac933746636d6df758d42b10d07220bbe31a5e09d1bae7ce878da56d4dde0a29",
+      "size_bytes": 11465,
+      "line_count": 365,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-api/src/idempotency.rs": {
+      "path": "crates/axvora-api/src/idempotency.rs",
+      "sha256": "dcfaa321f04a073fc1a56aef689c5f30ba0e5f05bb7e9b8b00d00724e07a729b",
+      "size_bytes": 15975,
+      "line_count": 475,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-api/src/lib.rs": {
+      "path": "crates/axvora-api/src/lib.rs",
+      "sha256": "63433ddea0ca855b49a793e5bf7af7d464c4e411475e6dc96db676743f42378a",
+      "size_bytes": 12161,
+      "line_count": 382,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-audit/src/lib.rs": {
+      "path": "crates/axvora-audit/src/lib.rs",
+      "sha256": "723e2173a9235fc4179c349ab447e4236cbc2627b2df731a4ec05f77a30914c5",
+      "size_bytes": 16894,
+      "line_count": 540,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-audit/src/sql.rs": {
+      "path": "crates/axvora-audit/src/sql.rs",
+      "sha256": "5f6cdcefd75744c3783725ee1f4aba4aa24da63bc0536d4c16d77325273914ae",
+      "size_bytes": 24821,
+      "line_count": 602,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-audit/tests/tenant_audit_store.rs": {
+      "path": "crates/axvora-audit/tests/tenant_audit_store.rs",
+      "sha256": "1c327e50c098c3be2db5acf450720f34566ae6179d1c74b145ed3eb0a7040b97",
+      "size_bytes": 16953,
+      "line_count": 480,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-auth/src/http.rs": {
+      "path": "crates/axvora-auth/src/http.rs",
+      "sha256": "3fac8f6fc1721f7282960e816289109840d682bcb73b7250f3af7075a780a47c",
+      "size_bytes": 27755,
+      "line_count": 727,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-auth/src/keycloak.rs": {
+      "path": "crates/axvora-auth/src/keycloak.rs",
+      "sha256": "f1dcd474aee31f2e0804a4ced397ac547005bbc7908a0f061c7fd41d772a5958",
+      "size_bytes": 14734,
+      "line_count": 394,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-auth/src/ldap.rs": {
+      "path": "crates/axvora-auth/src/ldap.rs",
+      "sha256": "d6043801cd66169da5548fe82984ac9af0d177abc6a860f42d2582f8cb8200c1",
+      "size_bytes": 45033,
+      "line_count": 1269,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-auth/src/lib.rs": {
+      "path": "crates/axvora-auth/src/lib.rs",
+      "sha256": "5b9ea1003f2d4abab693af9c7ea1c8cb6ed77a7401ec4e43da230f7fc40e9f6f",
+      "size_bytes": 18505,
+      "line_count": 561,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-auth/src/oauth2.rs": {
+      "path": "crates/axvora-auth/src/oauth2.rs",
+      "sha256": "43312f5a49ad49c3cd2df1e04bce2b81891521c5d9f13fdfb0537003a8c10aa2",
+      "size_bytes": 29316,
+      "line_count": 825,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-auth/src/oidc.rs": {
+      "path": "crates/axvora-auth/src/oidc.rs",
+      "sha256": "329714175621f44d2f0cd0054ef720461cc4d53677e890fa01d1466605f5c213",
+      "size_bytes": 24428,
+      "line_count": 679,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-auth/tests/oidc_jwks.rs": {
+      "path": "crates/axvora-auth/tests/oidc_jwks.rs",
+      "sha256": "f63c62b9fa2ff5871f96626435c23d699ccf4bdcb205e019e0ebf30d78f6ae58",
+      "size_bytes": 1258,
+      "line_count": 41,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-authz/src/lib.rs": {
+      "path": "crates/axvora-authz/src/lib.rs",
+      "sha256": "a9584631e8822336026d07c7070cf3452b742f380d703fb12578057aeecc2d39",
+      "size_bytes": 23685,
+      "line_count": 757,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-calendar/src/lib.rs": {
+      "path": "crates/axvora-calendar/src/lib.rs",
+      "sha256": "81c2036adc5d7851b422205adef063d5409a25bb81daea2168305617aa1f8a07",
+      "size_bytes": 12418,
+      "line_count": 377,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-communication/src/http.rs": {
+      "path": "crates/axvora-communication/src/http.rs",
+      "sha256": "44d030717ac18a811bfbeb75fd0758dd9a2f2ef261d2618c3d9c5db6649d77e6",
+      "size_bytes": 30575,
+      "line_count": 843,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-communication/src/in_process.rs": {
+      "path": "crates/axvora-communication/src/in_process.rs",
+      "sha256": "a5ff3e573e0d782895ed9e32d67bfbd6529790250eba7653a03462793c1cec97",
+      "size_bytes": 16618,
+      "line_count": 487,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-communication/src/lib.rs": {
+      "path": "crates/axvora-communication/src/lib.rs",
+      "sha256": "ed4209db5740fac94a84130d39a6644baaa4a00b1a5a98e1a6228cadd13cd30b",
+      "size_bytes": 16250,
+      "line_count": 486,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-core/src/lib.rs": {
+      "path": "crates/axvora-core/src/lib.rs",
+      "sha256": "4f9c30f75fd4912fb49e587297db978f542cc06980797d7889fb2596487d4583",
+      "size_bytes": 5604,
+      "line_count": 189,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-crypto/src/envelope.rs": {
+      "path": "crates/axvora-crypto/src/envelope.rs",
+      "sha256": "e5ed9ff1da2004bf4567098a760a720b5b64be259f29e23badec32d215791c21",
+      "size_bytes": 26742,
+      "line_count": 770,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-crypto/src/key_reference_store.rs": {
+      "path": "crates/axvora-crypto/src/key_reference_store.rs",
+      "sha256": "812f14937d677f3444db747012e296fc8b95d80a6f6fd582ec59def11d9c6c31",
+      "size_bytes": 34111,
+      "line_count": 997,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-crypto/src/lib.rs": {
+      "path": "crates/axvora-crypto/src/lib.rs",
+      "sha256": "849336e545da8b7d56c3c3e6395c18dc1e1a37801d88adabd08557ea2eca3126",
+      "size_bytes": 44714,
+      "line_count": 1328,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-crypto/src/migration.rs": {
+      "path": "crates/axvora-crypto/src/migration.rs",
+      "sha256": "4a3bc34fd8f9fb3eac30dc204bec142a3560cd64598f27957d26db78aa157fc3",
+      "size_bytes": 25019,
+      "line_count": 743,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-crypto/src/ml_dsa.rs": {
+      "path": "crates/axvora-crypto/src/ml_dsa.rs",
+      "sha256": "05ed2865de723be7f0caf1e44dac4e0fc43bdb4cc946ae91cb88f5d8023b3945",
+      "size_bytes": 8659,
+      "line_count": 243,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-crypto/src/openbao_transit.rs": {
+      "path": "crates/axvora-crypto/src/openbao_transit.rs",
+      "sha256": "1982ea2da8e99b9322f307454f3f1b282de5631dcf3d1765d53da7ee96679f4d",
+      "size_bytes": 21174,
+      "line_count": 552,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-crypto/src/rustls_aws_lc.rs": {
+      "path": "crates/axvora-crypto/src/rustls_aws_lc.rs",
+      "sha256": "a09501e4912fe29f5265ec3fec338ccccea96a5f6c27c2801a250a4f069a9310",
+      "size_bytes": 28350,
+      "line_count": 701,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-crypto/tests/key_reference_store.rs": {
+      "path": "crates/axvora-crypto/tests/key_reference_store.rs",
+      "sha256": "81d4ed6d0827cc54ff4df30529698242ffc308a5ec115ea56c718c04f9960d2c",
+      "size_bytes": 16133,
+      "line_count": 458,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-crypto/tests/migration_resume.rs": {
+      "path": "crates/axvora-crypto/tests/migration_resume.rs",
+      "sha256": "9e0fa9cf5b13b87e919eb07fa826bd1d217c1afa5741be624310c5e7a9fa0567",
+      "size_bytes": 7372,
+      "line_count": 228,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-crypto/tests/ml_dsa_signatures.rs": {
+      "path": "crates/axvora-crypto/tests/ml_dsa_signatures.rs",
+      "sha256": "cfb0720361bb0f2df52d66b22ff528fe89b148299705336865557d364ba0145a",
+      "size_bytes": 2104,
+      "line_count": 59,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-crypto/tests/openbao_live.rs": {
+      "path": "crates/axvora-crypto/tests/openbao_live.rs",
+      "sha256": "5b35f1822492e76892cc65be2f0df7b0bd2210cf5d71ec843117ba22a85e043a",
+      "size_bytes": 11522,
+      "line_count": 304,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-db/src/lib.rs": {
+      "path": "crates/axvora-db/src/lib.rs",
+      "sha256": "836b3ff71a2f7dcda776c36d1879a7cc25e8423a137dee2b656743f5d4f32fe6",
+      "size_bytes": 22174,
+      "line_count": 682,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-db/src/migrations.rs": {
+      "path": "crates/axvora-db/src/migrations.rs",
+      "sha256": "83ab7a65c1b9e8ac793e252858bac6f9e9392b72110ea7ac6557df0f758c2aa3",
+      "size_bytes": 8849,
+      "line_count": 270,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-db/src/mysql.rs": {
+      "path": "crates/axvora-db/src/mysql.rs",
+      "sha256": "2f8d88c5abf87da023cfeff1ebcd05c6eb5491818e1a0e00176a7789c8639ebe",
+      "size_bytes": 7805,
+      "line_count": 240,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-db/src/postgres.rs": {
+      "path": "crates/axvora-db/src/postgres.rs",
+      "sha256": "9447f8817b99753b102e4ab9bf13ee225aa6ea705cb30b8f3f450d14c0fb26bf",
+      "size_bytes": 6994,
+      "line_count": 213,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-db/src/sqlite.rs": {
+      "path": "crates/axvora-db/src/sqlite.rs",
+      "sha256": "1d4ec150f30b1e848e093f1a91d5e86e4993d85fc37512a2f6c6fb618b36c7ff",
+      "size_bytes": 12951,
+      "line_count": 398,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-db/src/transaction.rs": {
+      "path": "crates/axvora-db/src/transaction.rs",
+      "sha256": "4df72cf24d3aef1e5e4024f673a4bf8a2d9531fa1f4311b76c88ba0fb79dbc33",
+      "size_bytes": 7100,
+      "line_count": 206,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-db/tests/common/mod.rs": {
+      "path": "crates/axvora-db/tests/common/mod.rs",
+      "sha256": "2f4e71cb0042cc9e163ade78647d7f15746bd8d4a36bb72b0f8de58a87328a79",
+      "size_bytes": 1165,
+      "line_count": 45,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-db/tests/migrations.rs": {
+      "path": "crates/axvora-db/tests/migrations.rs",
+      "sha256": "a39aa8aad6ce25500079a2a7e72e1bfea223f51dc1b858f592930b25015e9fa2",
+      "size_bytes": 9710,
+      "line_count": 273,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-db/tests/relational.rs": {
+      "path": "crates/axvora-db/tests/relational.rs",
+      "sha256": "a1fc8f552e8a22f599013f02c69fd9dd4cf3abc4606e168e7a57d62af9aaa705",
+      "size_bytes": 3861,
+      "line_count": 100,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-db/tests/sqlite.rs": {
+      "path": "crates/axvora-db/tests/sqlite.rs",
+      "sha256": "febea7ad3edf2b082e45e456bb5ed25ebbb1f86f272c5b534fe2110f3a39e672",
+      "size_bytes": 11234,
+      "line_count": 325,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-documents/src/lib.rs": {
+      "path": "crates/axvora-documents/src/lib.rs",
+      "sha256": "6082e535b17e30e21df9e98ff430351021ab0f3e79b1056ffea9c3a0d3db1ea8",
+      "size_bytes": 16391,
+      "line_count": 484,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-flags/src/lib.rs": {
+      "path": "crates/axvora-flags/src/lib.rs",
+      "sha256": "085d24d6fb82b2a0399ee01c613f10d095a357675f3c5f06c6d8a41315be828b",
+      "size_bytes": 11736,
+      "line_count": 367,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-host/src/ai_config.rs": {
+      "path": "crates/axvora-host/src/ai_config.rs",
+      "sha256": "b78573c504ac41ea75889e4b6c85b125cb9b7d40c17502c7c02f824058caf79d",
+      "size_bytes": 23040,
+      "line_count": 698,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-host/src/configuration.rs": {
+      "path": "crates/axvora-host/src/configuration.rs",
+      "sha256": "0123279243b91198f5c80c06babb2f691a886d01e5f91a0134cd3dd5be1178d9",
+      "size_bytes": 32704,
+      "line_count": 820,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-host/src/cookies.rs": {
+      "path": "crates/axvora-host/src/cookies.rs",
+      "sha256": "3eb04c1e3eb437e2c7243efa8c37eefd8c672849ea181300adbf08ff873df6b8",
+      "size_bytes": 742,
+      "line_count": 23,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-host/src/csrf.rs": {
+      "path": "crates/axvora-host/src/csrf.rs",
+      "sha256": "f3b167f75d46d3cad34ca0d90678d3f917b990c4704e6e97eed59789f5d0dc20",
+      "size_bytes": 7467,
+      "line_count": 223,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-host/src/lib.rs": {
+      "path": "crates/axvora-host/src/lib.rs",
+      "sha256": "3cd51f63ddd96b462c342b6e3f9e2becfb383d29f67ba7e68aaa6d3b9db9b71e",
+      "size_bytes": 73360,
+      "line_count": 2050,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-host/src/security.rs": {
+      "path": "crates/axvora-host/src/security.rs",
+      "sha256": "aaec32ad504a06c163d9d6bc747d9f8872151ce6587834b4bdcbfb5aeeece014",
+      "size_bytes": 15671,
+      "line_count": 449,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-host/src/session.rs": {
+      "path": "crates/axvora-host/src/session.rs",
+      "sha256": "6c417d07f41fb07dc6a51e9fcebbff150eea4a6f691b3cb04cfacb01ee5d3ee7",
+      "size_bytes": 12100,
+      "line_count": 377,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-host/tests/ai_configuration.rs": {
+      "path": "crates/axvora-host/tests/ai_configuration.rs",
+      "sha256": "256962c080b213b1f2baaf733add2d1689ab45306d910d038710705e4a537151",
+      "size_bytes": 3898,
+      "line_count": 143,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-host/tests/session_cookie.rs": {
+      "path": "crates/axvora-host/tests/session_cookie.rs",
+      "sha256": "0eb04d5d5ef7abc6029a9caf0ff347a5cf2eaefa3f6d88827647e6c37a979917",
+      "size_bytes": 10143,
+      "line_count": 348,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-i18n/src/lib.rs": {
+      "path": "crates/axvora-i18n/src/lib.rs",
+      "sha256": "0ad7ae53d3fb206b9e75ff9b9d0825edaf4ef25deaddfccedc6744e9241d7b73",
+      "size_bytes": 19119,
+      "line_count": 551,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-integration/src/lib.rs": {
+      "path": "crates/axvora-integration/src/lib.rs",
+      "sha256": "1a9c816c0cd100b642fe43e2b45db0cd67e82c0343117db2d88622240cb73ee5",
+      "size_bytes": 12681,
+      "line_count": 386,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-integration/src/sigv4.rs": {
+      "path": "crates/axvora-integration/src/sigv4.rs",
+      "sha256": "f558c3f62fca502a438ba699884aab20047dbcbddc5a5d5490c92e1ed14ca236",
+      "size_bytes": 12929,
+      "line_count": 381,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-jobs/src/lib.rs": {
+      "path": "crates/axvora-jobs/src/lib.rs",
+      "sha256": "ea9b56b93ee3288f5c527d57c95696e1c8688a5b319ae9bb6008f50294d350ff",
+      "size_bytes": 38507,
+      "line_count": 1134,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-jobs/src/sql.rs": {
+      "path": "crates/axvora-jobs/src/sql.rs",
+      "sha256": "2754ab8cafcbdf1b2dc3f7a802ed08f85fc1b4a3fe55d09f97ec302b37d117ed",
+      "size_bytes": 50724,
+      "line_count": 1164,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-messaging/src/lib.rs": {
+      "path": "crates/axvora-messaging/src/lib.rs",
+      "sha256": "d464a22c89b83e59a4a073013f3f600f5a0a85658191eaec390f5b10f7db6552",
+      "size_bytes": 31655,
+      "line_count": 956,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-messaging/src/redis_streams.rs": {
+      "path": "crates/axvora-messaging/src/redis_streams.rs",
+      "sha256": "e66cc8ed3ad7b900858ff072d706cdea3d5d82bad340d5e2d4ba2b621b9460fc",
+      "size_bytes": 13666,
+      "line_count": 370,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-messaging/src/sql.rs": {
+      "path": "crates/axvora-messaging/src/sql.rs",
+      "sha256": "6b4827030fa9abfa3f4f507d3506f02b325c692b9cc60c6f40717057c7287d0e",
+      "size_bytes": 45909,
+      "line_count": 1153,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-notifications/src/lib.rs": {
+      "path": "crates/axvora-notifications/src/lib.rs",
+      "sha256": "65defd408add104bee545824160ce32399b1e6c7469a8808a5f8a17dc3946a2d",
+      "size_bytes": 13840,
+      "line_count": 445,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-notifications/src/smtp.rs": {
+      "path": "crates/axvora-notifications/src/smtp.rs",
+      "sha256": "92a2a529e42946d68d9f3f79748677f6f9a299e119de10650ac8466b3c167b2a",
+      "size_bytes": 14656,
+      "line_count": 456,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-observability/src/lib.rs": {
+      "path": "crates/axvora-observability/src/lib.rs",
+      "sha256": "c5e20b04e04039a1a1fa1413be89b1a9fe60fd7c88387d31b094b2922ff9af73",
+      "size_bytes": 16832,
+      "line_count": 560,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-observability/src/logging.rs": {
+      "path": "crates/axvora-observability/src/logging.rs",
+      "sha256": "b5815d7394aac91b15a6b732d8dff3da5377f9d9e1785481eba071c9f5b4011f",
+      "size_bytes": 9476,
+      "line_count": 294,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-observability/src/otlp.rs": {
+      "path": "crates/axvora-observability/src/otlp.rs",
+      "sha256": "ead520384e7e1a45bb1026ffd174a140ea05dee34818d4b5efe88092ca39c65d",
+      "size_bytes": 30238,
+      "line_count": 885,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-query/src/lib.rs": {
+      "path": "crates/axvora-query/src/lib.rs",
+      "sha256": "19944febff7a470c3e4fa0ef0dd9476f98a8c60243016b377fa76c93cad84bfc",
+      "size_bytes": 25167,
+      "line_count": 824,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-resilience/src/lib.rs": {
+      "path": "crates/axvora-resilience/src/lib.rs",
+      "sha256": "e1cd4b1d66b36a9f321a105022774d8447f5359e9879adfbbda0abef03cc6fc2",
+      "size_bytes": 17234,
+      "line_count": 554,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-storage/src/azure.rs": {
+      "path": "crates/axvora-storage/src/azure.rs",
+      "sha256": "d04c88a6ef674b14cf9a8f6b73873884fab65ea6e5a588364f3011800d14b017",
+      "size_bytes": 29553,
+      "line_count": 820,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-storage/src/lib.rs": {
+      "path": "crates/axvora-storage/src/lib.rs",
+      "sha256": "baed6de83ab6f161c33c5e750c8de0ee956778082e3dadba154f4389bd9518fd",
+      "size_bytes": 17928,
+      "line_count": 513,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-storage/src/s3.rs": {
+      "path": "crates/axvora-storage/src/s3.rs",
+      "sha256": "ed449c423214c22731ccc7e7d2d26dff00d93cdf479e42ebd3e3267c32460505",
+      "size_bytes": 18735,
+      "line_count": 550,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-storage/tests/azure_mock.rs": {
+      "path": "crates/axvora-storage/tests/azure_mock.rs",
+      "sha256": "6fb05c9774c6516114ff03cbf21c6a6575e8e305448683e0c8c57df9dcff06de",
+      "size_bytes": 14748,
+      "line_count": 396,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-storage/tests/s3_mock.rs": {
+      "path": "crates/axvora-storage/tests/s3_mock.rs",
+      "sha256": "ee571ffe61606d1e6d21fd70f00595733851d63836662d6341315f4acf14a9ad",
+      "size_bytes": 12048,
+      "line_count": 310,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-tenancy/src/lib.rs": {
+      "path": "crates/axvora-tenancy/src/lib.rs",
+      "sha256": "f8a0e831e49ea652ee69a675786778cf5d620048a02165d964df2d4cc8d32935",
+      "size_bytes": 8366,
+      "line_count": 304,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-transfer/src/lib.rs": {
+      "path": "crates/axvora-transfer/src/lib.rs",
+      "sha256": "6b969550ad3427f9ccbeab9392e5e0660d842cbc1cf2af482b419eb8f4404e89",
+      "size_bytes": 35886,
+      "line_count": 1021,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora-workflow/src/lib.rs": {
+      "path": "crates/axvora-workflow/src/lib.rs",
+      "sha256": "16ec4aa9285fdfbb64162ca0a42e78ea663fcb2f1b38c3208092f75d1323297d",
+      "size_bytes": 10363,
+      "line_count": 333,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "crates/axvora/src/lib.rs": {
+      "path": "crates/axvora/src/lib.rs",
+      "sha256": "31b978d4522a3c4f8c485cb52db4b09d9b7c5c3e98143e288b3d1bfef1987aab",
+      "size_bytes": 2623,
+      "line_count": 78,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/adr/0001-framework-foundation.md": {
+      "path": "docs/adr/0001-framework-foundation.md",
+      "sha256": "6a04889b59e18bc5e4954a9c70e7d7d38cd466275a73326ecc9c87e82a84540d",
+      "size_bytes": 2084,
+      "line_count": 29,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/adr/0002-database-provider-foundation.md": {
+      "path": "docs/adr/0002-database-provider-foundation.md",
+      "sha256": "96a684306c38570e2c595fd601670fe3440045227d140c2574977e01a8054d77",
+      "size_bytes": 3817,
+      "line_count": 31,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/adr/0003-application-configuration.md": {
+      "path": "docs/adr/0003-application-configuration.md",
+      "sha256": "abd06d2c6e102f885476d93b9406f5914354b69a5b76910bd627fc92842f7ae0",
+      "size_bytes": 1858,
+      "line_count": 19,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/adr/0004-capability-crates.md": {
+      "path": "docs/adr/0004-capability-crates.md",
+      "sha256": "4949eb82c1d6069fb4e504f5648506f82d36c0ba80780cc1b0266897febf8f71",
+      "size_bytes": 1728,
+      "line_count": 37,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/adr/0005-http-security-guard.md": {
+      "path": "docs/adr/0005-http-security-guard.md",
+      "sha256": "b6c214f3de08d6df3f8d46faf9b989c61de8b6dbd3938106071113783d3e3038",
+      "size_bytes": 1711,
+      "line_count": 38,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/adr/0006-transaction-lifecycle-contract.md": {
+      "path": "docs/adr/0006-transaction-lifecycle-contract.md",
+      "sha256": "af9367b68bd4abc170e956fe9dc7588b134b0e118b2925561aab9b48bad17a17",
+      "size_bytes": 2751,
+      "line_count": 30,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/adr/0007-dependency-security-msrv.md": {
+      "path": "docs/adr/0007-dependency-security-msrv.md",
+      "sha256": "6fd4fb8d99904a3d5944f5ecd753c0427096607268aebf5e2b9aa5323e3dfd01",
+      "size_bytes": 2022,
+      "line_count": 43,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/adr/0008-jiff-date-time.md": {
+      "path": "docs/adr/0008-jiff-date-time.md",
+      "sha256": "09a8f0a8c13c76f5ed7da964707016ce7afaad0fc1a641856f0358504f86ab68",
+      "size_bytes": 1785,
+      "line_count": 39,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/adr/0009-safe-service-removal.md": {
+      "path": "docs/adr/0009-safe-service-removal.md",
+      "sha256": "6cd663ecc63cc1a26abf865272661f3a9d903d75dfacb3d9753d0fc7f90e9103",
+      "size_bytes": 2056,
+      "line_count": 45,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/adr/0010-ai-capability-boundary.md": {
+      "path": "docs/adr/0010-ai-capability-boundary.md",
+      "sha256": "377960c3d138120b590efddb621af5d1e5cae309923a19d6ff746913fcad3278",
+      "size_bytes": 3306,
+      "line_count": 65,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/adr/0011-supported-service-extraction.md": {
+      "path": "docs/adr/0011-supported-service-extraction.md",
+      "sha256": "bf5b12aef95a5531248323a959ad1fd22dc3fffc043717908bfae6f2a8e4cdc5",
+      "size_bytes": 2980,
+      "line_count": 59,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/adr/0012-typed-service-communication.md": {
+      "path": "docs/adr/0012-typed-service-communication.md",
+      "sha256": "65d86ef96ffa49876043856c675e2468393ab03087e8283b9afdd49c2e872e69",
+      "size_bytes": 2599,
+      "line_count": 53,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/adr/0013-openbao-transit-provider.md": {
+      "path": "docs/adr/0013-openbao-transit-provider.md",
+      "sha256": "6ff840c86be2c99c9bcb08d5c44d3a11a73c767aab7e4edaddcdaeefa18f8dc6",
+      "size_bytes": 2246,
+      "line_count": 43,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/adr/0014-durable-key-reference-store.md": {
+      "path": "docs/adr/0014-durable-key-reference-store.md",
+      "sha256": "b30a913fcc5975ec32fa1aa287381f91ee12b09b382e94e1b62c539b7b560dbb",
+      "size_bytes": 2663,
+      "line_count": 56,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/adr/0015-durable-tenant-audit-store.md": {
+      "path": "docs/adr/0015-durable-tenant-audit-store.md",
+      "sha256": "1b3d0fcd7292672c0217eff36f518b3f1a4cc3b5a0f14f9f75f3d3e61cbf7f46",
+      "size_bytes": 2787,
+      "line_count": 55,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/a2a.md": {
+      "path": "docs/ai/a2a.md",
+      "sha256": "5e2af66f55eec1dd7b9fb567c827e166d0f9ae7dc395ce8f2890f730903245e2",
+      "size_bytes": 2714,
+      "line_count": 52,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/agents.md": {
+      "path": "docs/ai/agents.md",
+      "sha256": "27ff29049f910f53b3a036c7f07b089640740ef133b9d574338d56c1a3ce9f96",
+      "size_bytes": 4353,
+      "line_count": 72,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/architecture.md": {
+      "path": "docs/ai/architecture.md",
+      "sha256": "0ba2682cdfd9806cb74b0e5619a9c1f2229f9aa89bf1951e604881cca1e1c3be",
+      "size_bytes": 3538,
+      "line_count": 65,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/cli.md": {
+      "path": "docs/ai/cli.md",
+      "sha256": "0b8eae930e1b2ca894ea210c3a94053875001cf696d70897626e9a9e6da804db",
+      "size_bytes": 1101,
+      "line_count": 22,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/compatibility-matrix.md": {
+      "path": "docs/ai/compatibility-matrix.md",
+      "sha256": "52f84b3c5e9de9a983722ea49fe5ff8aab4f1cfb009bdc8935b46e4ddf99753a",
+      "size_bytes": 10319,
+      "line_count": 83,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/configuration.md": {
+      "path": "docs/ai/configuration.md",
+      "sha256": "96d3a08deb43d471e37c82c04b0bb08230ce4bc127f3f45e0c38d57907dba91e",
+      "size_bytes": 2011,
+      "line_count": 55,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/embeddings.md": {
+      "path": "docs/ai/embeddings.md",
+      "sha256": "65dc4d7a5e625b87f2d5ec170e946a0b35aeead122064a63fe2390ee97b1d36e",
+      "size_bytes": 1393,
+      "line_count": 23,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/evaluation.md": {
+      "path": "docs/ai/evaluation.md",
+      "sha256": "e55ae2ac1b2599c7e79456a08b0efefa5cc856b485001ae09390da1baad4cc1c",
+      "size_bytes": 1196,
+      "line_count": 21,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/integration.md": {
+      "path": "docs/ai/integration.md",
+      "sha256": "389d90f7a28c476200d653ba2726a2fb48d8db1d8706ae342f655f1aa1a19797",
+      "size_bytes": 2059,
+      "line_count": 50,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/mcp.md": {
+      "path": "docs/ai/mcp.md",
+      "sha256": "465f69e3a90b81d9923a70ccde39a0e71838d05833b63508f843d05d696c663f",
+      "size_bytes": 2426,
+      "line_count": 46,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/memory.md": {
+      "path": "docs/ai/memory.md",
+      "sha256": "ca3dc5cffd8d8bfa292ca367153cb1171279765bff9c71abc0bdd108247f09d7",
+      "size_bytes": 3961,
+      "line_count": 61,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/model-routing.md": {
+      "path": "docs/ai/model-routing.md",
+      "sha256": "dad4bd59b3f31e49f9abdc97e1a2dbf6ee8e494a09322aa9f4658df6b5ba2e65",
+      "size_bytes": 1920,
+      "line_count": 33,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/observability.md": {
+      "path": "docs/ai/observability.md",
+      "sha256": "db2e50d593cf0ff057c826561b9dc46647abec6958087b41b9f97ac9f66046fb",
+      "size_bytes": 2236,
+      "line_count": 35,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/privacy.md": {
+      "path": "docs/ai/privacy.md",
+      "sha256": "685454ab2f95f66517ef8f9886cc586a54b415a77851d85de146251bbc451a2a",
+      "size_bytes": 1848,
+      "line_count": 32,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/prompts.md": {
+      "path": "docs/ai/prompts.md",
+      "sha256": "90f2ce9b4639b09cbd4f238948105966df1f32606c51bc669ce4fbefbeb49165",
+      "size_bytes": 1014,
+      "line_count": 18,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/providers.md": {
+      "path": "docs/ai/providers.md",
+      "sha256": "ef13cc2897a37cd760c999706e98b3e079fd40e8e0772226d691aeca244f8d34",
+      "size_bytes": 3933,
+      "line_count": 74,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/rag.md": {
+      "path": "docs/ai/rag.md",
+      "sha256": "aec89de2a964268b61f12e12d11447d877954b436e37bcbea92107bd493b4c57",
+      "size_bytes": 1986,
+      "line_count": 33,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/security.md": {
+      "path": "docs/ai/security.md",
+      "sha256": "0b8f449c103a9ad4835aa2d525da0b69a11f1984f28097a6c16e3bc197dde547",
+      "size_bytes": 1653,
+      "line_count": 28,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/structured-output.md": {
+      "path": "docs/ai/structured-output.md",
+      "sha256": "aa09413e15dce387f1e01c274e007dcba37dd94d9307bc9642ba2a66414e8cb9",
+      "size_bytes": 1084,
+      "line_count": 19,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/tools.md": {
+      "path": "docs/ai/tools.md",
+      "sha256": "39ba03ecb93e9d69d64ac9947ea776565101ab507cb34a2bcb07172781fbdaff",
+      "size_bytes": 2744,
+      "line_count": 48,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/ai/workflows.md": {
+      "path": "docs/ai/workflows.md",
+      "sha256": "4273f5b1826d31b6246d36a420e61c9cde5d808a5c6be2d0a657e51d46e6b089",
+      "size_bytes": 2872,
+      "line_count": 53,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/architecture/apyra-parity.md": {
+      "path": "docs/architecture/apyra-parity.md",
+      "sha256": "209d611261cfcb3d7f83df5750b913a5ce9c37da19d06ac54b4289dc1ac230f1",
+      "size_bytes": 1646,
+      "line_count": 17,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/architecture/capabilities.md": {
+      "path": "docs/architecture/capabilities.md",
+      "sha256": "c193d377beb2a0e00496d959ec688b29db139991974357db9d29c63df9f51420",
+      "size_bytes": 7713,
+      "line_count": 43,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/architecture/service-communication.md": {
+      "path": "docs/architecture/service-communication.md",
+      "sha256": "10f413297dab00f858d3307213807f834e3af2c014b3d7375b83b94ec092ba29",
+      "size_bytes": 5197,
+      "line_count": 125,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/audit/storage.md": {
+      "path": "docs/audit/storage.md",
+      "sha256": "790667b4fa746ee6859ed05603ef41d7abbc251d2770c4d1b71baa38d6f8aa54",
+      "size_bytes": 2634,
+      "line_count": 59,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/configuration.md": {
+      "path": "docs/configuration.md",
+      "sha256": "8c139059a0bc41aa8f357c3859fe0a620785dd554125c30e83a3b2f7530d6333",
+      "size_bytes": 5333,
+      "line_count": 64,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/database/architecture.md": {
+      "path": "docs/database/architecture.md",
+      "sha256": "44ba037b185291d18a070165a7da07711f0adbe3eb989d44ec37ec603c607c31",
+      "size_bytes": 3586,
+      "line_count": 38,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/database/compatibility-matrix.md": {
+      "path": "docs/database/compatibility-matrix.md",
+      "sha256": "faf708a2657d3368a761778bb9a9ae88cc57e051f528bca04417fe97e5e71313",
+      "size_bytes": 3316,
+      "line_count": 19,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/database/configuration.md": {
+      "path": "docs/database/configuration.md",
+      "sha256": "a8890729824635c9338b5a462972abc957d36af64d4bbdd57c873e45c94b16e1",
+      "size_bytes": 2330,
+      "line_count": 19,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/database/custom-provider.md": {
+      "path": "docs/database/custom-provider.md",
+      "sha256": "0fde45784da4afbb4cfee812db7ad096c528a1f100e33535e63aab2a8a5cc388",
+      "size_bytes": 1312,
+      "line_count": 30,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/database/migrations.md": {
+      "path": "docs/database/migrations.md",
+      "sha256": "72d1dccb08790792d40521ff61c3a5496a00715846894247250b0c4e8174c061",
+      "size_bytes": 4138,
+      "line_count": 19,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/database/multi-database.md": {
+      "path": "docs/database/multi-database.md",
+      "sha256": "1222c8dad04a522210cf699b3f88c676e2ec314f64f517d48a798ba7b62ef30b",
+      "size_bytes": 921,
+      "line_count": 7,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/database/providers.md": {
+      "path": "docs/database/providers.md",
+      "sha256": "74e0ab37b4c8184bc2a47e7c5275aaff94715436404b1b22e721c3cdbe5f3f4a",
+      "size_bytes": 5762,
+      "line_count": 26,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/database/transactions.md": {
+      "path": "docs/database/transactions.md",
+      "sha256": "e4b4a77d3e20f1eb3205fe170904f9091e102ad319b61ce4cf2aeda62b16306b",
+      "size_bytes": 2213,
+      "line_count": 11,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/database/troubleshooting.md": {
+      "path": "docs/database/troubleshooting.md",
+      "sha256": "90dc235394ea981db4d39628728e77d4bfd250d752351254b52443f8d588780f",
+      "size_bytes": 1145,
+      "line_count": 10,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/engineering/api-compatibility.md": {
+      "path": "docs/engineering/api-compatibility.md",
+      "sha256": "19fd2a9c496ad39f4b79b9bb00232c72f88e2d3835bcc66e5c4e0010736faf08",
+      "size_bytes": 1284,
+      "line_count": 15,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/engineering/architecture-rules.md": {
+      "path": "docs/engineering/architecture-rules.md",
+      "sha256": "06d88c7ab2463406b67435ef1f9769a81e38ee6bb6297f87710ad2621a879d7f",
+      "size_bytes": 1720,
+      "line_count": 22,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/engineering/clean-code.md": {
+      "path": "docs/engineering/clean-code.md",
+      "sha256": "d63703fbbe7aae6b1294d4fcfc30c5e478d28855937e59fdd5f019773cbb64b3",
+      "size_bytes": 1385,
+      "line_count": 17,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/engineering/definition-of-done.md": {
+      "path": "docs/engineering/definition-of-done.md",
+      "sha256": "ac73325a78a026ecf372ca620ee1cd3c7bee6baf2f3b7662860c07ff92e76d5c",
+      "size_bytes": 1307,
+      "line_count": 14,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/engineering/dependency-policy.md": {
+      "path": "docs/engineering/dependency-policy.md",
+      "sha256": "ded9991245735c3652d56b196c9c55e72eab012b5f74b63599f8f15793e7e2a9",
+      "size_bytes": 2238,
+      "line_count": 21,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/engineering/performance-policy.md": {
+      "path": "docs/engineering/performance-policy.md",
+      "sha256": "000f88df540628b00165083f20b5d842c37e2677cf51d4945c8c3b25c484c087",
+      "size_bytes": 1046,
+      "line_count": 16,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/engineering/principles.md": {
+      "path": "docs/engineering/principles.md",
+      "sha256": "068c750ef0b99a882ce77c5a4ae235cfbb87d723c46307e06dcb386467130216",
+      "size_bytes": 2591,
+      "line_count": 28,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/engineering/quality-gates.md": {
+      "path": "docs/engineering/quality-gates.md",
+      "sha256": "ea0d9a614a270401c566b6d59425c5307590f543559658823fefdacdfe57f815",
+      "size_bytes": 2063,
+      "line_count": 30,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/engineering/quality-system.md": {
+      "path": "docs/engineering/quality-system.md",
+      "sha256": "6ed784ba8cd7ac637078e12414cfe79b96bf3071acc3e7dbc956a0ec2c982e06",
+      "size_bytes": 13271,
+      "line_count": 280,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/engineering/review-checklist.md": {
+      "path": "docs/engineering/review-checklist.md",
+      "sha256": "11a1f1669dca6474e361d8681dd9364e74814b68f48a736e727d90c25bdd7ee5",
+      "size_bytes": 1857,
+      "line_count": 30,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/engineering/rust-guidelines.md": {
+      "path": "docs/engineering/rust-guidelines.md",
+      "sha256": "56602551c6f8b051557fe09016bf48887d5fdc884ac7a7d14deb5b3b2deb9485",
+      "size_bytes": 2595,
+      "line_count": 39,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/engineering/security-standards.md": {
+      "path": "docs/engineering/security-standards.md",
+      "sha256": "048d57bc7fe9c1b58adbbbf3425debbd67cb809d9a0d6bca34b1d1b302a1f38b",
+      "size_bytes": 1743,
+      "line_count": 23,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/engineering/skill-inventory.md": {
+      "path": "docs/engineering/skill-inventory.md",
+      "sha256": "b3e8fbc833b4fa66752d9487532294ead994a832629f212f683ba4df5b72209a",
+      "size_bytes": 11968,
+      "line_count": 50,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/engineering/testing-strategy.md": {
+      "path": "docs/engineering/testing-strategy.md",
+      "sha256": "a347f8f43821b64fea9ab00aabf65ebceefa39457e9b3fb54bfffc59f66a8cfe",
+      "size_bytes": 1905,
+      "line_count": 21,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/agent-adapters.md": {
+      "path": "docs/harness/agent-adapters.md",
+      "sha256": "65a13dc78b337522d8da83d6569dc0a9bdfad10ff0ff769c71238052091d61a0",
+      "size_bytes": 2041,
+      "line_count": 53,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/agent-memory.md": {
+      "path": "docs/harness/agent-memory.md",
+      "sha256": "f8b56bc94f3b39ae20636f83f8a1aa318125a11fc599cfb947c29096a07fb021",
+      "size_bytes": 1828,
+      "line_count": 49,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/architecture.md": {
+      "path": "docs/harness/architecture.md",
+      "sha256": "3b9c04079a1e3541122dc1ef4e533be11af8f21d4173c75a54531487eea1a594",
+      "size_bytes": 4245,
+      "line_count": 92,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/benchmarks.md": {
+      "path": "docs/harness/benchmarks.md",
+      "sha256": "7e04b2a2c22ce5c5fa98b7c4519a433f12326833bd223157d5c893f027805fed",
+      "size_bytes": 2616,
+      "line_count": 46,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/configuration.md": {
+      "path": "docs/harness/configuration.md",
+      "sha256": "596bf203efaf4b40ac8a81e8994e66d9bc2e5d438f15c6bf1a1cdcacbd0f17e8",
+      "size_bytes": 1528,
+      "line_count": 44,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/context-budgets.md": {
+      "path": "docs/harness/context-budgets.md",
+      "sha256": "23604b6a26247957fd4039acbc220ffcf10f6f9614a64b2787e487df4b15b6b1",
+      "size_bytes": 1809,
+      "line_count": 33,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/context-engineering.md": {
+      "path": "docs/harness/context-engineering.md",
+      "sha256": "c6e9cc4ab40a503537a5751f30e2e8cebc020805237c2f303265f7770335e1fa",
+      "size_bytes": 4206,
+      "line_count": 57,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/evaluations.md": {
+      "path": "docs/harness/evaluations.md",
+      "sha256": "f6e4bccdeff5916c456bba6d84d8dd28e516fe11ce6e5be1638eddfbde80a415",
+      "size_bytes": 954,
+      "line_count": 17,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/evidence.md": {
+      "path": "docs/harness/evidence.md",
+      "sha256": "f23757c5531f759d141bd67fecdf5205cc9f7b487f6545198a05b2b59815a6ad",
+      "size_bytes": 2186,
+      "line_count": 73,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/knowledge-graph.md": {
+      "path": "docs/harness/knowledge-graph.md",
+      "sha256": "c8818a20ffbc6e326a5e401fefdd929820ab1de95b6e8ea331cd8e3d90446cc4",
+      "size_bytes": 2236,
+      "line_count": 44,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/quality-gates.md": {
+      "path": "docs/harness/quality-gates.md",
+      "sha256": "9aea7b037a7e0af61ba71fc70eed9bdeffe4eb03ccb7ee56c3cf929b65a8b73e",
+      "size_bytes": 2077,
+      "line_count": 64,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/quickstart.md": {
+      "path": "docs/harness/quickstart.md",
+      "sha256": "43dc4ee890f5c08b99415eaacf3115c3fed4751e517d1161736dd4ad601e3b94",
+      "size_bytes": 1666,
+      "line_count": 58,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/recovery.md": {
+      "path": "docs/harness/recovery.md",
+      "sha256": "73441a4a2c5248436f79c3758f1195c058b6c24507d6772da1cee3948870e7a2",
+      "size_bytes": 1338,
+      "line_count": 45,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/requirements.md": {
+      "path": "docs/harness/requirements.md",
+      "sha256": "f28b24e7bacf23b862a300f3b164cbd53538265622f04d970595b44826205e1f",
+      "size_bytes": 2307,
+      "line_count": 65,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/retrieval.md": {
+      "path": "docs/harness/retrieval.md",
+      "sha256": "40fc8997268825785ded934fb524c5f224d5be9ff863ddb32e131f5a49515864",
+      "size_bytes": 1629,
+      "line_count": 42,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/security.md": {
+      "path": "docs/harness/security.md",
+      "sha256": "0cb2365c0da3d8d4eee0af27bdbe699c89cfd3f20208ba3e9a4f465beed0abfa",
+      "size_bytes": 1557,
+      "line_count": 40,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/skill-routing.md": {
+      "path": "docs/harness/skill-routing.md",
+      "sha256": "20598bc351dd7c30f07d23897901b11c4c25284d557196ac71a9e581c6921647",
+      "size_bytes": 1256,
+      "line_count": 42,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/task-lifecycle.md": {
+      "path": "docs/harness/task-lifecycle.md",
+      "sha256": "293ab03e55290ae4b3a9d73538487f63b02bfc63accd331cc0f03e7c4c5d9399",
+      "size_bytes": 1982,
+      "line_count": 65,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/token-optimization.md": {
+      "path": "docs/harness/token-optimization.md",
+      "sha256": "3ff706b1faf1c28e0a674a5dd6a59dad5719f3edb3b7570b0508b562d1ea13eb",
+      "size_bytes": 2103,
+      "line_count": 44,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/harness/troubleshooting.md": {
+      "path": "docs/harness/troubleshooting.md",
+      "sha256": "c162c929ef12f54cf4abe40993757934cae1027b7681acb0eac6c266ce64c32f",
+      "size_bytes": 1998,
+      "line_count": 58,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/implementation-status.md": {
+      "path": "docs/implementation-status.md",
+      "sha256": "6599914f9b563fe2c1cd6da9e806c7a36d4f6d114e71d885c9334dd6d02a9342",
+      "size_bytes": 43053,
+      "line_count": 116,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/index.md": {
+      "path": "docs/index.md",
+      "sha256": "aec3e92062357791fda1477a9f256718035bd30e86a1b6c925bc7da22663500b",
+      "size_bytes": 5581,
+      "line_count": 112,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/security/compatibility-matrix.md": {
+      "path": "docs/security/compatibility-matrix.md",
+      "sha256": "1cc8d2d7d0a08e8c5475f7d81f7def3b3a7d2e9525bc3b8960cdf934d6e18df9",
+      "size_bytes": 3076,
+      "line_count": 20,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/security/crypto-inventory.md": {
+      "path": "docs/security/crypto-inventory.md",
+      "sha256": "925f5d9f14391a0e3397f45ef3b0d774cc823ff53fc099814b5a41f158f5d0dc",
+      "size_bytes": 830,
+      "line_count": 16,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/security/crypto-policy.md": {
+      "path": "docs/security/crypto-policy.md",
+      "sha256": "b972505cfb8b9e090160cd24c52a5cac9774a587e207115dab9d7027941270ca",
+      "size_bytes": 1779,
+      "line_count": 31,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/security/cryptographic-architecture.md": {
+      "path": "docs/security/cryptographic-architecture.md",
+      "sha256": "1dece338acd73d45c21281b8c4c9c58b2879ec286e5cddd73a0baedbf7e9eb3d",
+      "size_bytes": 5116,
+      "line_count": 89,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/security/envelope-encryption.md": {
+      "path": "docs/security/envelope-encryption.md",
+      "sha256": "889c4467f51cf753de53622df3ea5663e697148c0467e761509def9c411b7b1e",
+      "size_bytes": 4620,
+      "line_count": 99,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/security/key-management.md": {
+      "path": "docs/security/key-management.md",
+      "sha256": "a28e448c173a4cf17da35248f2175dec7d318bd7102d082740c7d301abb5cf38",
+      "size_bytes": 2985,
+      "line_count": 49,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/security/migration.md": {
+      "path": "docs/security/migration.md",
+      "sha256": "31b6e024481c4b4722b2b41986cc206f81ebc6c3bf33bc4b247f4cb856c1850d",
+      "size_bytes": 2013,
+      "line_count": 42,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/security/openbao-transit.md": {
+      "path": "docs/security/openbao-transit.md",
+      "sha256": "982c7646069a93f5970af6714a02dd9e6108cf724e5a2b6a23a30e242eee0ea7",
+      "size_bytes": 5371,
+      "line_count": 109,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/security/post-quantum.md": {
+      "path": "docs/security/post-quantum.md",
+      "sha256": "71d8bed48f2db700f7521d8d291ca5b10cf8ef22117ae1969fcaf9112feb02e5",
+      "size_bytes": 4014,
+      "line_count": 61,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/security/threat-model.md": {
+      "path": "docs/security/threat-model.md",
+      "sha256": "275eba9e0ac99634b05f1fc9794192643f7c75da8de4c0e4f14ec44212f2c9cc",
+      "size_bytes": 2039,
+      "line_count": 38,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/security/workload-identity.md": {
+      "path": "docs/security/workload-identity.md",
+      "sha256": "5e97ccc583597c40bfd0a0000315a3e99d589326a824056b6955f02cd0361586",
+      "size_bytes": 403,
+      "line_count": 8,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "docs/superpowers/specs/2026-12-06-ai-007-a2a-orchestration-design.md": {
+      "path": "docs/superpowers/specs/2026-12-06-ai-007-a2a-orchestration-design.md",
+      "sha256": "99ef78f7450e701167066b5d2af10f6261b5b9db549bf0aa1ef67e4b8672d959",
+      "size_bytes": 2427,
+      "line_count": 46,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/audit.rs": {
+      "path": "tools/harness/src/audit.rs",
+      "sha256": "a930079b76d8f54608edbc4d02b2b0fde271260e457df2343e2eec9bdf18b1d0",
+      "size_bytes": 8219,
+      "line_count": 257,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/cli.rs": {
+      "path": "tools/harness/src/cli.rs",
+      "sha256": "0fab7997f029fe08ff0ce583e219c01fc7172a7ecbaf4069b870411b43c91bd1",
+      "size_bytes": 48871,
+      "line_count": 1323,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/analytics.rs": {
+      "path": "tools/harness/src/context/analytics.rs",
+      "sha256": "1c4e293a3c426bcfd54d3c51337b2799471fac7ef0cb44b94d7ad62431a36f46",
+      "size_bytes": 5506,
+      "line_count": 154,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/benchmark.rs": {
+      "path": "tools/harness/src/context/benchmark.rs",
+      "sha256": "b5ed289bf8f332fb5aca19c44ec8fd2c9e733162c2fe8e021aa5bb1d2a26846d",
+      "size_bytes": 6550,
+      "line_count": 201,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/budget.rs": {
+      "path": "tools/harness/src/context/budget.rs",
+      "sha256": "b3963095da6886c50a8b6cf3a21a88492fc3fabd3b8e53d113fa187ed723bdcf",
+      "size_bytes": 6505,
+      "line_count": 197,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/config.rs": {
+      "path": "tools/harness/src/context/config.rs",
+      "sha256": "867c0e149680160ebc68a44205a6a5996c4d1263d7fed8d1c504a381842b2d9b",
+      "size_bytes": 13605,
+      "line_count": 515,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/doc_index.rs": {
+      "path": "tools/harness/src/context/doc_index.rs",
+      "sha256": "6b3f6bb5a693c0d09fafdc0d498b3a35d24071fb0c8e74fde9f8aa1b85911fd2",
+      "size_bytes": 9281,
+      "line_count": 302,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/doctor.rs": {
+      "path": "tools/harness/src/context/doctor.rs",
+      "sha256": "19f0de62885cb14f40933df91aefdb89db8eb2be5bf4e4f6b95be0668fd11f2a",
+      "size_bytes": 5834,
+      "line_count": 174,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/freshness.rs": {
+      "path": "tools/harness/src/context/freshness.rs",
+      "sha256": "1bf3066785530b22a9e74c4c9ba53b22155c9746845821551360da4613022c13",
+      "size_bytes": 5706,
+      "line_count": 177,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/graph.rs": {
+      "path": "tools/harness/src/context/graph.rs",
+      "sha256": "9236b9d7ef1cd489bf76b6e031237eca75765e0a8eb6de545e277b3634f3685d",
+      "size_bytes": 12551,
+      "line_count": 373,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/memory.rs": {
+      "path": "tools/harness/src/context/memory.rs",
+      "sha256": "e92ec0e8eb590b9d398f807986d2dfe0a07a5a7cf216a3d3cccd17a48f17bf7f",
+      "size_bytes": 6069,
+      "line_count": 190,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/mod.rs": {
+      "path": "tools/harness/src/context/mod.rs",
+      "sha256": "b18c2f57b7b951e4ce2734b6b189dce34b39d642d143af3416c228a379f17f23",
+      "size_bytes": 7075,
+      "line_count": 196,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/repomap.rs": {
+      "path": "tools/harness/src/context/repomap.rs",
+      "sha256": "934c11e0d335ed8bd96b04e096ac3f1a7e400295b429b88db4c804bfb53d8982",
+      "size_bytes": 8264,
+      "line_count": 260,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/retrieval.rs": {
+      "path": "tools/harness/src/context/retrieval.rs",
+      "sha256": "8c701ceaf80132bb2199b0fa6705aba56ec3802f568d6ee349ff54e6ba91dcaa",
+      "size_bytes": 5452,
+      "line_count": 142,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/rtk.rs": {
+      "path": "tools/harness/src/context/rtk.rs",
+      "sha256": "af2334adec0e49086c209afb3bdf1155fc9e8b69263e71f0369158d8c01bac19",
+      "size_bytes": 7443,
+      "line_count": 233,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/semantic.rs": {
+      "path": "tools/harness/src/context/semantic.rs",
+      "sha256": "04185b3aadd1ac465aca94449a84fa22ea99f716a5932305a32f347ed222dbf6",
+      "size_bytes": 11718,
+      "line_count": 362,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/skills.rs": {
+      "path": "tools/harness/src/context/skills.rs",
+      "sha256": "09c42bc2025ed33a3e54c12e5eaba974ed04c7c68a8a99e59a25162b5aadf4dc",
+      "size_bytes": 5394,
+      "line_count": 169,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/context/task_context.rs": {
+      "path": "tools/harness/src/context/task_context.rs",
+      "sha256": "a4c2986ba2006a28705fab16889b1cfba768c739377729dbce349501c8cdf32a",
+      "size_bytes": 10073,
+      "line_count": 276,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/doctor.rs": {
+      "path": "tools/harness/src/doctor.rs",
+      "sha256": "a12b7125100541a7daf30a3f5f45807a569c544b32da249101ff66dac15d60dd",
+      "size_bytes": 15010,
+      "line_count": 456,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/error.rs": {
+      "path": "tools/harness/src/error.rs",
+      "sha256": "fb1661c0fa6964747ca01dac8e74802ddc6816339efa5627cac01f71d2a4501f",
+      "size_bytes": 2440,
+      "line_count": 81,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/evaluate.rs": {
+      "path": "tools/harness/src/evaluate.rs",
+      "sha256": "bccacef8afa5f2a0b26a6dae721bb12607add7abc3c109b30858aceff378827b",
+      "size_bytes": 23820,
+      "line_count": 679,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/evidence.rs": {
+      "path": "tools/harness/src/evidence.rs",
+      "sha256": "5c28ecfe2d79012ae24510a58f494009b6befa01ecb7a12ba597265071236bc9",
+      "size_bytes": 12967,
+      "line_count": 375,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/gates.rs": {
+      "path": "tools/harness/src/gates.rs",
+      "sha256": "fbcb0c4a2f59196e85a750480bf493ca9b6f8d8b11fba597072700c1dc9a616c",
+      "size_bytes": 7753,
+      "line_count": 252,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/graph.rs": {
+      "path": "tools/harness/src/graph.rs",
+      "sha256": "2c6abd5acce9d9024b2463275907b7853dc6bc40403316ceffd30ee4c40c9218",
+      "size_bytes": 8254,
+      "line_count": 257,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/handoff.rs": {
+      "path": "tools/harness/src/handoff.rs",
+      "sha256": "f13344fd31437035b005d554fdb4a23b82e4bebcb832908e227cffb548419a2b",
+      "size_bytes": 6617,
+      "line_count": 199,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/lib.rs": {
+      "path": "tools/harness/src/lib.rs",
+      "sha256": "1cd703ecb93518640dceabff2477560e483e8f43f2e801cac73c8c189f91d125",
+      "size_bytes": 575,
+      "line_count": 24,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/main.rs": {
+      "path": "tools/harness/src/main.rs",
+      "sha256": "f4b98b97b6f8a246f32067357e9c40f376192943125b65c41124ddda65e111e1",
+      "size_bytes": 279,
+      "line_count": 9,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/model.rs": {
+      "path": "tools/harness/src/model.rs",
+      "sha256": "13f9ab75c7a774973e7888510526f07a06feafc2284ed2553ad6a299f04c5ea5",
+      "size_bytes": 23553,
+      "line_count": 833,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/review.rs": {
+      "path": "tools/harness/src/review.rs",
+      "sha256": "bd0a537342d50f712d89d4bdcad2947e9ebb6251ffe4edbdb2a8488c2ec77ab8",
+      "size_bytes": 9831,
+      "line_count": 326,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/store.rs": {
+      "path": "tools/harness/src/store.rs",
+      "sha256": "d1df8c8da952e111b42074acd73535cd8dd8372bf6ffa6628e7714902a0d455c",
+      "size_bytes": 25293,
+      "line_count": 731,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/tasks.rs": {
+      "path": "tools/harness/src/tasks.rs",
+      "sha256": "a398570e3e7f10ca1417ee0f8341e3fde6e101ffd28d67a1a828c014ce1764f9",
+      "size_bytes": 33255,
+      "line_count": 937,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/src/worktree.rs": {
+      "path": "tools/harness/src/worktree.rs",
+      "sha256": "6bef4e9572ebaae7b903f30e55b9953ac0dcec97b753397c139cba1890478ad3",
+      "size_bytes": 3863,
+      "line_count": 127,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/tests/context_engine.rs": {
+      "path": "tools/harness/tests/context_engine.rs",
+      "sha256": "a6944037558633995cb22381c08d861d7fb0943395bfedb4beeb571d9d0c16ef",
+      "size_bytes": 4721,
+      "line_count": 142,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    },
+    "tools/harness/tests/harness.rs": {
+      "path": "tools/harness/tests/harness.rs",
+      "sha256": "ea93a24478affa2f26f77ceb2ea23a4bed27e65814d280221eb9c7da42889c92",
+      "size_bytes": 17120,
+      "line_count": 449,
+      "indexed_at": "2026-12-06T10:27:57Z"
+    }
+  }
+}

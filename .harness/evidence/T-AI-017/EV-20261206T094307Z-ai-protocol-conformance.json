@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "EV-20261206T094307Z-ai-protocol-conformance",
+  "requirement": "AI-017",
+  "task": "T-AI-017",
+  "gate": "ai-protocol-conformance",
+  "scope": "component",
+  "level": "integration",
+  "command": [
+    "cargo",
+    "nextest",
+    "run",
+    "-p",
+    "axvora-ai",
+    "--features",
+    "mcp,tools-mcp,a2a-client,a2a-server",
+    "--lib",
+    "--test",
+    "mcp_conformance",
+    "--test",
+    "protocol_conformance",
+    "--test",
+    "tool_authorization"
+  ],
+  "exit_code": 0,
+  "status": "PASS",
+  "started_at": "2026-12-06T09:43:07Z",
+  "finished_at": "2026-12-06T09:43:07Z",
+  "duration_ms": 516,
+  "tool_versions": {
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "just": "just 1.59.0",
+    "python3": "Python 3.15.2",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "fingerprint": {
+    "revision": "68c73759c0d4e062417941ab349958b4b92562d0",
+    "files": {
+      "Cargo.toml": "fb013b9815c1245fdf712869687b085fb1240d8ae1cbe27d8de54164fb64ca66",
+      "cargo-workspace-config": "b353bf88b64e7b80766b311a95db7378b16597af6836ae8e172bb4d1661256b0",
+      "crates/axvora-ai/Cargo.toml": "d150daabc9dea6f9a6a5647c4a4e0434519f54e3ab0bf9e9c3e28cf72eb6316f",
+      "deny.toml": "0437b518f6faacbc849f8020e2d37758b02b3ab978acbb10cc3e67b8d100ef07"
+    },
+    "digest": "34cfb0323fa6161d08437c2de24657b914206b8aacef20cc11b0d7f0ac32c8ce"
+  },
+  "summary": {
+    "tests_run": 21,
+    "tests_passed": 21,
+    "skipped": 0,
+    "notes": []
+  },
+  "artifacts": [],
+  "limitations": [],
+  "output_tail": "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s\n────────────\n Nextest run ID 3a9d30d7-0a3b-4e27-93f9-7e5fcf02d0af with nextest profile: default\n    Starting 21 tests across 4 binaries\n        PASS [   0.012s] ( 1/21) axvora-ai routing::tests::fallback_chains_are_bounded_and_unhealthy_models_are_rejected\n        PASS [   0.013s] ( 2/21) axvora-ai routing::tests::configured_region_and_provider_allowlists_fail_closed\n        PASS [   0.013s] ( 3/21) axvora-ai routing::tests::restricted_inputs_never_fall_back_to_cloud\n        PASS [   0.013s] ( 4/21) axvora-ai routing::tests::deterministic_cost_ranking_uses_stable_model_id_tiebreaker\n        PASS [   0.013s] ( 5/21) axvora-ai::mcp_conformance protocol_versions_are_pinned_to_sdk_supported_revisions\n        PASS [   0.014s] ( 6/21) axvora-ai routing::tests::billable_fallbacks_require_one_shared_idempotency_key\n        PASS [   0.015s] ( 7/21) axvora-ai a2a::tests::rejects_untrusted_urls_versions_and_transport_bindings\n        PASS [   0.015s] ( 8/21) axvora-ai a2a::tests::client_connection_rejects_card_before_network_access\n        PASS [   0.016s] ( 9/21) axvora-ai a2a::tests::accepts_allowlisted_https_card_and_opt_in_loopback_http\n        PASS [   0.024s] (10/21) axvora-ai::mcp_conformance official_sdk_negotiates_protocol_over_bounded_in_memory_transport\n        PASS [   0.013s] (11/21) axvora-ai::protocol_conformance a2a_v1_agent_card_fixture_uses_official_types_and_supported_bindings\n        PASS [   0.027s] (12/21) axvora-ai tools::tests::mcp_exposure_is_explicit_and_registrations_are_immutable\n        PASS [   0.027s] (13/21) axvora-ai tools::tests::state_changing_tools_require_approval_audit_and_mandatory_idempotency\n        PASS [   0.027s] (14/21) axvora-ai tools::tests::validates_and_authorizes_model_arguments_before_handler_execution\n        PASS [   0.027s] (15/21) axvora-ai tools::tests::approval_must_match_exact_tool_arguments_principal_and_unexpired_claim\n        PASS [   0.027s] (16/21) axvora-ai tools::tests::requires_tenant_approval_and_idempotency_and_records_redacted_audit\n        PASS [   0.029s] (17/21) axvora-ai security::tests::provider_approval_is_explicit_and_local_only_is_enforced\n        PASS [   0.032s] (18/21) axvora-ai tools::tests:: <redacted>\n        PASS [   0.037s] (19/21) axvora-ai:: <redacted>\n        PASS [   0.039s] (20/21) axvora-ai:: <redacted>\n        PASS [   0.131s] (21/21) axvora-ai a2a::tests::outbound_client_does_not_follow_redirects_to_other_hosts\n────────────\n     Summary [   0.131s] 21 tests run: 21 passed, 0 skipped"
+}
